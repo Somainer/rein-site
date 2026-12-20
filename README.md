@@ -1,0 +1,57 @@
+# rein-site
+
+Homepage and privacy policy for **驭言 Rein**, the iPhone voice notes app and keyboard.
+
+- Homepage: <https://rein.somainer.com/> (中文) · <https://rein.somainer.com/en/> (English)
+- Privacy policy: <https://rein.somainer.com/privacy/> (中文 and English on one page; English at `#en`)
+
+Plain HTML and CSS. No JavaScript, no web fonts, no analytics, nothing loaded from another origin.
+
+## Change the contact, developer name or beta link
+
+Everything that is not decided yet lives in [`site.config.json`](site.config.json):
+
+| Key | What it does |
+|---|---|
+| `developer.zh` / `developer.en` | Developer name in the footer and the privacy policy |
+| `contact.url`, `contact.label` | Contact link everywhere on the site (`https://…` or `mailto:…`) |
+| `contact.publicChannel` | `true` adds a “this channel is public, don’t post personal data” note to the privacy policy; set `false` for an email address |
+| `testflightUrl` | Empty: no beta button. Set it to the `https://testflight.apple.com/join/…` link and the homepage shows “加入 TestFlight 公测 / Join the TestFlight beta” |
+| `privacyEffectiveDate` | Effective date at the top of the privacy policy (`YYYY-MM-DD`) |
+| `baseUrl` | Canonical address used in canonical links, `og:url`, the sitemap and the 404 page |
+| `minimumIOS` | iOS version shown on the homepage |
+
+Edit, commit, push to `main`. The Pages workflow rebuilds and deploys in about a minute.
+
+## Build locally
+
+Needs Node 18 or newer, nothing else.
+
+```sh
+node build.mjs            # writes _site/ and checks it
+node build.mjs --serve    # same, then serves it on http://127.0.0.1:8080 (PORT=… to change)
+```
+
+The build fails if any page contains a `<script>`, loads anything from another origin, or links to a host that is
+not on the allowlist in `build.mjs`.
+
+## Layout
+
+```
+site.config.json     the one place for contact, developer name, beta link, dates
+build.mjs            builds _site/ from src/ (no dependencies) and checks the output
+src/layout.mjs       shared page shell: head, header, footer
+src/home.mjs         homepage copy (zh, en) and markup
+src/privacy.mjs      privacy policy text (zh, en)
+src/notfound.mjs     404 page
+src/assets/          style.css, logo, icons, screenshots (real app screenshots, light and dark)
+.github/workflows/   GitHub Pages deployment (GitHub Actions)
+CUSTOM_DOMAIN.md     how rein.somainer.com is connected
+```
+
+## Keeping the privacy policy true
+
+Every statement in `src/privacy.mjs` was checked against the app’s source code. When the app changes how it handles
+data (a new cloud feature, sync, a hosted service, diagnostics export…), update the policy in the same release and
+bump `privacyEffectiveDate`. The policy describes what the app does today; it does not promise that a feature will
+never exist.

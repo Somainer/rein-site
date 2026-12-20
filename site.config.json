@@ -1,0 +1,25 @@
+{
+  "_comment": "The one place to change site-wide facts. Edit, commit, push: the Pages workflow rebuilds the site. See README.md.",
+
+  "baseUrl": "https://rein.somainer.com",
+
+  "developer": {
+    "zh": "Rein",
+    "en": "Rein"
+  },
+
+  "contact": {
+    "url": "https://github.com/Somainer/rein-site/issues",
+    "label": {
+      "zh": "GitHub Issues",
+      "en": "GitHub Issues"
+    },
+    "publicChannel": true
+  },
+
+  "testflightUrl": "",
+
+  "privacyEffectiveDate": "2026-12-21",
+
+  "minimumIOS": "26"
+}

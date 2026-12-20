@@ -1,0 +1,367 @@
+import { esc, formatDate, contactLink } from './util.mjs';
+import { page } from './layout.mjs';
+
+// The privacy policy, Chinese and English on one page (/privacy/, English at /privacy/#en).
+// Every statement is checked against the app's source; README.md lists the facts and where each one comes from.
+// Wording for features that may still change (consent prompt, Live typing guess, diagnostics export) is written so it
+// stays true whether or not they are in a given build.
+
+function zh(cfg) {
+  const c = contactLink(cfg, 'zh');
+  return `
+      <article class="policy" id="zh" lang="zh-Hans" aria-labelledby="zh-title">
+        <h1 id="zh-title">驭言隐私政策</h1>
+        <p class="policy-meta">生效日期：${formatDate(cfg.privacyEffectiveDate, 'zh')}<span aria-hidden="true"> · </span>开发者：${esc(cfg.developer.zh)}<span aria-hidden="true"> · </span>联系方式：${c}</p>
+
+        <div class="tldr">
+          <h2>简短版</h2>
+          <p>驭言不需要账号，没有广告，也没有统计和追踪。开发者不运营任何接收你语音或文字的服务器，手里没有你的数据。用本地方式时，声音和文字只在你的 iPhone 上处理；用云端方式时，它们只会从你的 iPhone 直接发到你自己填写的服务。</p>
+        </div>
+
+        <nav class="toc" aria-label="目录">
+          <ol>
+            <li><a href="#zh-1">适用范围</a></li>
+            <li><a href="#zh-2">开发者收集的数据</a></li>
+            <li><a href="#zh-3">留在你 iPhone 上的数据</a></li>
+            <li><a href="#zh-4">本地方式</a></li>
+            <li><a href="#zh-5">云端方式（可选）</a></li>
+            <li><a href="#zh-6">驭言键盘</a></li>
+            <li><a href="#zh-7">麦克风和语音识别</a></li>
+            <li><a href="#zh-8">第三方</a></li>
+            <li><a href="#zh-9">保存期限和删除</a></li>
+            <li><a href="#zh-10">撤回同意和你的选择</a></li>
+            <li><a href="#zh-11">儿童</a></li>
+            <li><a href="#zh-12">政策变更</a></li>
+            <li><a href="#zh-13">联系我们</a></li>
+          </ol>
+        </nav>
+
+        <section id="zh-1">
+          <h2>1. 适用范围</h2>
+          <p>本政策说明 iPhone 应用「驭言」（英文名 Rein）和其中的「驭言键盘」扩展怎样处理你的信息，也适用于通过 TestFlight 发布的测试版本。文中的「我们」「开发者」指驭言的开发者 ${esc(cfg.developer.zh)}。</p>
+        </section>
+
+        <section id="zh-2">
+          <h2>2. 开发者收集的数据：没有</h2>
+          <ul>
+            <li>驭言不需要注册或登录，没有账号。</li>
+            <li>驭言不含广告，也没有接入任何第三方统计、崩溃收集、广告或追踪工具；不读取广告标识符，不跨 App 或网站追踪你。</li>
+            <li>开发者不运营任何会经过你的语音或文字的服务器。安装包里没有预置任何服务地址或密钥：驭言只连接你自己填写的地址（第 5 节），以及你要求下载时的下载来源（第 4 节）。</li>
+            <li>因此开发者看不到、也不保存你的录音、文字、便签、设置或使用情况，更不会出售或分享。</li>
+          </ul>
+        </section>
+
+        <section id="zh-3">
+          <h2>3. 留在你 iPhone 上的数据</h2>
+          <p>为了工作，驭言会在你的手机上保存下面这些内容。它们不会发给开发者。</p>
+          <ul>
+            <li><strong>录音</strong>：麦克风的声音只在听写时实时处理，驭言不会把录音存成文件。</li>
+            <li><strong>便签和历史</strong>：目前只存在这台 iPhone 上驭言自己的存储区（App 和键盘共用的 App Group）里，并标记为不进 iCloud 备份，不会上传给开发者。如果以后加入 iCloud 同步，它会通过你自己的 iCloud 账户进行，数据存在 Apple 为你保管的私有数据库里，开发者读不到；功能上线时我们会更新本政策。</li>
+            <li><strong>服务地址和 Key</strong>：存在 iPhone 的钥匙串里，目前不通过 iCloud 钥匙串同步，也不写进日志。</li>
+            <li><strong>设置</strong>：听写方式、识别语言、各种开关等普通设置。</li>
+            <li><strong>打字习惯</strong>：驭言键盘会记住你选过的候选和打过的新词（最多 3000 条，最久没用的先删），让候选更准。它存在手机上，键盘不会把它发出去。</li>
+            <li><strong>下载的模型和识别资源</strong>：见第 4 节。</li>
+            <li><strong>诊断记录</strong>：驭言会在手机上保留最近的运行记录，用来排查问题。记录里可能有识别出来的文字和连接情况，但不会有录音和 Key。只有你自己导出并发给别人时，这些记录才会离开手机。</li>
+          </ul>
+        </section>
+
+        <section id="zh-4">
+          <h2>4. 本地方式</h2>
+          <ul>
+            <li><strong>本地·听写</strong>：用 Apple 在 iPhone 上运行的语音识别，声音在手机上转成文字，不上传。各语言的识别资源由 iOS 下载和管理，多个 App 共用；你可以在设置里把它交还给系统。</li>
+            <li><strong>本地·智能</strong>：在本地听写之外，再用一个在 iPhone 上运行的开源语言模型（Qwen3.5-4B，MLX 格式）理解修改指令、润色文字，你的文字不离开手机。模型约 3 GB，只有你点了「下载」，才会从 Hugging Face 的公开仓库（huggingface.co）下载，下载后逐个文件校验。下载时 Hugging Face 会像任何网站一样看到你的 IP 地址等请求信息；驭言不会向它发送你的任何内容。模型放在驭言自己的目录里，不进 iCloud 备份，可以在 设置 › 已下载 里随时删除。</li>
+            <li>在驭言键盘里，Apple 智能可用时，驭言可能用 Apple 的设备端模型执行你说的修改指令、帮键盘挑选候选词，同样在 iPhone 上处理。</li>
+          </ul>
+        </section>
+
+        <section id="zh-5">
+          <h2>5. 云端方式（可选，用你自己的服务）</h2>
+          <ul>
+            <li><strong>不会自己开始</strong>：只有当你选择云端、亲自填写服务地址和 Key，并在 App 提示时确认之后，驭言才会连接云端服务。</li>
+            <li><strong>直接连接</strong>：连接从你的 iPhone 直接到你填写的地址，例如某家实时语音模型服务商的接口，用的是你自己的 Key。中间不经过开发者运营的任何服务器。</li>
+            <li><strong>听写时发送的内容</strong>：
+              <ul>
+                <li>麦克风的声音（16 kHz 单声道），从你开始听写到停止、暂停或进入待命为止；</li>
+                <li>你正在编辑的文字（当前段落，以及最近写好、还能修改的段落）和你说的修改指令；</li>
+                <li>在驭言键盘里听写时，还有输入框回车键的类型（例如「发送」），以及输入框里光标前最多 60 个字符，帮助模型理解上下文。驭言不会发送你正在用的是哪个 App。</li>
+              </ul>
+            </li>
+            <li><strong>文本模型（可选）</strong>：如果你另外配置了一个文本模型来润色和改写，要处理的文字和你的指令会发到你为它填写的地址。点「测试连接」时，驭言会向这个地址请求模型列表，并发送一次很短的测试请求。</li>
+            <li><strong>键盘里的云端功能</strong>：如果你在驭言键盘里打开了借助你的云端模型猜候选的功能（例如 Live 打字猜测），你正在拼写的字母和光标附近的一段文字会发到你设置的服务。</li>
+            <li><strong>由你选择的服务</strong>：这些服务按它们自己的条款和隐私政策处理数据，包括保存多久。开发者访问不到这些数据，也无法控制它们。使用前请先读一读该服务的隐私政策。</li>
+            <li><strong>加密</strong>：请尽量使用 wss:// 或 https:// 开头的加密地址。驭言也接受 ws:// 或 http:// 地址（例如局域网里的服务），这类连接不加密。连接局域网里的地址时，iOS 可能会请求「本地网络」权限。</li>
+          </ul>
+        </section>
+
+        <section id="zh-6">
+          <h2>6. 驭言键盘</h2>
+          <ul>
+            <li>打字在 iPhone 上完成：拼音和英文的转换用键盘自带的词库，不开「完全访问」也能用。不开「完全访问」时，iOS 不允许键盘联网。</li>
+            <li>「完全访问」让键盘和驭言 App 共用一小块存储，用来显示你说的话、把字插进输入框，并打开驭言 App 来录音。听写的录音和连接服务都由驭言 App 完成。</li>
+            <li>在密码等安全输入框里，iOS 会自动换回系统键盘，驭言键盘读不到这些内容。</li>
+            <li>打字习惯只存在手机上（第 3 节）。</li>
+          </ul>
+        </section>
+
+        <section id="zh-7">
+          <h2>7. 麦克风和语音识别</h2>
+          <ul>
+            <li>打开驭言不会自动开麦克风。只有你点了「开始听写」或驭言键盘上的麦克风，才会开始收音；麦克风开着时，屏幕顶部有橙色标记。</li>
+            <li>在驭言里听写时，App 进入后台或锁屏就会停止收音。</li>
+            <li>从键盘开始的听写由驭言 App 在后台收音。3 分钟没说话后，听写会结束，或者按你的设置进入「待命」（默认 15 分钟，可选不待命、5、15 或 30 分钟）。待命时驭言断开服务、丢掉声音、不再发送任何内容，只是麦克风保持打开（橙色标记仍然亮着），方便你在键盘上点一下接着说。点「结束」、来电或其他 App 占用麦克风、锁屏、关掉驭言时，听写会立即结束并关闭麦克风。</li>
+            <li>「语音识别」权限用于本地方式的设备端识别。麦克风和语音识别权限都可以随时在 iOS 设置 › 驭言 里关闭。</li>
+          </ul>
+        </section>
+
+        <section id="zh-8">
+          <h2>8. 第三方</h2>
+          <p>驭言没有接入任何第三方统计、广告或追踪工具，开发者也不会把你的数据交给任何第三方。只有下面几种情况，别的公司会收到信息：</p>
+          <ul>
+            <li><strong>你自己选的云端服务</strong>：收到第 5 节所说的内容，按你和它之间的条款处理。</li>
+            <li><strong>Hugging Face</strong>：只在你下载本地·智能模型时，收到普通的下载请求。</li>
+            <li><strong>Apple</strong>：iOS 负责下载语音识别资源，Apple 的设备端模型在手机上运行。如果你通过 TestFlight 安装并选择发送反馈或崩溃报告，Apple 会把它们转给开发者；如果你在 iOS 里选择与 App 开发者共享分析数据，Apple 可能向开发者提供汇总的使用和崩溃信息。这些由 Apple 的隐私政策约束。</li>
+          </ul>
+          <p>如果将来驭言需要和第三方共享你的数据（例如开发者提供的托管服务），我们会先更新本政策，在 App 里说明并征得你的同意，并要求对方提供不低于本政策的保护。</p>
+        </section>
+
+        <section id="zh-9">
+          <h2>9. 保存期限和删除</h2>
+          <ul>
+            <li>开发者不保存你的任何数据，所以我们这边没有需要删除的数据。</li>
+            <li>便签会一直保留，直到你删除（在便签列表里左滑删除，或者清空历史）。下载的模型可以在 设置 › 已下载 里删除，识别资源可以交还系统。诊断记录只保留最近的一段，旧的会被新的挤掉。</li>
+            <li>删除驭言 App 时，iOS 会删除它的便签、设置、打字习惯和下载的模型。</li>
+            <li>钥匙串里的服务地址和 Key 在删除 App 后可能仍被 iOS 保留。想彻底删除，请在删除 App 之前，到驭言的设置里清空地址和 Key 并保存。</li>
+            <li>云端服务那边的数据由该服务保存和删除，请按它的政策联系它。</li>
+          </ul>
+        </section>
+
+        <section id="zh-10">
+          <h2>10. 撤回同意和你的选择</h2>
+          <ul>
+            <li><strong>停用云端</strong>：在 设置 › 语音引擎 里换成本地·听写或本地·智能，驭言就不再连接云端服务；也可以清空服务地址和 Key、关掉文本模型。</li>
+            <li><strong>键盘</strong>：关掉驭言键盘的「完全访问」，或在 iOS 设置 › 通用 › 键盘 里移除驭言键盘。键盘里借助云端的功能可以随时关掉。</li>
+            <li><strong>权限</strong>：在 iOS 设置 › 驭言 里关闭麦克风或语音识别权限。</li>
+            <li><strong>提问和请求</strong>：随时可以通过 ${c} 联系我们。开发者不持有你的数据，我们会告诉你怎样在手机上自己删除。${cfg.contact.publicChannel ? '请注意：这个渠道是公开的，请不要在里面贴出个人信息、Key 或便签内容。' : ''}</li>
+          </ul>
+        </section>
+
+        <section id="zh-11">
+          <h2>11. 儿童</h2>
+          <p>驭言是通用的写作工具，不是专门为儿童设计的。开发者不收集任何人的个人信息，包括儿童。如果孩子要用云端方式，请家长先确认所选服务对使用者年龄的要求。</p>
+        </section>
+
+        <section id="zh-12">
+          <h2>12. 政策变更</h2>
+          <p>本政策描述的是驭言现在的做法。新功能改变数据的处理方式时，我们会在它上线时更新本页，并修改顶部的生效日期。如果变化会影响你的数据怎样被使用（例如开始收集或共享数据），我们会在生效前在 App 里说明，并在需要时重新征得你的同意。</p>
+        </section>
+
+        <section id="zh-13">
+          <h2>13. 联系我们</h2>
+          <p>关于本政策或驭言的隐私问题，请通过 ${c} 联系开发者。</p>
+        </section>
+      </article>`;
+}
+
+function en(cfg) {
+  const c = contactLink(cfg, 'en');
+  return `
+      <article class="policy" id="en" lang="en" aria-labelledby="en-title">
+        <h1 id="en-title">Rein Privacy Policy</h1>
+        <p class="policy-meta">Effective ${formatDate(cfg.privacyEffectiveDate, 'en')}<span aria-hidden="true"> · </span>Developer: ${esc(cfg.developer.en)}<span aria-hidden="true"> · </span>Contact: ${c}</p>
+
+        <div class="tldr">
+          <h2>The short version</h2>
+          <p>Rein needs no account and has no ads, analytics or tracking. The developer runs no server that receives your voice or text, and holds none of your data. With an on-device engine, audio and text are processed only on your iPhone. With the cloud engine, they go straight from your iPhone to the service you entered yourself.</p>
+        </div>
+
+        <nav class="toc" aria-label="Contents">
+          <ol>
+            <li><a href="#en-1">Scope</a></li>
+            <li><a href="#en-2">Data the developer collects</a></li>
+            <li><a href="#en-3">Data that stays on your iPhone</a></li>
+            <li><a href="#en-4">On-device engines</a></li>
+            <li><a href="#en-5">Cloud engine (optional)</a></li>
+            <li><a href="#en-6">The Rein keyboard</a></li>
+            <li><a href="#en-7">Microphone and speech recognition</a></li>
+            <li><a href="#en-8">Third parties</a></li>
+            <li><a href="#en-9">Retention and deletion</a></li>
+            <li><a href="#en-10">Withdrawing consent and your choices</a></li>
+            <li><a href="#en-11">Children</a></li>
+            <li><a href="#en-12">Changes to this policy</a></li>
+            <li><a href="#en-13">Contact</a></li>
+          </ol>
+        </nav>
+
+        <section id="en-1">
+          <h2>1. Scope</h2>
+          <p>This policy explains how the iPhone app Rein (<span lang="zh-Hans">驭言</span>) and its Rein keyboard extension handle your information, including beta builds distributed through TestFlight. “We” and “the developer” mean Rein’s developer, ${esc(cfg.developer.en)}.</p>
+        </section>
+
+        <section id="en-2">
+          <h2>2. Data the developer collects: none</h2>
+          <ul>
+            <li>Rein has no accounts. There is nothing to sign up for or log in to.</li>
+            <li>Rein contains no ads and no third-party analytics, crash reporting, advertising or tracking tools. It does not read the advertising identifier and does not track you across apps or websites.</li>
+            <li>The developer runs no server that your voice or text passes through. No service address or key is built into the app: Rein connects only to addresses you enter yourself (section 5) and to download sources when you ask for a download (section 4).</li>
+            <li>So the developer does not see or store your recordings, text, notes, settings or usage, and does not sell or share them.</li>
+          </ul>
+        </section>
+
+        <section id="en-3">
+          <h2>3. Data that stays on your iPhone</h2>
+          <p>To work, Rein keeps the following on your phone. None of it is sent to the developer.</p>
+          <ul>
+            <li><strong>Audio</strong>: microphone audio is processed live while you dictate. Rein does not save recordings to files.</li>
+            <li><strong>Notes and history</strong>: today they are stored only on this iPhone, in Rein’s own storage (an App Group shared by the app and the keyboard), excluded from iCloud Backup, and not uploaded to the developer. If iCloud sync is added later, it will go through your own iCloud account, with the data kept in Apple’s private database for you, which the developer cannot read; we will update this policy when it ships.</li>
+            <li><strong>Service addresses and keys</strong>: stored in the iPhone Keychain, currently not synced through iCloud Keychain, and not written to logs.</li>
+            <li><strong>Settings</strong>: engine choice, recognition languages, toggles and similar preferences.</li>
+            <li><strong>Typing habits</strong>: the Rein keyboard remembers candidates you picked and new words you typed (up to 3,000 entries; the least recently used go first) to rank suggestions better. It is kept on the phone, and the keyboard does not send it anywhere.</li>
+            <li><strong>Downloaded model and speech assets</strong>: see section 4.</li>
+            <li><strong>Diagnostics</strong>: Rein keeps a record of recent activity on the phone to help track down problems. It may contain recognized text and connection events, but not audio or keys. It leaves the phone only if you export it and send it to someone yourself.</li>
+          </ul>
+        </section>
+
+        <section id="en-4">
+          <h2>4. On-device engines</h2>
+          <ul>
+            <li><strong>On-device · Dictation</strong> uses Apple’s speech recognition running on your iPhone. Your voice is turned into text on the phone and is not uploaded. Speech assets for each language are downloaded and managed by iOS and shared between apps; you can hand them back to the system in Settings.</li>
+            <li><strong>On-device · Smart</strong> adds an open-source language model (Qwen3.5-4B, MLX format) that runs on your iPhone to understand edit instructions and polish text. Your text does not leave the phone. The model is about 3 GB and is downloaded only after you tap <span lang="zh-Hans">下载</span> (Download), from a public repository on Hugging Face (huggingface.co), with every file checked after download. Like any website, Hugging Face sees request information such as your IP address; Rein sends it none of your content. The model is kept in Rein’s own folder, excluded from iCloud Backup, and can be deleted at any time under Settings › <span lang="zh-Hans">已下载</span> (Downloaded).</li>
+            <li>In the Rein keyboard, when Apple Intelligence is available, Rein may use Apple’s on-device model to carry out spoken edit instructions and to help rank typing candidates. This also runs on the iPhone.</li>
+          </ul>
+        </section>
+
+        <section id="en-5">
+          <h2>5. Cloud engine (optional, your own service)</h2>
+          <ul>
+            <li><strong>Never on by itself</strong>: Rein connects to a cloud service only after you choose the cloud engine, enter the service address and key yourself, and confirm when the app asks you to.</li>
+            <li><strong>Direct connection</strong>: the connection goes straight from your iPhone to the address you entered, for example a realtime speech model provider’s endpoint, using your own key. It does not pass through any server run by the developer.</li>
+            <li><strong>What is sent while you dictate</strong>:
+              <ul>
+                <li>microphone audio (16 kHz mono), from when you start dictating until you stop, pause, or standby begins;</li>
+                <li>the text you are editing (the current paragraph and recently written paragraphs that can still be changed) and your spoken edit instructions;</li>
+                <li>when dictating with the Rein keyboard, also the type of the text field’s return key (for example “Send”) and up to 60 characters before the cursor in that field, to give the model context. Rein does not send which app you are typing in.</li>
+              </ul>
+            </li>
+            <li><strong>Text model (optional)</strong>: if you also set up a text model for polishing and rewriting, the text to be processed and your instruction are sent to the address you entered for it. When you tap <span lang="zh-Hans">测试连接</span> (Test Connection), Rein asks that address for its model list and sends one very short test request.</li>
+            <li><strong>Cloud features in the keyboard</strong>: if you turn on a keyboard feature that uses your cloud model to guess candidates (such as Live typing guess), the letters you are composing and a piece of the text around the cursor are sent to the service you set up.</li>
+            <li><strong>Services you choose</strong>: these services handle data under their own terms and privacy policies, including how long they keep it. The developer has no access to that data and no control over it. Please read the service’s privacy policy before you use it.</li>
+            <li><strong>Encryption</strong>: use encrypted addresses starting with wss:// or https:// where you can. Rein also accepts ws:// or http:// addresses (for example a server on your local network); those connections are not encrypted. iOS may ask for Local Network permission when you connect to an address on your local network.</li>
+          </ul>
+        </section>
+
+        <section id="en-6">
+          <h2>6. The Rein keyboard</h2>
+          <ul>
+            <li>Typing happens on the iPhone: pinyin and English are converted with the keyboard’s built-in dictionary, and it works without Full Access. Without Full Access, iOS does not let the keyboard use the network.</li>
+            <li>Full Access lets the keyboard share a small storage area with the Rein app, so it can show what you said, insert text into the field, and open the Rein app to record. Recording and connecting to services are done by the Rein app.</li>
+            <li>In password and other secure fields, iOS switches back to the system keyboard, so the Rein keyboard cannot read them.</li>
+            <li>Typing habits stay on the phone (section 3).</li>
+          </ul>
+        </section>
+
+        <section id="en-7">
+          <h2>7. Microphone and speech recognition</h2>
+          <ul>
+            <li>Opening Rein does not turn on the microphone. Recording starts only when you tap <span lang="zh-Hans">开始听写</span> (Start Dictation) or the mic on the Rein keyboard; while the microphone is on, iOS shows an orange indicator at the top of the screen.</li>
+            <li>When you dictate in the Rein app, recording stops as soon as the app goes to the background or the screen locks.</li>
+            <li>Dictation started from the keyboard is recorded by the Rein app in the background. After 3 minutes without speech, dictation ends, or enters standby if you have it turned on (15 minutes by default; you can choose off, 5, 15 or 30 minutes). In standby, Rein disconnects from the service, discards audio and sends nothing; only the microphone stays on (the orange indicator stays lit) so you can tap the keyboard mic and keep talking. Dictation ends and the microphone turns off immediately when you tap <span lang="zh-Hans">结束</span> (End), when a call or another app takes the microphone, when the screen locks, or when Rein is closed.</li>
+            <li>Speech Recognition permission is used for on-device recognition. You can turn off Microphone and Speech Recognition access at any time in iOS Settings › Rein.</li>
+          </ul>
+        </section>
+
+        <section id="en-8">
+          <h2>8. Third parties</h2>
+          <p>Rein includes no third-party analytics, advertising or tracking tools, and the developer does not give your data to any third party. Other companies receive information only in these cases:</p>
+          <ul>
+            <li><strong>The cloud service you chose</strong> receives what section 5 describes, under the terms between you and that service.</li>
+            <li><strong>Hugging Face</strong> receives an ordinary download request, only when you download the On-device · Smart model.</li>
+            <li><strong>Apple</strong>: iOS downloads speech recognition assets, and Apple’s on-device models run on the phone. If you install through TestFlight and choose to send feedback or crash reports, Apple passes them to the developer. If you choose in iOS to share analytics with app developers, Apple may give the developer aggregated usage and crash information. Apple’s privacy policy governs these.</li>
+          </ul>
+          <p>If Rein ever needs to share your data with a third party (for example, a hosted service run by the developer), we will update this policy first, explain it in the app and ask for your consent, and require that party to protect your data at least as well as this policy does.</p>
+        </section>
+
+        <section id="en-9">
+          <h2>9. Retention and deletion</h2>
+          <ul>
+            <li>The developer stores none of your data, so there is nothing on our side to delete.</li>
+            <li>Notes are kept until you delete them (swipe left in the notes list, or clear the history). The downloaded model can be deleted under Settings › <span lang="zh-Hans">已下载</span> (Downloaded), and speech assets can be handed back to the system. Diagnostics keep only the most recent activity; older entries are overwritten.</li>
+            <li>When you delete the Rein app, iOS deletes its notes, settings, typing habits and downloaded model.</li>
+            <li>iOS may keep Keychain items, such as your service addresses and keys, after the app is deleted. To remove them, clear the address and key in Rein’s Settings and save before deleting the app.</li>
+            <li>Data held by a cloud service is kept and deleted by that service; contact it under its own policy.</li>
+          </ul>
+        </section>
+
+        <section id="en-10">
+          <h2>10. Withdrawing consent and your choices</h2>
+          <ul>
+            <li><strong>Stop using the cloud</strong>: switch to On-device · Dictation or On-device · Smart under Settings › <span lang="zh-Hans">语音引擎</span> (Voice Engine), and Rein stops connecting to cloud services. You can also clear the service address and key and turn off the text model.</li>
+            <li><strong>Keyboard</strong>: turn off Full Access for the Rein keyboard, or remove it in iOS Settings › General › Keyboard. Keyboard features that use the cloud can be turned off at any time.</li>
+            <li><strong>Permissions</strong>: turn off Microphone or Speech Recognition access in iOS Settings › Rein.</li>
+            <li><strong>Questions and requests</strong>: contact us at any time through ${c}. Because the developer holds none of your data, we will explain how to delete it on your phone yourself.${cfg.contact.publicChannel ? ' Please note this channel is public: don’t post personal information, keys or note contents there.' : ''}</li>
+          </ul>
+        </section>
+
+        <section id="en-11">
+          <h2>11. Children</h2>
+          <p>Rein is a general-purpose writing tool and is not designed for children. The developer collects no personal information from anyone, children included. If a child is going to use the cloud engine, a parent should first check the chosen service’s age requirements.</p>
+        </section>
+
+        <section id="en-12">
+          <h2>12. Changes to this policy</h2>
+          <p>This policy describes what Rein does today. When a new feature changes how data is handled, we will update this page and the effective date at the top when it ships. If a change affects how your data is used (for example, starting to collect or share data), we will explain it in the app before it takes effect and ask for your consent again where needed.</p>
+        </section>
+
+        <section id="en-13">
+          <h2>13. Contact</h2>
+          <p>For questions about this policy or Rein’s privacy, contact the developer through ${c}.</p>
+        </section>
+      </article>`;
+}
+
+export function privacy(cfg) {
+  const root = '../';
+  const header = `<nav class="site-nav" aria-label="语言 / Language">
+        <span class="switch" role="list">
+          <a class="switch-zh" href="#zh" hreflang="zh-Hans" lang="zh-Hans" role="listitem">中文</a>
+          <a class="switch-en" href="#en" hreflang="en" lang="en" role="listitem">English</a>
+        </span>
+      </nav>`;
+  const main = `
+    <div class="wrap prose-wrap">
+${zh(cfg)}
+${en(cfg)}
+    </div>`;
+  const footerExtra = `
+        <a href="${root}">驭言首页</a>
+        <a href="${root}en/" hreflang="en" lang="en">Rein home</a>`;
+  return page({
+    cfg, lang: 'zh', root,
+    path: '/privacy/',
+    title: '隐私政策 Privacy Policy — 驭言 Rein',
+    description: '驭言（Rein）的隐私政策：没有账号、没有统计和追踪，开发者不运营接收你语音或文字的服务器。Rein privacy policy: no accounts, no analytics or tracking, no developer servers.',
+    header,
+    main,
+    footerExtra,
+    bodyClass: 'privacy-page',
+  });
+}
+
+/** /en/privacy/ is not a separate page: send people to the English half of /privacy/. */
+export function privacyEnRedirect(cfg) {
+  const target = `${cfg.baseUrl}/privacy/#en`;
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url=../../privacy/#en">
+  <link rel="canonical" href="${esc(target)}">
+  <title>Rein Privacy Policy</title>
+</head>
+<body>
+  <p><a href="../../privacy/#en">Rein Privacy Policy</a></p>
+</body>
+</html>
+`;
+}

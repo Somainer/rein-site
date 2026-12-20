@@ -58,8 +58,9 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-:lang(en) { line-height: 1.6; font-family: var(--font-latin); }
-:lang(zh) { font-family: var(--font); }
+/* Set on elements that carry a lang attribute; their children inherit. */
+[lang|="en"], html[lang|="en"] body { line-height: 1.6; font-family: var(--font-latin); }
+[lang|="zh"] { font-family: var(--font); }
 
 img, svg { display: block; max-width: 100%; height: auto; }
 a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }

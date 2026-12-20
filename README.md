@@ -1,9 +1,10 @@
 # rein-site
 
-Homepage and privacy policy for **驭言 Rein**, the iPhone voice notes app and keyboard.
+Homepage, privacy policy and terms of use for **驭言 Rein**, the iPhone voice notes app and keyboard.
 
 - Homepage: <https://rein.somainer.com/> (中文) · <https://rein.somainer.com/en/> (English)
 - Privacy policy: <https://rein.somainer.com/privacy/> (中文 and English on one page; English at `#en`)
+- Terms of use: <https://rein.somainer.com/terms/> (same layout; English at `#en`)
 
 Plain HTML and CSS. No JavaScript, no web fonts, no analytics, nothing loaded from another origin.
 
@@ -14,10 +15,11 @@ Everything that is not decided yet lives in [`site.config.json`](site.config.jso
 | Key | What it does |
 |---|---|
 | `developer.zh` / `developer.en` | Developer name in the footer and the privacy policy |
-| `contact.url`, `contact.label` | Contact link everywhere on the site (`https://…` or `mailto:…`) |
+| `contact.url`, `contact.label` | Contact link everywhere on the site, including the privacy policy and terms (`https://…` or `mailto:…`) |
 | `contact.publicChannel` | `true` adds a “this channel is public, don’t post personal data” note to the privacy policy; set `false` for an email address |
 | `testflightUrl` | Empty: no beta button. Set it to the `https://testflight.apple.com/join/…` link and the homepage shows “加入 TestFlight 公测 / Join the TestFlight beta” |
 | `privacyEffectiveDate` | Effective date at the top of the privacy policy (`YYYY-MM-DD`) |
+| `termsEffectiveDate` | Effective date at the top of the terms of use (`YYYY-MM-DD`) |
 | `baseUrl` | Canonical address used in canonical links, `og:url`, the sitemap and the 404 page |
 | `minimumIOS` | iOS version shown on the homepage |
 
@@ -43,6 +45,7 @@ build.mjs            builds _site/ from src/ (no dependencies) and checks the ou
 src/layout.mjs       shared page shell: head, header, footer
 src/home.mjs         homepage copy (zh, en) and markup
 src/privacy.mjs      privacy policy text (zh, en)
+src/terms.mjs        terms of use text (zh, en)
 src/notfound.mjs     404 page
 src/assets/          style.css, logo, icons, screenshots (real app screenshots, light and dark)
 .github/workflows/   GitHub Pages deployment (GitHub Actions)

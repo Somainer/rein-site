@@ -10,6 +10,8 @@ const UI = {
     navLabel: '主导航',
     privacy: '隐私',
     privacyPolicy: '隐私政策',
+    terms: '使用条款',
+    footerNav: '页脚',
     otherLang: 'English',
     otherLangCode: 'en',
     contactLine: (c) => `有问题或建议？请到 ${c} 告诉我们。`,
@@ -24,6 +26,8 @@ const UI = {
     navLabel: 'Main',
     privacy: 'Privacy',
     privacyPolicy: 'Privacy Policy',
+    terms: 'Terms of Use',
+    footerNav: 'Footer',
     otherLang: '中文',
     otherLangCode: 'zh-Hans',
     contactLine: (c) => `Questions or feedback? Tell us on ${c}.`,
@@ -37,8 +41,16 @@ const UI = {
  * links: how to reach other pages from this one. Pages at a fixed depth use relative links (so the site
  * also works on the project URL before a custom domain is set); the 404 page, served at any depth, uses absolute ones.
  */
-export function page({ cfg, lang, path, root, title, description, main, nav, alternates = [], header, footerExtra = '', noindex = false, bodyClass = '' }) {
+export function page({ cfg, lang, path, root, title, description, main, nav, alternates = [], header, footerExtra = '', noindex = false, bodyClass = '', bilingual = false }) {
   const u = UI[lang];
+  // Privacy and terms are linked from every footer. Bilingual pages (privacy, terms) label them in both languages.
+  const legal = bilingual
+    ? `<a href="${root}privacy/">隐私政策 · <span lang="en">Privacy</span></a>\n        <a href="${root}terms/">使用条款 · <span lang="en">Terms</span></a>`
+    : `<a href="${root}privacy/${lang === 'en' ? '#en' : ''}">${u.privacyPolicy}</a>\n        <a href="${root}terms/${lang === 'en' ? '#en' : ''}">${u.terms}</a>`;
+  const homes = bilingual ? `\n        <a href="${root}">驭言首页</a>\n        <a href="${root}en/" hreflang="en" lang="en">Rein home</a>` : '';
+  const contact = bilingual
+    ? `${UI.zh.contactLine(contactLink(cfg, 'zh'))}<br><span lang="en">${UI.en.contactLine(contactLink(cfg, 'en'))}</span>`
+    : u.contactLine(contactLink(cfg, lang));
   const canonical = cfg.baseUrl + path;
   const year = new Date().getUTCFullYear();
   const alt = alternates.map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${esc(cfg.baseUrl + a.path)}">`).join('\n  ');
@@ -88,9 +100,10 @@ ${main}
     <div class="wrap footer-grid">
       <div class="footer-brand">
         ${logo(28, '-f')}
-        <p>${u.contactLine(contactLink(cfg, lang))}</p>
+        <p>${contact}</p>
       </div>
-      <nav class="footer-links" aria-label="${u.privacyPolicy}">
+      <nav class="footer-links" aria-label="${u.footerNav}">
+        ${legal}${homes}
         ${footerExtra}
       </nav>
       <p class="footer-meta">${esc(u.developer(cfg.developer[lang]))} · © ${year} ${esc(cfg.developer[lang])}</p>
@@ -99,6 +112,16 @@ ${main}
 </body>
 </html>
 `;
+}
+
+/** Header for the bilingual pages (privacy, terms): a 中文 / English switch instead of the site nav. */
+export function bilingualHeader() {
+  return `<nav class="site-nav" aria-label="语言 / Language">
+        <span class="switch" role="list">
+          <a class="switch-zh" href="#zh" hreflang="zh-Hans" lang="zh-Hans" role="listitem">中文</a>
+          <a class="switch-en" href="#en" hreflang="en" lang="en" role="listitem">English</a>
+        </span>
+      </nav>`;
 }
 
 export { UI };

@@ -245,7 +245,6 @@ ${features}
     </section>`;
 
   const footerExtra = `
-        <a href="${root}${s.privacyPath}">${s.ctaPrivacy}</a>
         <a href="${root}${s.otherHomePath}" hreflang="${s.otherLang}" lang="${s.otherLang}">${s.otherLabel}</a>`;
 
   return page({

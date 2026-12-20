@@ -224,11 +224,11 @@ p { margin: 0; }
 .switch a { padding: 6px 14px; color: var(--muted); }
 /* One language at a time where :has() is supported; otherwise both show, one after the other. */
 @supports selector(:has(a)) {
-  body.privacy-page:has(#en:target, #en :target) #zh { display: none; }
-  body.privacy-page:not(:has(#en:target, #en :target)) #en { display: none; }
+  body.bilingual:has(#en:target, #en :target) #zh { display: none; }
+  body.bilingual:not(:has(#en:target, #en :target)) #en { display: none; }
   .policy + .policy { margin-top: 0; padding-top: 0; border-top: 0; }
-  body.privacy-page:not(:has(#en:target, #en :target)) .switch-zh,
-  body.privacy-page:has(#en:target, #en :target) .switch-en { background: var(--tint); color: var(--link); font-weight: 600; }
+  body.bilingual:not(:has(#en:target, #en :target)) .switch-zh,
+  body.bilingual:has(#en:target, #en :target) .switch-en { background: var(--tint); color: var(--link); font-weight: 600; }
 }
 
 /* ---- 404 ---- */

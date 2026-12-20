@@ -11,7 +11,8 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, st
 import { join, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { home } from './src/home.mjs';
-import { privacy, privacyEnRedirect } from './src/privacy.mjs';
+import { privacy, enRedirect } from './src/privacy.mjs';
+import { terms } from './src/terms.mjs';
 import { notFound } from './src/notfound.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -25,7 +26,7 @@ if (!/^(https:\/\/|mailto:)/.test(cfg.contact?.url ?? '')) fail('contact.url mus
 if (!cfg.contact?.label?.zh || !cfg.contact?.label?.en) fail('contact.label.zh and contact.label.en are required');
 if (!cfg.developer?.zh || !cfg.developer?.en) fail('developer.zh and developer.en are required');
 if (cfg.testflightUrl && !/^https:\/\/testflight\.apple\.com\//.test(cfg.testflightUrl)) fail('testflightUrl must be a https://testflight.apple.com/ link, or empty to hide the button');
-if (!/^\d{4}-\d{2}-\d{2}$/.test(cfg.privacyEffectiveDate ?? '')) fail('privacyEffectiveDate must be YYYY-MM-DD');
+for (const k of ['privacyEffectiveDate', 'termsEffectiveDate']) if (!/^\d{4}-\d{2}-\d{2}$/.test(cfg[k] ?? '')) fail(`${k} must be YYYY-MM-DD`);
 
 // ---- build -----------------------------------------------------------------------------------
 rmSync(out, { recursive: true, force: true });
@@ -36,7 +37,9 @@ const pages = {
   'index.html': home(cfg, 'zh'),
   'en/index.html': home(cfg, 'en'),
   'privacy/index.html': privacy(cfg),
-  'en/privacy/index.html': privacyEnRedirect(cfg),
+  'en/privacy/index.html': enRedirect(cfg, 'privacy', 'Rein Privacy Policy'),
+  'terms/index.html': terms(cfg),
+  'en/terms/index.html': enRedirect(cfg, 'terms', 'Rein Terms of Use'),
   '404.html': notFound(cfg),
 };
 for (const [file, html] of Object.entries(pages)) {
@@ -46,7 +49,7 @@ for (const [file, html] of Object.entries(pages)) {
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${cfg.baseUrl}/sitemap.xml\n`);
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['/', '/en/', '/privacy/'].map((p) => `  <url><loc>${cfg.baseUrl}${p}</loc></url>`).join('\n')}
+${['/', '/en/', '/privacy/', '/terms/'].map((p) => `  <url><loc>${cfg.baseUrl}${p}</loc></url>`).join('\n')}
 </urlset>
 `);
 writeFileSync(join(out, '.nojekyll'), '');
@@ -56,6 +59,7 @@ const allowedLinkHosts = new Set([
   new URL(cfg.baseUrl).host,
   'github.com',            // contact (GitHub Issues)
   'testflight.apple.com',  // beta link, when set
+  'www.apple.com',         // Apple's standard EULA, linked from the terms
 ]);
 const problems = [];
 function walk(dir) {

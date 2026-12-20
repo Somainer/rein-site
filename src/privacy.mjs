@@ -1,5 +1,5 @@
 import { esc, formatDate, contactLink } from './util.mjs';
-import { page } from './layout.mjs';
+import { page, bilingualHeader } from './layout.mjs';
 
 // The privacy policy, Chinese and English on one page (/privacy/, English at /privacy/#en).
 // Every statement is checked against the app's source; README.md lists the facts and where each one comes from.
@@ -38,7 +38,7 @@ function zh(cfg) {
 
         <section id="zh-1">
           <h2>1. 适用范围</h2>
-          <p>本政策说明 iPhone 应用「驭言」（英文名 Rein）和其中的「驭言键盘」扩展怎样处理你的信息，也适用于通过 TestFlight 发布的测试版本。文中的「我们」「开发者」指驭言的开发者 ${esc(cfg.developer.zh)}。</p>
+          <p>本政策说明 iPhone 应用「驭言」（英文名 Rein）和其中的「驭言键盘」扩展怎样处理你的信息，也适用于通过 TestFlight 发布的测试版本。文中的「我们」「开发者」指驭言的开发者 ${esc(cfg.developer.zh)}。使用驭言还适用<a href="../terms/">使用条款</a>。</p>
         </section>
 
         <section id="zh-2">
@@ -194,7 +194,7 @@ function en(cfg) {
 
         <section id="en-1">
           <h2>1. Scope</h2>
-          <p>This policy explains how the iPhone app Rein (<span lang="zh-Hans">驭言</span>) and its Rein keyboard extension handle your information, including beta builds distributed through TestFlight. “We” and “the developer” mean Rein’s developer, ${esc(cfg.developer.en)}.</p>
+          <p>This policy explains how the iPhone app Rein (<span lang="zh-Hans">驭言</span>) and its Rein keyboard extension handle your information, including beta builds distributed through TestFlight. “We” and “the developer” mean Rein’s developer, ${esc(cfg.developer.en)}. Using Rein is also subject to the <a href="../terms/#en">Terms of Use</a>.</p>
         </section>
 
         <section id="en-2">
@@ -320,20 +320,12 @@ function en(cfg) {
 
 export function privacy(cfg) {
   const root = '../';
-  const header = `<nav class="site-nav" aria-label="语言 / Language">
-        <span class="switch" role="list">
-          <a class="switch-zh" href="#zh" hreflang="zh-Hans" lang="zh-Hans" role="listitem">中文</a>
-          <a class="switch-en" href="#en" hreflang="en" lang="en" role="listitem">English</a>
-        </span>
-      </nav>`;
+  const header = bilingualHeader();
   const main = `
     <div class="wrap prose-wrap">
 ${zh(cfg)}
 ${en(cfg)}
     </div>`;
-  const footerExtra = `
-        <a href="${root}">驭言首页</a>
-        <a href="${root}en/" hreflang="en" lang="en">Rein home</a>`;
   return page({
     cfg, lang: 'zh', root,
     path: '/privacy/',
@@ -341,26 +333,26 @@ ${en(cfg)}
     description: '驭言（Rein）的隐私政策：没有账号、没有统计和追踪，开发者不运营接收你语音或文字的服务器。Rein privacy policy: no accounts, no analytics or tracking, no developer servers.',
     header,
     main,
-    footerExtra,
-    bodyClass: 'privacy-page',
+    bilingual: true,
+    bodyClass: 'bilingual',
   });
 }
 
-/** /en/privacy/ is not a separate page: send people to the English half of /privacy/. */
-export function privacyEnRedirect(cfg) {
-  const target = `${cfg.baseUrl}/privacy/#en`;
+/** /en/privacy/ and /en/terms/ are not separate pages: send people to the English half of /privacy/ or /terms/. */
+export function enRedirect(cfg, slug, title) {
+  const target = `${cfg.baseUrl}/${slug}/#en`;
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url=../../privacy/#en">
+  <meta http-equiv="refresh" content="0; url=../../${slug}/#en">
   <link rel="canonical" href="${esc(target)}">
-  <title>Rein Privacy Policy</title>
+  <title>${esc(title)}</title>
 </head>
 <body>
-  <p><a href="../../privacy/#en">Rein Privacy Policy</a></p>
+  <p><a href="../../${slug}/#en">${esc(title)}</a></p>
 </body>
 </html>
 `;

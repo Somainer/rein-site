@@ -13,7 +13,7 @@ export function notFound(cfg) {
           <a class="btn btn-primary" href="${root}">回到驭言首页</a>
           <a class="btn btn-ghost" href="${root}en/" hreflang="en" lang="en">Rein home</a>
         </p>
-        <p class="nf-links"><a href="${root}privacy/">隐私政策</a> · <a href="${root}privacy/#en" lang="en">Privacy Policy</a></p>
+        <p class="nf-links"><a href="${root}privacy/">隐私政策</a> · <a href="${root}privacy/#en" lang="en">Privacy Policy</a> · <a href="${root}terms/">使用条款</a> · <a href="${root}terms/#en" lang="en">Terms of Use</a></p>
       </div>
     </section>`;
   return page({
@@ -23,7 +23,7 @@ export function notFound(cfg) {
     description: '找不到这个页面。This page doesn’t exist.',
     nav: `<a href="${root}privacy/">隐私</a><a class="lang" href="${root}en/" hreflang="en" lang="en">English</a>`,
     main,
-    footerExtra: `<a href="${root}privacy/">隐私政策</a><a href="${root}en/" hreflang="en" lang="en">English</a>`,
+    footerExtra: `<a href="${root}en/" hreflang="en" lang="en">English</a>`,
     noindex: true,
     bodyClass: 'notfound',
   });

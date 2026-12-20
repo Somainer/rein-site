@@ -14,7 +14,7 @@ Everything that is not decided yet lives in [`site.config.json`](site.config.jso
 
 | Key | What it does |
 |---|---|
-| `developer.zh` / `developer.en` | Developer name in the footer and the privacy policy |
+| `developer.zh` / `developer.en` | Developer name in the footer, the privacy policy and the terms |
 | `contact.url`, `contact.label` | Contact link everywhere on the site, including the privacy policy and terms (`https://…` or `mailto:…`) |
 | `contact.publicChannel` | `true` adds a “this channel is public, don’t post personal data” note to the privacy policy; set `false` for an email address |
 | `testflightUrl` | Empty: no beta button. Set it to the `https://testflight.apple.com/join/…` link and the homepage shows “加入 TestFlight 公测 / Join the TestFlight beta” |

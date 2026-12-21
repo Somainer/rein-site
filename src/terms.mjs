@@ -31,7 +31,7 @@ function zh(cfg) {
           <ul>
             <li>在云端方式里，你可以填写自己的模型服务地址和 Key。这项服务由它的运营方提供，不是开发者提供的。</li>
             <li>你要对自己在该服务上的账户和 Key 负责，遵守该服务的条款，并承担它向你收取的费用。</li>
-            <li>你的 Key 存在你的 iPhone 上，只发给它所属的服务，不会发给开发者。</li>
+            <li>你的 Key 存在你的 iPhone 上（打开「iCloud 同步」时也存在你自己的 iCloud 钥匙串里，见<a href="../privacy/">隐私政策</a>），只发给它所属的服务，不会发给开发者。</li>
           </ul>
         </section>
 
@@ -84,7 +84,7 @@ function en(cfg) {
           <ul>
             <li>With the cloud engine, you can enter your own model service address and key. That service is provided by its operator, not by the developer.</li>
             <li>You are responsible for your account and key with that service, for following its terms, and for any charges it bills you.</li>
-            <li>Your key is stored on your iPhone and is sent only to the service it belongs to, never to the developer.</li>
+            <li>Your key is stored on your iPhone (and, when iCloud Sync is on, in your own iCloud Keychain; see the <a href="../privacy/#en">Privacy Policy</a>) and is sent only to the service it belongs to, never to the developer.</li>
           </ul>
         </section>
 

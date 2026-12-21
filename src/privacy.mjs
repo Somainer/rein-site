@@ -46,7 +46,7 @@ function zh(cfg) {
           <ul>
             <li>驭言不需要注册或登录，没有账号。</li>
             <li>驭言不含广告，也没有接入任何第三方统计、崩溃收集、广告或追踪工具；不读取广告标识符，不跨 App 或网站追踪你。</li>
-            <li>开发者不运营任何会经过你的语音或文字的服务器。安装包里没有预置任何服务地址或密钥：驭言只连接你自己填写的地址（第 5 节），以及你要求下载时的下载来源（第 4 节）。</li>
+            <li>开发者不运营任何会经过你的语音或文字的服务器。iCloud 同步用的是 Apple 的 iCloud，数据在你自己的账户里，不经过开发者。安装包里没有预置任何服务地址或密钥：除了 iCloud 同步，驭言只连接你自己填写的地址（第 5 节），以及你要求下载时的下载来源（第 4 节）。</li>
             <li>因此开发者看不到、也不保存你的录音、文字、便签、设置或使用情况，更不会出售或分享。</li>
           </ul>
         </section>
@@ -56,12 +56,12 @@ function zh(cfg) {
           <p>为了工作，驭言会在你的手机上保存下面这些内容。它们不会发给开发者。</p>
           <ul>
             <li><strong>录音</strong>：麦克风的声音只在听写时实时处理，驭言不会把录音存成文件。</li>
-            <li><strong>便签和历史</strong>：目前只存在这台 iPhone 上驭言自己的存储区（App 和键盘共用的 App Group）里，并标记为不进 iCloud 备份，不会上传给开发者。如果以后加入 iCloud 同步，它会通过你自己的 iCloud 账户进行，数据存在 Apple 为你保管的私有数据库里，开发者读不到；功能上线时我们会更新本政策。</li>
-            <li><strong>服务地址和 Key</strong>：存在 iPhone 的钥匙串里，目前不通过 iCloud 钥匙串同步，也不写进日志。</li>
-            <li><strong>设置</strong>：听写方式、识别语言、各种开关等普通设置。</li>
-            <li><strong>打字习惯</strong>：驭言键盘会记住你选过的候选和打过的新词（最多 3000 条，最久没用的先删），让候选更准。它存在手机上，键盘不会把它发出去。</li>
+            <li><strong>便签和历史（包括历史版本）</strong>：存在这台 iPhone 上驭言自己的存储区（App 和键盘共用的 App Group）里，标记为不进 iCloud 备份。打开「iCloud 同步」（默认打开，可在 设置 › iCloud 同步 里关闭）时，还会存进你自己 Apple 账户的 iCloud 私有数据库（CloudKit），只用来和登录同一个 Apple 账户的其他设备同步；这份数据由 Apple 保管并加密，开发者无法读取，也不会上传给开发者。</li>
+            <li><strong>服务地址和 Key</strong>：存在 iPhone 的钥匙串里，不写进日志。打开「iCloud 同步」时放在 iCloud 钥匙串里，由 Apple 端到端加密，同步到你登录同一个 Apple 账户的其他设备；关闭后，这台设备上的只留在本机、不再同步（iCloud 钥匙串里原有的那份不会被删掉，见第 9 节）。</li>
+            <li><strong>设置</strong>：听写方式、识别语言、各种开关等普通设置。打开「iCloud 同步」时，模型名、润色、纠错强度、提示音、键盘和打字推测的开关等普通设置经你自己的 iCloud 同步；听写方式、识别语言、云端同意等只和这台设备有关的设置不同步。</li>
+            <li><strong>打字习惯</strong>：驭言键盘会记住你选过的候选和打过的新词（最多 3000 条，最久没用的先删），让候选更准。它存在手机上，不进 iCloud 备份，键盘不会把它发出去。打开「iCloud 同步」并给键盘完全访问时，驭言 App 会把它存进你自己的 iCloud、和你的其他设备同步；「清空打字记录」会清掉所有设备上在那以前记下的。</li>
             <li><strong>下载的模型和识别资源</strong>：见第 4 节。</li>
-            <li><strong>诊断记录</strong>：驭言会在手机上保留最近的运行记录，用来排查问题。记录里可能有识别出来的文字和连接情况，但不会有录音和 Key。只有你自己导出并发给别人时，这些记录才会离开手机。</li>
+            <li><strong>诊断记录</strong>：驭言会在手机上保留最近的运行记录，用来排查问题。记录里可能有识别出来的文字和连接情况，但不会有录音和 Key。只有你自己导出并发给别人时，这些记录才会离开手机。诊断记录不同步到 iCloud。</li>
           </ul>
         </section>
 
@@ -99,7 +99,7 @@ function zh(cfg) {
             <li>打字在 iPhone 上完成：拼音和英文的转换用键盘自带的词库，不开「完全访问」也能用。不开「完全访问」时，iOS 不允许键盘联网。</li>
             <li>「完全访问」让键盘和驭言 App 共用一小块存储，用来显示你说的话、把字插进输入框，并打开驭言 App 来录音。听写的录音和连接服务都由驭言 App 完成。</li>
             <li>在密码等安全输入框里，iOS 会自动换回系统键盘，驭言键盘读不到这些内容。</li>
-            <li>打字习惯只存在手机上（第 3 节）。</li>
+            <li>打字习惯存在手机上，键盘不会把它发出去；打开「iCloud 同步」并给键盘完全访问时，由驭言 App 经你自己的 iCloud 同步（第 3 节）。</li>
           </ul>
         </section>
 
@@ -120,6 +120,7 @@ function zh(cfg) {
             <li><strong>你自己选的云端服务</strong>：收到第 5 节所说的内容，按你和它之间的条款处理。</li>
             <li><strong>Hugging Face</strong>：只在你下载本地·智能模型时，收到普通的下载请求。</li>
             <li><strong>Apple</strong>：iOS 负责下载语音识别资源，Apple 的设备端模型在手机上运行。如果你通过 TestFlight 安装并选择发送反馈或崩溃报告，Apple 会把它们转给开发者；如果你在 iOS 里选择与 App 开发者共享分析数据，Apple 可能向开发者提供汇总的使用和崩溃信息。这些由 Apple 的隐私政策约束。</li>
+            <li><strong>Apple（iCloud）</strong>：打开「iCloud 同步」时，便签、设置和打字习惯存进你自己 Apple 账户的 iCloud 私有数据库，服务地址和 Key 存进 iCloud 钥匙串，按 Apple 的隐私政策处理；开发者看不到。</li>
           </ul>
           <p>如果将来驭言需要和第三方共享你的数据（例如开发者提供的托管服务），我们会先更新本政策，在 App 里说明并征得你的同意，并要求对方提供不低于本政策的保护。</p>
         </section>
@@ -129,8 +130,8 @@ function zh(cfg) {
           <ul>
             <li>开发者不保存你的任何数据，所以我们这边没有需要删除的数据。</li>
             <li>便签会一直保留，直到你删除（在便签列表里左滑删除，或者清空历史）。下载的模型可以在 设置 › 已下载 里删除，识别资源可以交还系统。诊断记录只保留最近的一段，旧的会被新的挤掉。</li>
-            <li>删除驭言 App 时，iOS 会删除它的便签、设置、打字习惯和下载的模型。</li>
-            <li>钥匙串里的服务地址和 Key 在删除 App 后可能仍被 iOS 保留。想彻底删除，请在删除 App 之前，到驭言的设置里清空地址和 Key 并保存。</li>
+            <li>删除驭言 App 时，iOS 会删除这台设备上的便签、设置、打字习惯和下载的模型；iCloud 里的副本还在，可以在 iOS 设置 › [你的名字] › iCloud › 管理账户储存空间 › 驭言 里删除。</li>
+            <li>钥匙串里的服务地址和 Key 在删除 App 后可能仍被 iOS 保留；打开过 iCloud 同步时它们也在 iCloud 钥匙串里。想彻底删除，请在删除 App 之前，到驭言的设置里清空地址和 Key 并保存（开着 iCloud 同步时会一起从 iCloud 钥匙串删掉）。</li>
             <li>云端服务那边的数据由该服务保存和删除，请按它的政策联系它。</li>
           </ul>
         </section>
@@ -202,7 +203,7 @@ function en(cfg) {
           <ul>
             <li>Rein has no accounts. There is nothing to sign up for or log in to.</li>
             <li>Rein contains no ads and no third-party analytics, crash reporting, advertising or tracking tools. It does not read the advertising identifier and does not track you across apps or websites.</li>
-            <li>The developer runs no server that your voice or text passes through. No service address or key is built into the app: Rein connects only to addresses you enter yourself (section 5) and to download sources when you ask for a download (section 4).</li>
+            <li>The developer runs no server that your voice or text passes through. iCloud sync uses Apple’s iCloud: the data stays in your own account and does not pass through the developer. No service address or key is built into the app: apart from iCloud sync, Rein connects only to addresses you enter yourself (section 5) and to download sources when you ask for a download (section 4).</li>
             <li>So the developer does not see or store your recordings, text, notes, settings or usage, and does not sell or share them.</li>
           </ul>
         </section>
@@ -212,12 +213,12 @@ function en(cfg) {
           <p>To work, Rein keeps the following on your phone. None of it is sent to the developer.</p>
           <ul>
             <li><strong>Audio</strong>: microphone audio is processed live while you dictate. Rein does not save recordings to files.</li>
-            <li><strong>Notes and history</strong>: today they are stored only on this iPhone, in Rein’s own storage (an App Group shared by the app and the keyboard), excluded from iCloud Backup, and not uploaded to the developer. If iCloud sync is added later, it will go through your own iCloud account, with the data kept in Apple’s private database for you, which the developer cannot read; we will update this policy when it ships.</li>
-            <li><strong>Service addresses and keys</strong>: stored in the iPhone Keychain, currently not synced through iCloud Keychain, and not written to logs.</li>
-            <li><strong>Settings</strong>: engine choice, recognition languages, toggles and similar preferences.</li>
-            <li><strong>Typing habits</strong>: the Rein keyboard remembers candidates you picked and new words you typed (up to 3,000 entries; the least recently used go first) to rank suggestions better. It is kept on the phone, and the keyboard does not send it anywhere.</li>
+            <li><strong>Notes and history (including earlier versions)</strong>: stored on this iPhone in Rein’s own storage (an App Group shared by the app and the keyboard) and excluded from iCloud Backup. When <span lang="zh-Hans">iCloud 同步</span> (iCloud Sync) is on (it is on by default and can be turned off under Settings › <span lang="zh-Hans">iCloud 同步</span>), they are also stored in the private iCloud database (CloudKit) of your own Apple Account, used only to sync with your other devices signed in to the same Apple Account. Apple keeps this data encrypted; the developer cannot read it, and it is not uploaded to the developer.</li>
+            <li><strong>Service addresses and keys</strong>: stored in the iPhone Keychain and not written to logs. When iCloud Sync is on, they are kept in iCloud Keychain, end-to-end encrypted by Apple, and synced to your other devices signed in to the same Apple Account. When you turn it off, this device keeps them only on the device and stops syncing them (the copy already in iCloud Keychain is not deleted; see section 9).</li>
+            <li><strong>Settings</strong>: engine choice, recognition languages, toggles and similar preferences. When iCloud Sync is on, ordinary settings such as model names, polishing, correction strength, sounds, and the keyboard and typing-guess toggles sync through your own iCloud. Settings that only concern this device, such as the engine choice, recognition languages and cloud consent, do not sync.</li>
+            <li><strong>Typing habits</strong>: the Rein keyboard remembers candidates you picked and new words you typed (up to 3,000 entries; the least recently used go first) to rank suggestions better. It is kept on the phone, excluded from iCloud Backup, and the keyboard does not send it anywhere. When iCloud Sync is on and the keyboard has Full Access, the Rein app stores it in your own iCloud and syncs it with your other devices; <span lang="zh-Hans">清空打字记录</span> (Clear Typing History) clears what was recorded before then on all your devices.</li>
             <li><strong>Downloaded model and speech assets</strong>: see section 4.</li>
-            <li><strong>Diagnostics</strong>: Rein keeps a record of recent activity on the phone to help track down problems. It may contain recognized text and connection events, but not audio or keys. It leaves the phone only if you export it and send it to someone yourself.</li>
+            <li><strong>Diagnostics</strong>: Rein keeps a record of recent activity on the phone to help track down problems. It may contain recognized text and connection events, but not audio or keys. It leaves the phone only if you export it and send it to someone yourself. Diagnostics do not sync to iCloud.</li>
           </ul>
         </section>
 
@@ -255,7 +256,7 @@ function en(cfg) {
             <li>Typing happens on the iPhone: pinyin and English are converted with the keyboard’s built-in dictionary, and it works without Full Access. Without Full Access, iOS does not let the keyboard use the network.</li>
             <li>Full Access lets the keyboard share a small storage area with the Rein app, so it can show what you said, insert text into the field, and open the Rein app to record. Recording and connecting to services are done by the Rein app.</li>
             <li>In password and other secure fields, iOS switches back to the system keyboard, so the Rein keyboard cannot read them.</li>
-            <li>Typing habits stay on the phone (section 3).</li>
+            <li>Typing habits are kept on the phone, and the keyboard does not send them anywhere. When iCloud Sync is on and the keyboard has Full Access, the Rein app syncs them through your own iCloud (section 3).</li>
           </ul>
         </section>
 
@@ -276,6 +277,7 @@ function en(cfg) {
             <li><strong>The cloud service you chose</strong> receives what section 5 describes, under the terms between you and that service.</li>
             <li><strong>Hugging Face</strong> receives an ordinary download request, only when you download the On-device · Smart model.</li>
             <li><strong>Apple</strong>: iOS downloads speech recognition assets, and Apple’s on-device models run on the phone. If you install through TestFlight and choose to send feedback or crash reports, Apple passes them to the developer. If you choose in iOS to share analytics with app developers, Apple may give the developer aggregated usage and crash information. Apple’s privacy policy governs these.</li>
+            <li><strong>Apple (iCloud)</strong>: when iCloud Sync is on, notes, settings and typing habits are stored in the private iCloud database of your own Apple Account, and service addresses and keys in iCloud Keychain, handled under Apple’s privacy policy. The developer cannot see them.</li>
           </ul>
           <p>If Rein ever needs to share your data with a third party (for example, a hosted service run by the developer), we will update this policy first, explain it in the app and ask for your consent, and require that party to protect your data at least as well as this policy does.</p>
         </section>
@@ -285,8 +287,8 @@ function en(cfg) {
           <ul>
             <li>The developer stores none of your data, so there is nothing on our side to delete.</li>
             <li>Notes are kept until you delete them (swipe left in the notes list, or clear the history). The downloaded model can be deleted under Settings › <span lang="zh-Hans">已下载</span> (Downloaded), and speech assets can be handed back to the system. Diagnostics keep only the most recent activity; older entries are overwritten.</li>
-            <li>When you delete the Rein app, iOS deletes its notes, settings, typing habits and downloaded model.</li>
-            <li>iOS may keep Keychain items, such as your service addresses and keys, after the app is deleted. To remove them, clear the address and key in Rein’s Settings and save before deleting the app.</li>
+            <li>When you delete the Rein app, iOS deletes the notes, settings, typing habits and downloaded model on this device. The copies in iCloud remain; you can delete them in iOS Settings › [your name] › iCloud › Manage Account Storage › <span lang="zh-Hans">驭言</span> (Rein).</li>
+            <li>iOS may keep Keychain items, such as your service addresses and keys, after the app is deleted; if iCloud Sync has been on, they are also in iCloud Keychain. To remove them, clear the address and key in Rein’s Settings and save before deleting the app (with iCloud Sync on, this also removes them from iCloud Keychain).</li>
             <li>Data held by a cloud service is kept and deleted by that service; contact it under its own policy.</li>
           </ul>
         </section>

@@ -47,7 +47,7 @@ src/home.mjs         homepage copy (zh, en) and markup
 src/privacy.mjs      privacy policy text (zh, en)
 src/terms.mjs        terms of use text (zh, en)
 src/notfound.mjs     404 page
-src/assets/          style.css, logo, icons, screenshots (real app screenshots, light and dark)
+src/assets/          style.css, logo, icons, screenshots (shots/<name>-light.webp and <name>-dark.webp, real app screenshots)
 .github/workflows/   GitHub Pages deployment (GitHub Actions)
 CUSTOM_DOMAIN.md     how rein.somainer.com is connected
 ```

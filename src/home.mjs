@@ -76,7 +76,7 @@ const S = {
       where: [
         { name: '打字', tag: '在手机上完成', body: '拼音、纠错和联想用键盘自带的词库，不联网。' },
         { name: '听写', tag: '看你选的方式', body: '本地方式在 iPhone 上识别。云端方式把声音直接发到你自己填的服务。' },
-        { name: '整句推测', tag: '可选，用你自己的服务', body: '候选里标着 ✦ 的那条。用云端方式并同意后，会把正在拼的字母和光标附近的文字发给你填的服务来猜整句。可以在设置里关掉。' },
+        { name: '整句推测', tag: '云端方式下，用你自己的服务', body: '候选里标着 ✦ 的那条。用云端方式并同意后默认开着，会把正在拼的字母和光标附近的文字发给你填的服务来猜整句。可以在设置里关掉。' },
       ],
     },
     enginesTitle: '三种听写方式，随时切换',
@@ -175,7 +175,7 @@ const S = {
       where: [
         { name: 'Typing', tag: 'On your phone', body: 'Pinyin, typo correction and next-word suggestions use the keyboard’s built-in dictionary, offline.' },
         { name: 'Dictation', tag: 'Depends on your engine', body: 'On-device engines recognize speech on your iPhone. Cloud sends audio straight to the service you entered.' },
-        { name: 'Whole-phrase guess', tag: 'Optional, uses your own service', body: 'The candidate marked ✦. With the Cloud engine and your consent, the letters you’re composing and the text near the cursor go to the service you entered to guess the whole phrase. You can turn it off in Settings.' },
+        { name: 'Whole-sentence guess', tag: 'With Cloud, uses your own service', body: 'The candidate marked ✦. On by default once you use the Cloud engine and agree: the letters you’re composing and the text near the cursor go to the service you entered to guess the whole sentence. You can turn it off in Settings.' },
       ],
     },
     enginesTitle: 'Three engines. Switch any time.',

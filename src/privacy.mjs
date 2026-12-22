@@ -61,7 +61,7 @@ function zh(cfg) {
             <li><strong>设置</strong>：听写方式、识别语言、各种开关等普通设置。打开「iCloud 同步」时，模型名、润色、纠错强度、提示音、键盘和打字推测的开关等普通设置经你自己的 iCloud 同步；听写方式、识别语言、云端同意等只和这台设备有关的设置不同步。</li>
             <li><strong>打字习惯</strong>：驭言键盘会记住你选过的候选和打过的新词（最多 3000 条，最久没用的先删），让候选更准。它存在手机上，不进 iCloud 备份，键盘不会把它发出去。打开「iCloud 同步」并给键盘完全访问时，驭言 App 会把它存进你自己的 iCloud、和你的其他设备同步；「清空打字记录」会清掉所有设备上在那以前记下的。</li>
             <li><strong>下载的模型和识别资源</strong>：见第 4 节。</li>
-            <li><strong>诊断记录</strong>：驭言会在手机上保留最近的运行记录，用来排查问题。记录里可能有识别出来的文字和连接情况，但不会有录音和 Key。只有你自己导出并发给别人时，这些记录才会离开手机。诊断记录不同步到 iCloud。</li>
+            <li><strong>诊断记录</strong>：驭言会在手机上保留最近的运行记录，用来排查问题。记录里可能有识别出来的文字、每句话的时长、音量和有音高的比例、剩余内存，以及连接情况，但不会有录音和 Key。只有你自己导出并发给别人时，这些记录才会离开手机。诊断记录不同步到 iCloud。</li>
           </ul>
         </section>
 
@@ -222,7 +222,7 @@ function en(cfg) {
             <li><strong>Settings</strong>: engine choice, recognition languages, toggles and similar preferences. When iCloud Sync is on, ordinary settings such as model names, polishing, correction strength, sounds, and the keyboard and typing-guess toggles sync through your own iCloud. Settings that only concern this device, such as the engine choice, recognition languages and cloud consent, do not sync.</li>
             <li><strong>Typing habits</strong>: the Rein keyboard remembers candidates you picked and new words you typed (up to 3,000 entries; the least recently used go first) to rank suggestions better. It is kept on the phone, excluded from iCloud Backup, and the keyboard does not send it anywhere. When iCloud Sync is on and the keyboard has Full Access, the Rein app stores it in your own iCloud and syncs it with your other devices; <span lang="zh-Hans">清空打字记录</span> (Clear Typing History) clears what was recorded before then on all your devices.</li>
             <li><strong>Downloaded model and speech assets</strong>: see section 4.</li>
-            <li><strong>Diagnostics</strong>: Rein keeps a record of recent activity on the phone to help track down problems. It may contain recognized text and connection events, but not audio or keys. It leaves the phone only if you export it and send it to someone yourself. Diagnostics do not sync to iCloud.</li>
+            <li><strong>Diagnostics</strong>: Rein keeps a record of recent activity on the phone to help track down problems. It may contain recognized text, the length, loudness and share of pitched sound of each sentence, the memory left, and connection events, but not audio or keys. It leaves the phone only if you export it and send it to someone yourself. Diagnostics do not sync to iCloud.</li>
           </ul>
         </section>
 

@@ -87,7 +87,7 @@ function zh(cfg) {
               </ul>
             </li>
             <li><strong>文本模型（可选）</strong>：如果你另外配置了一个文本模型来润色和改写，要处理的文字和你的指令会发到你为它填写的地址。点「测试连接」时，驭言会向这个地址请求模型列表，并发送一次很短的测试请求。</li>
-            <li><strong>键盘里的云端功能</strong>：如果你在驭言键盘里打开了借助你的云端模型猜候选的功能（例如 Live 打字猜测），你正在拼写的字母和光标附近的一段文字会发到你设置的服务。</li>
+            <li><strong>键盘里的云端功能</strong>：用云端方式、并且你同意过发送时，驭言键盘的「模型推测整句」默认开着，可以在设置里关掉。开着时，你正在拼写的字母和光标附近的一段文字会发到你设置的服务。</li>
             <li><strong>由你选择的服务</strong>：这些服务按它们自己的条款和隐私政策处理数据，包括保存多久。开发者访问不到这些数据，也无法控制它们。使用前请先读一读该服务的隐私政策。</li>
             <li><strong>加密</strong>：请尽量使用 wss:// 或 https:// 开头的加密地址。驭言也接受 ws:// 或 http:// 地址（例如局域网里的服务），这类连接不加密。连接局域网里的地址时，iOS 可能会请求「本地网络」权限。</li>
           </ul>
@@ -99,6 +99,7 @@ function zh(cfg) {
             <li>打字在 iPhone 上完成：拼音和英文的转换用键盘自带的词库，不开「完全访问」也能用。不开「完全访问」时，iOS 不允许键盘联网。</li>
             <li>「完全访问」让键盘和驭言 App 共用一小块存储，用来显示你说的话、把字插进输入框，也让键盘能联网，并在需要时打开驭言 App。</li>
             <li>用云端方式、并且你同意过发送时，在键盘上听写默认由键盘自己收音，直接连到你填写的服务，不经过驭言 App，也不经过开发者；可以在 设置 › 键盘 里关掉「免跳转听写」。用本地方式、还没同意云端、没允许麦克风，或者键盘收不到声音时，由驭言 App 收音。</li>
+            <li>用云端方式、并且你同意过发送时，键盘出现后会先为听写连上你填写的服务，这样点麦克风就能马上开始。这条连接会用到你的 Key，不发送声音和文字；2 分钟没用到，或者收起键盘，就会断开。开着「模型推测整句」时，键盘还会为打字另开一条连接，先发一条固定的测试内容和一小段静音来准备，里面没有你的声音和文字；收起键盘时断开。</li>
             <li>在密码等安全输入框里，iOS 会自动换回系统键盘，驭言键盘读不到这些内容。</li>
             <li>打字习惯存在手机上，键盘不会把它发出去；打开「iCloud 同步」并给键盘完全访问时，由驭言 App 经你自己的 iCloud 同步（第 3 节）。</li>
           </ul>
@@ -247,7 +248,7 @@ function en(cfg) {
               </ul>
             </li>
             <li><strong>Text model (optional)</strong>: if you also set up a text model for polishing and rewriting, the text to be processed and your instruction are sent to the address you entered for it. When you tap <span lang="zh-Hans">测试连接</span> (Test Connection), Rein asks that address for its model list and sends one very short test request.</li>
-            <li><strong>Cloud features in the keyboard</strong>: if you turn on a keyboard feature that uses your cloud model to guess candidates (such as Live typing guess), the letters you are composing and a piece of the text around the cursor are sent to the service you set up.</li>
+            <li><strong>Cloud features in the keyboard</strong>: when you use the cloud option and have agreed to sending, whole-sentence guessing in the Rein keyboard is on by default, and you can turn it off in Settings. While it is on, the letters you are composing and a piece of the text around the cursor are sent to the service you set up.</li>
             <li><strong>Services you choose</strong>: these services handle data under their own terms and privacy policies, including how long they keep it. The developer has no access to that data and no control over it. Please read the service’s privacy policy before you use it.</li>
             <li><strong>Encryption</strong>: use encrypted addresses starting with wss:// or https:// where you can. Rein also accepts ws:// or http:// addresses (for example a server on your local network); those connections are not encrypted. iOS may ask for Local Network permission when you connect to an address on your local network.</li>
           </ul>
@@ -259,6 +260,7 @@ function en(cfg) {
             <li>Typing happens on the iPhone: pinyin and English are converted with the keyboard’s built-in dictionary, and it works without Full Access. Without Full Access, iOS does not let the keyboard use the network.</li>
             <li>Full Access lets the keyboard share a small storage area with the Rein app, so it can show what you said and insert text into the field. It also lets the keyboard use the network and open the Rein app when needed.</li>
             <li>When you use the cloud option and have agreed to sending, dictation on the keyboard is by default recorded by the keyboard itself, which connects directly to the service you entered, without going through the Rein app or the developer. You can turn this off under Settings › <span lang="zh-Hans">键盘</span> (Keyboard) › <span lang="zh-Hans">免跳转听写</span> (Dictate Without Switching Apps). The Rein app records instead when you use an on-device option, have not agreed to the cloud option, have not allowed the microphone, or the keyboard receives no sound.</li>
+            <li>When you use the cloud option and have agreed to sending, the keyboard connects to the service you entered as soon as it appears, so dictation can start right after you tap the microphone. This connection uses your key and sends no audio or text. It closes when you dismiss the keyboard, or after 2 minutes without use. If whole-sentence guessing is on, the keyboard also opens a second connection for typing. To get ready, it sends a fixed test message and a moment of silence, with none of your audio or text. It closes when you dismiss the keyboard.</li>
             <li>In password and other secure fields, iOS switches back to the system keyboard, so the Rein keyboard cannot read them.</li>
             <li>Typing habits are kept on the phone, and the keyboard does not send them anywhere. When iCloud Sync is on and the keyboard has Full Access, the Rein app syncs them through your own iCloud (section 3).</li>
           </ul>

@@ -58,3 +58,16 @@ Every statement in `src/privacy.mjs` was checked against the app’s source code
 data (a new cloud feature, sync, a hosted service, diagnostics export…), update the policy in the same release and
 bump `privacyEffectiveDate`. The policy describes what the app does today; it does not promise that a feature will
 never exist.
+
+Where individual facts come from in the app’s code:
+
+- **Section 6, connections opened when the keyboard appears** (cloud option, after consent):
+  - Dictation: connection only, no audio or text; closed after 2 minutes unused or when the keyboard is dismissed.
+    `WarmTransport.swift` (`maxIdle` = 120 s, `prewarm`, `cool`), `InPlaceDictation.swift` (`keyboardShown`,
+    `keyboardGone`), `KeyboardSession.warmTarget`.
+  - Typing, while whole-sentence guessing is on: a session prepared with a fixed request (the letters `nihao`) and a few
+    seconds of digital silence; closed when the keyboard is dismissed. `LiveTypingClient.swift` (`warmUp`, `burst`,
+    `startClock`), `KeyboardViewController.swift` (`setUpGuessing`, `viewWillDisappear`).
+- **Section 5, whole-sentence guessing is on by default**: `TypingGuessSettings.enabledDefault`; needs Full Access and
+  cloud consent (`TypingGuessSetup.choose`, `CloudConsent.allowsKeyboardLive`). The switch is 设置 › 键盘打字 › 模型推测整句
+  (`SettingsView.swift`); these labels are in Chinese in the English interface too.

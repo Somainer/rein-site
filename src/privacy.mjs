@@ -81,7 +81,7 @@ function zh(cfg) {
             <li><strong>直接连接</strong>：连接从你的 iPhone 直接到你填写的地址，例如某家实时语音模型服务商的接口，用的是你自己的 Key。中间不经过开发者运营的任何服务器。</li>
             <li><strong>听写时发送的内容</strong>：
               <ul>
-                <li>麦克风的声音（16 kHz 单声道），从你开始听写到停止、暂停或进入待命为止；</li>
+                <li>麦克风的声音（24 kHz 单声道），从你开始听写到停止、暂停或进入待命为止；</li>
                 <li>你正在编辑的文字（当前段落，以及最近写好、还能修改的段落）和你说的修改指令；</li>
                 <li>在驭言键盘里听写时，还有输入框回车键的类型（例如「发送」），以及输入框里光标前最多 60 个字符，帮助模型理解上下文。驭言不会发送你正在用的是哪个 App。</li>
               </ul>
@@ -97,7 +97,8 @@ function zh(cfg) {
           <h2>6. 驭言键盘</h2>
           <ul>
             <li>打字在 iPhone 上完成：拼音和英文的转换用键盘自带的词库，不开「完全访问」也能用。不开「完全访问」时，iOS 不允许键盘联网。</li>
-            <li>「完全访问」让键盘和驭言 App 共用一小块存储，用来显示你说的话、把字插进输入框，并打开驭言 App 来录音。听写的录音和连接服务都由驭言 App 完成。</li>
+            <li>「完全访问」让键盘和驭言 App 共用一小块存储，用来显示你说的话、把字插进输入框，也让键盘能联网，并在需要时打开驭言 App。</li>
+            <li>用云端方式、并且你同意过发送时，在键盘上听写默认由键盘自己收音，直接连到你填写的服务，不经过驭言 App，也不经过开发者；可以在 设置 › 键盘 里关掉「免跳转听写」。用本地方式、还没同意云端、没允许麦克风，或者键盘收不到声音时，由驭言 App 收音。</li>
             <li>在密码等安全输入框里，iOS 会自动换回系统键盘，驭言键盘读不到这些内容。</li>
             <li>打字习惯存在手机上，键盘不会把它发出去；打开「iCloud 同步」并给键盘完全访问时，由驭言 App 经你自己的 iCloud 同步（第 3 节）。</li>
           </ul>
@@ -108,7 +109,8 @@ function zh(cfg) {
           <ul>
             <li>打开驭言不会自动开麦克风。只有你点了「开始听写」或驭言键盘上的麦克风，才会开始收音；麦克风开着时，屏幕顶部有橙色标记。</li>
             <li>在驭言里听写时，App 进入后台或锁屏就会停止收音。</li>
-            <li>从键盘开始的听写由驭言 App 在后台收音。3 分钟没说话后，听写会结束，或者按你的设置进入「待命」（默认 15 分钟，可选不待命、5、15 或 30 分钟）。待命时驭言断开服务、丢掉声音、不再发送任何内容，只是麦克风保持打开（橙色标记仍然亮着），方便你在键盘上点一下接着说。点「结束」、来电或其他 App 占用麦克风、锁屏、关掉驭言时，听写会立即结束并关闭麦克风。</li>
+            <li>在键盘里收音时，收起键盘、换输入框、锁屏、来电，或者 3 分钟没说话，听写都会结束并关闭麦克风，没有待命。</li>
+            <li>由驭言 App 在后台收音时，3 分钟没说话后，听写会结束，或者按你的设置进入「待命」（默认 15 分钟，可选不待命、5、15 或 30 分钟）。待命时驭言断开服务、丢掉声音、不再发送任何内容，只是麦克风保持打开（橙色标记仍然亮着），方便你在键盘上点一下接着说。点「结束」、来电或其他 App 占用麦克风、锁屏、关掉驭言时，听写会立即结束并关闭麦克风。</li>
             <li>「语音识别」权限用于本地方式的设备端识别。麦克风和语音识别权限都可以随时在 iOS 设置 › 驭言 里关闭。</li>
           </ul>
         </section>
@@ -140,6 +142,7 @@ function zh(cfg) {
           <h2>10. 撤回同意和你的选择</h2>
           <ul>
             <li><strong>停用云端</strong>：在 设置 › 语音引擎 里换成本地·听写或本地·智能，驭言就不再连接云端服务；也可以清空服务地址和 Key、关掉文本模型。</li>
+            <li><strong>撤回同意</strong>：在 设置 › 隐私 里点「撤回同意」，驭言就不再把内容发到云端，并换成本地·听写。</li>
             <li><strong>键盘</strong>：关掉驭言键盘的「完全访问」，或在 iOS 设置 › 通用 › 键盘 里移除驭言键盘。键盘里借助云端的功能可以随时关掉。</li>
             <li><strong>权限</strong>：在 iOS 设置 › 驭言 里关闭麦克风或语音识别权限。</li>
             <li><strong>提问和请求</strong>：随时可以通过 ${c} 联系我们。开发者不持有你的数据，我们会告诉你怎样在手机上自己删除。${cfg.contact.publicChannel ? '请注意：这个渠道是公开的，请不要在里面贴出个人信息、Key 或便签内容。' : ''}</li>
@@ -238,7 +241,7 @@ function en(cfg) {
             <li><strong>Direct connection</strong>: the connection goes straight from your iPhone to the address you entered, for example a realtime speech model provider’s endpoint, using your own key. It does not pass through any server run by the developer.</li>
             <li><strong>What is sent while you dictate</strong>:
               <ul>
-                <li>microphone audio (16 kHz mono), from when you start dictating until you stop, pause, or standby begins;</li>
+                <li>microphone audio (24 kHz mono), from when you start dictating until you stop, pause, or standby begins;</li>
                 <li>the text you are editing (the current paragraph and recently written paragraphs that can still be changed) and your spoken edit instructions;</li>
                 <li>when dictating with the Rein keyboard, also the type of the text field’s return key (for example “Send”) and up to 60 characters before the cursor in that field, to give the model context. Rein does not send which app you are typing in.</li>
               </ul>
@@ -254,7 +257,8 @@ function en(cfg) {
           <h2>6. The Rein keyboard</h2>
           <ul>
             <li>Typing happens on the iPhone: pinyin and English are converted with the keyboard’s built-in dictionary, and it works without Full Access. Without Full Access, iOS does not let the keyboard use the network.</li>
-            <li>Full Access lets the keyboard share a small storage area with the Rein app, so it can show what you said, insert text into the field, and open the Rein app to record. Recording and connecting to services are done by the Rein app.</li>
+            <li>Full Access lets the keyboard share a small storage area with the Rein app, so it can show what you said and insert text into the field. It also lets the keyboard use the network and open the Rein app when needed.</li>
+            <li>When you use the cloud option and have agreed to sending, dictation on the keyboard is by default recorded by the keyboard itself, which connects directly to the service you entered, without going through the Rein app or the developer. You can turn this off under Settings › <span lang="zh-Hans">键盘</span> (Keyboard) › <span lang="zh-Hans">免跳转听写</span> (Dictate Without Switching Apps). The Rein app records instead when you use an on-device option, have not agreed to the cloud option, have not allowed the microphone, or the keyboard receives no sound.</li>
             <li>In password and other secure fields, iOS switches back to the system keyboard, so the Rein keyboard cannot read them.</li>
             <li>Typing habits are kept on the phone, and the keyboard does not send them anywhere. When iCloud Sync is on and the keyboard has Full Access, the Rein app syncs them through your own iCloud (section 3).</li>
           </ul>
@@ -265,7 +269,8 @@ function en(cfg) {
           <ul>
             <li>Opening Rein does not turn on the microphone. Recording starts only when you tap <span lang="zh-Hans">开始听写</span> (Start Dictation) or the mic on the Rein keyboard; while the microphone is on, iOS shows an orange indicator at the top of the screen.</li>
             <li>When you dictate in the Rein app, recording stops as soon as the app goes to the background or the screen locks.</li>
-            <li>Dictation started from the keyboard is recorded by the Rein app in the background. After 3 minutes without speech, dictation ends, or enters standby if you have it turned on (15 minutes by default; you can choose off, 5, 15 or 30 minutes). In standby, Rein disconnects from the service, discards audio and sends nothing; only the microphone stays on (the orange indicator stays lit) so you can tap the keyboard mic and keep talking. Dictation ends and the microphone turns off immediately when you tap <span lang="zh-Hans">结束</span> (End), when a call or another app takes the microphone, when the screen locks, or when Rein is closed.</li>
+            <li>When the keyboard itself is recording, dictation ends and the microphone turns off when you dismiss the keyboard, move to another text field, lock the screen, get a call, or do not speak for 3 minutes. There is no standby.</li>
+            <li>When the Rein app records in the background for the keyboard, after 3 minutes without speech, dictation ends, or enters standby if you have it turned on (15 minutes by default; you can choose off, 5, 15 or 30 minutes). In standby, Rein disconnects from the service, discards audio and sends nothing; only the microphone stays on (the orange indicator stays lit) so you can tap the keyboard mic and keep talking. Dictation ends and the microphone turns off immediately when you tap <span lang="zh-Hans">结束</span> (End), when a call or another app takes the microphone, when the screen locks, or when Rein is closed.</li>
             <li>Speech Recognition permission is used for on-device recognition. You can turn off Microphone and Speech Recognition access at any time in iOS Settings › Rein.</li>
           </ul>
         </section>
@@ -297,6 +302,7 @@ function en(cfg) {
           <h2>10. Withdrawing consent and your choices</h2>
           <ul>
             <li><strong>Stop using the cloud</strong>: switch to On-device · Dictation or On-device · Smart under Settings › <span lang="zh-Hans">语音引擎</span> (Voice Engine), and Rein stops connecting to cloud services. You can also clear the service address and key and turn off the text model.</li>
+            <li><strong>Withdraw consent</strong>: tap <span lang="zh-Hans">撤回同意</span> (Withdraw Consent) under Settings › <span lang="zh-Hans">隐私</span> (Privacy). Rein then stops sending content to the cloud and switches to on-device dictation.</li>
             <li><strong>Keyboard</strong>: turn off Full Access for the Rein keyboard, or remove it in iOS Settings › General › Keyboard. Keyboard features that use the cloud can be turned off at any time.</li>
             <li><strong>Permissions</strong>: turn off Microphone or Speech Recognition access in iOS Settings › Rein.</li>
             <li><strong>Questions and requests</strong>: contact us at any time through ${c}. Because the developer holds none of your data, we will explain how to delete it on your phone yourself.${cfg.contact.publicChannel ? ' Please note this channel is public: don’t post personal information, keys or note contents there.' : ''}</li>

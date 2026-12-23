@@ -26,6 +26,7 @@ if (!/^(https:\/\/|mailto:)/.test(cfg.contact?.url ?? '')) fail('contact.url mus
 if (!cfg.contact?.label?.zh || !cfg.contact?.label?.en) fail('contact.label.zh and contact.label.en are required');
 if (!cfg.developer?.zh || !cfg.developer?.en) fail('developer.zh and developer.en are required');
 if (cfg.testflightUrl && !/^https:\/\/testflight\.apple\.com\//.test(cfg.testflightUrl)) fail('testflightUrl must be a https://testflight.apple.com/ link, or empty to hide the button');
+if (cfg.mac?.downloadUrl && !/^https:\/\//.test(cfg.mac.downloadUrl)) fail('mac.downloadUrl must be https://… ({version} is filled in from mac.version), or empty');
 for (const k of ['privacyEffectiveDate', 'termsEffectiveDate']) if (!/^\d{4}-\d{2}-\d{2}$/.test(cfg[k] ?? '')) fail(`${k} must be YYYY-MM-DD`);
 
 // ---- build -----------------------------------------------------------------------------------
@@ -33,6 +34,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'src/assets'), join(out, 'assets'), { recursive: true });
 
+if (!cfg.mac.downloadUrl) console.warn('build: mac.downloadUrl is empty: no Mac download button');
 const pages = {
   'index.html': home(cfg, 'zh'),
   'en/index.html': home(cfg, 'en'),

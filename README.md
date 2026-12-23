@@ -1,6 +1,6 @@
 # rein-site
 
-Homepage, privacy policy and terms of use for **驭言 Rein**, the iPhone voice notes app and keyboard.
+Homepage, privacy policy and terms of use for **驭言 Rein**, dictation and an input method for Mac and iPhone.
 
 - Homepage: <https://rein.somainer.com/> (中文) · <https://rein.somainer.com/en/> (English)
 - Privacy policy: <https://rein.somainer.com/privacy/> (中文 and English on one page; English at `#en`)
@@ -15,6 +15,8 @@ Everything that is not decided yet lives in [`site.config.json`](site.config.jso
 | Key | What it does |
 |---|---|
 | `developer.zh` / `developer.en` | Developer name in the footer, the privacy policy and the terms |
+| `mac.version`, `mac.minimumMacOS` | Version and requirement next to the Mac download. The version number is written nowhere else |
+| `mac.downloadUrl` | Mac installer, `https://…`; `{version}` is filled in from `mac.version`. **Empty: the site has no Mac download button.** A `releases/latest/download/…` link only finds releases that are not marked as pre-release |
 | `contact.url`, `contact.label` | Contact link everywhere on the site, including the privacy policy and terms (`https://…` or `mailto:…`) |
 | `contact.publicChannel` | `true` adds a “this channel is public, don’t post personal data” note to the privacy policy; set `false` for an email address |
 | `testflightUrl` | Empty: no beta button. Set it to the `https://testflight.apple.com/join/…` link and the homepage shows “加入 TestFlight 公测 / Join the TestFlight beta” |
@@ -47,7 +49,8 @@ src/home.mjs         homepage copy (zh, en) and markup
 src/privacy.mjs      privacy policy text (zh, en)
 src/terms.mjs        terms of use text (zh, en)
 src/notfound.mjs     404 page
-src/assets/          style.css, logo, icons, screenshots (shots/<name>-light.webp and <name>-dark.webp, real app screenshots)
+src/assets/          home.css (homepage), style.css (the other pages), logo, icons, og.png and og-en.png (share images)
+src/assets/home/     homepage screenshots, <name>-light.webp and <name>-dark.webp
 .github/workflows/   GitHub Pages deployment (GitHub Actions)
 CUSTOM_DOMAIN.md     how rein.somainer.com is connected
 ```
@@ -76,5 +79,12 @@ Where individual facts come from in the app’s code:
 - **Section 5, guessing sentences online on the Mac**: `Guess.swift` (`beforeChars` = 300), `DeskGuesser.swift` (`hold` =
   300 s), `OnlineGuess.swift` (asked for separately; which fields are left out).
 - **Section 5, connecting ahead of dictation on the Mac**: `DialAhead.swift`, `WarmTransport.swift` (`maxIdle` = 120 s).
+- **Section 3, what stays on the Mac**: `MacSettings.swift` (`MacKeychain`: items are not synchronizable), `NoteDesk.swift` (notes in
+  the app’s own folder); the Mac app has no iCloud entitlement and does not link the sync code. Text written into other apps:
+  `WrittenHistory.swift` (`retention` = 7 days), cleared with 清除记录 under 设置 › 隐私和记录 (`SettingsView.swift`).
+- **Section 5, what is sent while you dictate on the Mac**: `MacSession.swift` (`HostInfo`: the app’s name, 120 characters before the
+  cursor), `WriteRouting.swift` (`skipSecure`: password fields).
+- **Section 9, moving the Mac app to the Trash**: data is in `~/Library` (`NoteDesk.swift`, `WrittenHistory.swift`, the typing and
+  vocabulary group folders); macOS leaves it and the Keychain items in place.
 - **Section 8, AI tools you connect on the Mac**: `AgentTools.swift` (words and readings only), `AgentToolsView.swift` (off by
   default).

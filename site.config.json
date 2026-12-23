@@ -19,6 +19,12 @@
 
   "testflightUrl": "https://testflight.apple.com/join/srX6Sb24",
 
+  "mac": {
+    "version": "0.3.3",
+    "downloadUrl": "https://github.com/Somainer/rein-site/releases/latest/download/Rein-Mac.dmg",
+    "minimumMacOS": "26"
+  },
+
   "privacyEffectiveDate": "2026-12-23",
 
   "termsEffectiveDate": "2026-12-21",

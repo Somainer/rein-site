@@ -1,372 +1,284 @@
-import { esc } from './util.mjs';
+import { esc, logo, contactLink } from './util.mjs';
 import { page } from './layout.mjs';
 
-// Homepage copy. Every product claim here matches the app's behaviour; the privacy claims are a summary of
-// privacy.mjs (see README.md for where each fact comes from).
+// Homepage copy, Chinese and English. The page follows one sentence: it is said, one character of it is changed, and
+// the same thing then happens on the Mac and on the iPhone. Every claim matches the apps' behaviour.
+//
+// The English page differs where the apps do: the Mac app has no English interface, and swapping two sentences by
+// voice is recognised in Chinese only.
+
+
 const S = {
   zh: {
-    path: '/',
-    title: '驭言 Rein — 说话，就是打字',
-    description: '驭言是 iPhone 上的语音便签和键盘：你说，它写；说「改成四点」「删掉最后一句」「正式一点」，它就改。听写和修改可以全在手机上完成，也可以连你自己的模型服务。',
-    nav: { features: '功能', keyboard: '键盘', engines: '听写方式', privacy: '隐私' },
-    eyebrow: 'iPhone 语音便签 · 键盘',
-    h1: '<span class="nw">说话，</span><span class="nw">就是打字。</span>',
-    lede: '驭言把你说的话实时写成字。想改的时候直接说「改成四点」「删掉最后一句」「正式一点」，它就改好；每处改动都像修订模式一样标出来，点一下就能撤销。',
-    ctaBeta: '加入 TestFlight 公测',
-    ctaTour: '看看它能做什么',
-    ctaPrivacy: '隐私政策',
-    meta: (ios) => [`适用于 iPhone`, `需要 iOS ${ios} 或更新版本`, `不用注册`],
-    heroAlt: '驭言的欢迎页：「说话，就是打字」，示例里把「三点」改成了「四点」，下面列着边说边写、说一句就改、在任何 App 里用三项功能。',
-    featuresTitle: '边说边写，说改就改',
-    featuresLede: '写作台和键盘用的是同一套本事：听你说，分清哪些是要写的字、哪些是说给它听的话。',
-    features: [
-      {
-        id: 'write',
-        title: '说一句，写一句',
-        body: '打开就能说，字自动存进便签。停顿就是断句，标点自动补上。关掉再打开，便签还在。',
-        shot: { src: 'dictation', alt: '驭言写作台：活动段里是刚说的三句话「周六想去爬山，叫上小林一起。早上八点在地铁口见。记得带水和帽子。」，上方标着「本地·听写」。' },
-      },
-      {
-        id: 'edit',
-        title: '说改就改',
-        body: '直接说「改成四点」「删掉最后一句」「正式一点」。驭言分得清哪句是要写的字、哪句是对它说的话，改动处高亮标出，不满意就点「撤销」。',
-        note: '语音修改需要「本地·智能」或「云端」听写方式。',
-        shot: { src: 'edit', alt: '说了「改成四点」之后，「三点」的「三」被划掉，换成高亮的「四」；底部写着「把『三点』改成『四点』」，旁边是撤销按钮。' },
-      },
-      {
-        id: 'revisions',
-        title: '每处改动都有记录',
-        body: '修订记录按时间列出每一次续写和修改，带着改了哪里。任何一条都能单独撤销，不用一路退回去。',
-        shot: { src: 'revisions', alt: '修订记录页：续写的两句话、把「三点」改成「四点」、把「晚饭」改成「火锅」，每一条都有自己的撤销按钮。' },
-      },
+    htmlLang: 'zh-Hans', path: '/', root: './', og: 'og.png', name: '驭言',
+    title: '驭言 — 用说的写，用说的改',
+    description: '驭言是 Mac 和 iPhone 上的听写和输入法。说出来的字立刻在屏幕上，说「把三点改成四点」，只有那个字变。',
+    skip: '跳到正文', navLabel: '主导航', nav: ['两台设备', '隐私', '下载'], other: { href: 'en/', lang: 'en', label: 'English' },
+    h1: ['用说的写，', '用说的改。'],
+    intro: '驭言是 Mac 和 iPhone 上的听写和输入法，给每天要写很多消息、邮件、文档和评审意见的人。',
+    mac: '下载 Mac 预览版', phone: '加入 iPhone 公测',
+    getMac: (f) => `Mac 预览版 ${f.version}，需要 macOS ${f.macOS}。iPhone 公测经 TestFlight 安装。`,
+    getPhone: (f) => `iPhone 公测经 TestFlight 安装，需要 iOS ${f.iOS}。Mac 预览版需要 macOS ${f.macOS}。`,
+    getNoMac: (f) => `经 TestFlight 安装，需要 iOS ${f.iOS}。Mac 预览版还在准备。`,
+    demoLabel: '演示',
+    demoText: '先说：周会改到周四下午三点，地点还是三楼会议室。字立刻出现在屏幕上。再说：把三点改成四点。只有「三点」的「三」变成了「四」，「三楼」没有动。点「撤销」就退回去。',
+    line: [['周会', '改到', '周四'], ['下午', { from: '三', to: '四', rest: '点，' }], ['地点', '还是'], [{ keep: '三楼' }, '会议室。']],
+    tags: { changed: '改了', back: '退回来了', kept: '没动' },
+    said: ['「周会改到周四下午三点，地点还是三楼会议室」', '「把三点改成四点」'],
+    note: '把「三点」改成「四点」', noteBack: '退回「三点」了', undo: '撤销', redo: '再改一次', replay: '重放',
+    why: '三点改了，<br>三楼没动。',
+    whyText: ['说错了，不用删掉重说，也不用把整段交给模型重写。哪句是要写的字、哪句是说给它听的，驭言自己分。', '改过的字会标出来几秒，旁边就是「撤销」。'],
+    orders: [
+      ['「把三点改成四点」', '只换那一个字，别处不动。'],
+      ['「把第一句和第二句换一下」', '两句对调，字不改。'],
+      ['「正式一点」', '这一段换个口气。不满意就撤销，回到原来那段。'],
+      ['「撤销」', '退回上一次改动。'],
+      ['「小林，门带一下」', '像是跟旁边的人说的，先放在一边，不写进去。'],
     ],
-    keyboard: {
-      title: '<span class="nw">驭言键盘，</span><span class="nw">在任何 App 里用</span>',
-      lede: '想说就说，想打就打。在信息、备忘录、邮件里，都是同一个键盘。',
-      lead: [
-        {
-          title: '点一下麦克风，在原地说',
-          body: '不用离开正在用的 App。说「改成四点」「删掉最后一句」，它就改；说「发送」，字就写进输入框，如果回车键是「发送」，还会直接发出去。',
-          note: '在键盘里直接听写，需要用「云端」方式、打开「完全访问」、允许过麦克风，声音从键盘直接发到你自己的服务。其他情况由驭言 App 收音：先跳过去，再回来接着说。',
-        },
-        {
-          title: '拼音、英文，混着打',
-          body: '一套字母键盘，不用切换中英文。连着打 mingtiandemeetinggaichengsidian，第一个候选就是「明天的 meeting 改成四点」。',
-          note: '词库在手机上，不开「完全访问」、不联网也能打字。',
-        },
-      ],
-      shots: [
-        { src: 'keyboard-voice', alt: '在提醒事项里用驭言键盘听写：键盘上是刚说的「明天下午四点，还在二楼会议室。记得带上电脑。」，其中「三」划掉、换成了「四」，下面有撤销和插入按钮。' },
-        { src: 'keyboard-typing', alt: '在提醒事项里用驭言键盘打字：连着打 mingtiandemeetinggaichengsidian，第一个候选是「明天的 meeting 改成四点」。' },
-      ],
-      gestures: [
-        { src: 'kb-flick', title: '往下拨，打出标点', body: '问号、叹号、@ 和数字都印在字母键上，往下一拨就是，不用切页。长按还有更多。', alt: '驭言键盘：在 b 键上往下拨，键上方的气泡里是问号。' },
-        { src: 'kb-trackpad', title: '长按空格，移动光标', body: '按住空格左右滑，光标跟着走。拼音打到一半，也能回到前面补一个字母。', alt: '驭言键盘：长按空格后，键上的字都隐去，整个键盘变成触控板。' },
-        { src: 'kb-expanded', title: '候选能滑，也能展开', body: '候选栏左右滑着看，点右边的箭头，展开成一整页慢慢挑。', alt: '驭言键盘：候选栏展开成一整页，四列候选字词。' },
-      ],
-      points: [
-        ['打错了也认得', '漏一个字母、按到旁边的键、前后颠倒，都能猜回来：打 engkui，第一个就是「崩溃」。'],
-        ['联想下一个词', '写完一个词，候选栏接着给下一个。排序会看光标前面的文字，还有你平时的选择。'],
-        ['全角半角自己分', '中文里是「，」「～」，英文里是 , 和 ~。想要另一种，长按就有。'],
-        ['删除键会手势', '往左滑，一次删一个词；往上滑，一下清空。清错了，点「撤销」放回来。'],
-        ['触感自己调', '关、轻、中、强四档，在驭言的设置里选。需要「完全访问」。'],
-        ['最多三种识别语言', '中文、English、日本語等，自动分辨你说的是哪种。云端三种都听，本地自动听前两种。'],
-      ],
-      whereTitle: '哪些在手机上完成，哪些用你自己的服务',
-      where: [
-        { name: '打字', tag: '在手机上完成', body: '拼音、纠错和联想用键盘自带的词库，不联网。' },
-        { name: '听写', tag: '看你选的方式', body: '本地方式在 iPhone 上识别。云端方式把声音直接发到你自己填的服务。' },
-        { name: '整句推测', tag: '云端方式下，用你自己的服务', body: '候选里标着 ✦ 的那条。用云端方式并同意后默认开着，会把正在拼的字母和光标附近的文字发给你填的服务来猜整句。可以在设置里关掉。' },
-      ],
-    },
-    enginesTitle: '三种听写方式，随时切换',
-    enginesLede: '第一次打开时选一种，以后在设置里随时能换。',
-    engines: [
-      { name: '本地·听写', tag: '不用地址和 Key', body: '用 iPhone 自带的设备端语音识别，声音在手机上转成字，不上传。识别资源由 iOS 下载和管理。' },
-      { name: '本地·智能', tag: '8 GB 内存的 iPhone', body: '在本地听写之外，再加一个在手机上运行的开源模型，能听懂「改成四点」这样的话。模型约 3 GB，只有你点了「下载」才会下载，随时可以删除。' },
-      { name: '云端 · 自带 API', tag: '效果最好', body: '填上你自己的实时模型服务地址和 Key，驭言从手机直接连过去，不经过开发者的服务器。还可以另配一个文本模型，专门负责润色和改写。' },
+    pair: '<span class="nw">Mac 和 iPhone，</span><span class="nw">说法一样。</span>',
+    macTitle: 'Mac：在光标下面说',
+    macText: ['光标在哪个 App 的输入框里，就在哪里说。字先出现在光标下的小条里，停一下，才写进输入框。', '写进去以后还能改。接着说「把三点改成四点」，输入框里换掉的也只有那个字，你自己打的不碰。'],
+    keys: '「按住说话」和「免按说话」是两个键，都能换成自己顺手的：单个修饰键、fn、功能键或组合键。默认是右 ⌥，也可以不设。',
+    field: '各位好，',
+    macAlt: 'Mac 上光标下面的小条：「周会改到周四下午四点，地点还是三楼会议室。」，「四」标着浅蓝底色，下面写着把「三点」改成「四点」，旁边是撤销。',
+    phoneTitle: 'iPhone：在键盘上说',
+    phoneText: ['在信息、邮件、备忘录里切到驭言键盘，点一下麦克风就说。字先留在键盘上，改好了，点「插入」。', '也可以直接说「发送」：字写进输入框；回车键是「发送」的地方，会一起发出去。', '在键盘上直接收音，要用云端听写，并打开「完全访问」。别的情况会先跳到驭言 App 收音，再回来接着说。'],
+    phoneAlt: 'iPhone 上的驭言键盘：「明天下午四点在三楼会议室开周会，记得带上第四季度的预算表和客户名单。」，「四」标着浅蓝底色，下面写着把「三点」改成「四点」，右边是撤销。',
+    notes: '<span class="nw">还没想好发给谁，</span><span class="nw">先说成便签。</span>',
+    notesText: '打开驭言就能说，字边说边出来，自动存下。Mac 和 iPhone 上都有便签。',
+    notesAlt: 'iPhone 上的驭言便签：三段已经写好的会议安排，最后一行灰字「下周一之前把报价发给采购」正在写。',
+    type: '<span class="nw">不方便出声，</span><span class="nw">就打字。</span>',
+    typeText: ['中文英文连着打，不用切换。漏了字母、前后打反了，也能猜回来。词库在本机，断网照样打。', '人名和项目名加进词汇表，打字能直接打出来，听写也更容易写对。'],
+    mixedAlt: 'Mac 上的驭言输入法：拼音和 meeting 连着打，第一个候选是「我们明天的 meeting 改成四点」。',
+    typoAlt: 'Mac 上的驭言输入法：把 jintian 打成 jintain，第一个候选还是「今天」。',
+    kbAlt: 'iPhone 上的驭言键盘：连着打一整串字母，第一个候选就是整句。',
+    table: '两台设备，<span class="nw">各能做什么</span>',
+    rows: (f) => [
+      ['用说的改', '写进输入框以后也能改', '插入之前能改，插入以后改不了'],
+      ['听写用什么', '你自己的模型服务', '你自己的模型服务，或者 iPhone 本机'],
+      ['便签', '存在这台 Mac 上', '存在手机上，经你自己的 iCloud 同步，可以关'],
+      ['词汇表', '存在这台 Mac 上，还没接 iCloud。和 iPhone 之间靠「复制全部」「粘贴导入」', '经你自己的 iCloud，同步到你的 iPhone 和 iPad'],
+      ['现在是', `预览版，需要 macOS ${f.macOS}。有些 App 还没试过`, `公测版，需要 iOS ${f.iOS}`],
     ],
-    privacyTitle: '你的话，只属于你',
-    privacyLede: '驭言没有账号，也没有统计和追踪。',
-    privacyPoints: [
-      ['不用注册', '不需要账号，打开就能用。'],
-      ['没有统计和追踪', '不接入任何第三方统计、广告或追踪工具。'],
-      ['开发者没有服务器', '开发者不运营任何会经过你的语音或文字的服务器。'],
-      ['本地方式在本地处理', '选本地方式时，识别和修改都在 iPhone 上完成，声音和文字不发给任何模型服务。'],
-      ['云端只连你填的地址', '数据从手机直接发到你自己选的服务；Key 存在钥匙串里。'],
-      ['便签归你自己', '便签和历史存在你的 iPhone 上。iCloud 同步默认打开，会再存一份到你自己的 iCloud，可以关掉；不会上传给开发者。'],
+    service: [
+      ['云端听写，要接你自己的模型服务', '填上服务地址、Key 和实时模型的名字，驭言从你的设备直接连过去，不经过我们的服务器。费用由服务商收。只打字，什么都不用填。'],
+      ['iPhone 也可以不接', '选本机听写，声音不离开手机。想在本机也能用说的改，需要 8 GB 内存的 iPhone，再下载约 3 GB 的模型。'],
     ],
-    privacyMore: '阅读完整的隐私政策',
-    privacyPath: 'privacy/',
-    otherHomePath: 'en/',
-    otherLabel: 'English',
-    otherLang: 'en',
-    shotSuffix: 'zh',
+    more: '还有这些',
+    moreList: [
+      ['说完自动理顺', '接了文本模型，停下来时会改正听错的字。改了哪里会标出来，也可以整个关掉。'],
+      ['最多认三种语言', '中文、English、日本語等，自己分辨说的是哪种。'],
+      ['联网猜整句', '用的也是你自己的服务，会先问过你，随时能关。'],
+      ['标点不用切页', 'iPhone 键盘上，字母键往下一拨，就是标点和数字。'],
+      ['写代码的地方只打英文', 'Mac 上，终端的命令行和代码编辑器默认不出中文，按 ⇧ 切换。'],
+      ['密码框里不听也不写', 'Mac 上，光标在密码框里时，驭言不工作。'],
+      ['没有账号，没有统计', '不用注册，不接任何统计、广告和追踪。'],
+    ],
+    end: '说一句试试。',
+    footLabel: '页脚', contact: (c) => `有问题或建议？请到 ${c} 告诉我们。`, legal: ['隐私政策', '使用条款'], dev: '开发者：',
   },
   en: {
-    path: '/en/',
-    title: 'Rein (驭言) — Talk, and it’s typed',
-    description: 'Rein is a voice notes app and keyboard for iPhone. You talk, it writes. Say “make it four”, “delete the last sentence” or “more formal”, and it edits. Dictation and editing can run entirely on your iPhone, or on your own model service.',
-    nav: { features: 'Features', keyboard: 'Keyboard', engines: 'Engines', privacy: 'Privacy' },
-    eyebrow: 'Voice notes & keyboard for iPhone',
-    h1: '<span class="nw">Talk, and</span> <span class="nw">it’s typed.</span>',
-    lede: 'Rein turns what you say into text as you talk. To change something, just say so: “make it four”, “delete the last sentence”, “more formal”. Every change is marked like a tracked change, and one tap undoes it.',
-    ctaBeta: 'Join the TestFlight beta',
-    ctaTour: 'See what it does',
-    ctaPrivacy: 'Privacy Policy',
-    meta: (ios) => ['For iPhone', `Requires iOS ${ios} or later`, 'No account'],
-    heroAlt: 'Rein’s welcome screen: “Talk, and it’s typed”, with an example where “3 pm” becomes “4 pm”, and three features listed: write as you speak, edit by saying so, use it in any app.',
-    featuresTitle: 'Write by talking. Edit by talking.',
-    featuresLede: 'The writing desk and the keyboard share one skill: listening, and telling the words you want written from the things you say to Rein.',
-    features: [
-      {
-        id: 'write',
-        title: 'Write as you speak',
-        body: 'Open it and talk; your words are saved as a note. Pauses become sentence breaks and punctuation is added for you. Your notes are still there next time.',
-        shot: { src: 'dictation', alt: 'The Rein writing desk with three sentences just dictated in Chinese about a Saturday hike, marked as on-device dictation.' },
-      },
-      {
-        id: 'edit',
-        title: 'Edit by saying so',
-        body: 'Say “make it four”, “delete the last sentence” or “more formal”. Rein tells what you want written from what you’re asking it to do, highlights every change, and puts an Undo button right there.',
-        note: 'Voice editing needs the On-device · Smart or Cloud engine.',
-        shot: { src: 'edit', alt: 'After saying “make it four”, the old time is struck through and the new one highlighted; a bar at the bottom describes the change next to an Undo button.' },
-      },
-      {
-        id: 'revisions',
-        title: 'Every change on record',
-        body: 'The revision list shows each addition and edit in order, with what changed. Undo any single one without stepping back through the rest.',
-        shot: { src: 'revisions', alt: 'The revision list: two dictated sentences and two replaced words, each with its own Undo button.' },
-      },
+    htmlLang: 'en', path: '/en/', root: '../', og: 'og-en.png', name: 'Rein',
+    title: 'Rein — Write by talking. Edit by talking.',
+    description: 'Rein is dictation and a Chinese–English input method for Mac and iPhone. Your words are on screen as you speak. Say “change 3 pm to 4 pm” and only that number changes.',
+    skip: 'Skip to content', navLabel: 'Main', nav: ['Mac and iPhone', 'Privacy', 'Download'], other: { href: '', lang: 'zh-Hans', label: '中文' },
+    h1: ['Write by talking.', 'Edit by talking.'],
+    intro: 'Rein is dictation and a Chinese–English input method for Mac and iPhone, for people who spend the day writing messages, emails, docs and reviews.',
+    mac: 'Download Mac preview', phone: 'Join the iPhone beta',
+    getMac: (f) => `Mac preview ${f.version}, needs macOS ${f.macOS}. The iPhone beta installs through TestFlight.`,
+    getPhone: (f) => `Installs through TestFlight, needs iOS ${f.iOS}. The Mac preview needs macOS ${f.macOS}.`,
+    getNoMac: (f) => `Installs through TestFlight, needs iOS ${f.iOS}. The Mac preview is on its way.`,
+    demoLabel: 'Demo',
+    demoText: 'First you say: the weekly sync moves to 3 pm, still on floor 3. The words appear right away. Then you say: change 3 pm to 4 pm. Only the 3 in “3 pm” becomes a 4; “floor 3” is untouched. Undo puts it back.',
+    line: [['The ', 'weekly ', 'sync '], ['moves to ', { from: '3', to: '4', rest: ' pm, ' }], ['still ', 'on '], ['floor ', { keep: '3', rest: '.' }]],
+    tags: { changed: 'changed', back: 'put back', kept: 'untouched' },
+    said: ['“The weekly sync moves to 3 pm, still on floor 3”', '“Change 3 pm to 4 pm”'],
+    note: 'Changed “3 pm” to “4 pm”', noteBack: 'Back to “3 pm”', undo: 'Undo', redo: 'Change it again', replay: 'Replay',
+    why: '3 pm changed.<br>Floor 3 didn’t.',
+    whyText: ['Said it wrong? You don’t have to delete it and start over, or hand the whole paragraph to a model. Rein tells the words you want written from the words meant for it.', 'What changed stays highlighted for a few seconds, with Undo right next to it.'],
+    orders: [
+      ['“Change 3 pm to 4 pm”', 'Only that number changes. Nothing else moves.'],
+      ['“Delete the last sentence”', 'It’s gone. The rest stays as it was.'],
+      ['“More formal”', 'The paragraph changes its tone. If you don’t like it, undo brings the old one back.'],
+      ['“Undo”', 'Takes back the last change.'],
+      ['“Lin, could you get the door?”', 'Sounds like it was meant for someone in the room, so it’s set aside, not written.'],
     ],
-    keyboard: {
-      title: 'The Rein keyboard, in any app',
-      lede: 'Talk when you want to talk, type when you want to type. It’s the same keyboard in Messages, Notes and Mail.',
-      lead: [
-        {
-          title: 'Tap the mic and talk, right there',
-          body: 'You stay in the app you’re using. Say “make it four” or “delete the last sentence” and it edits. Say “send” and the text goes into the field; if the return key is Send, it’s sent too.',
-          note: 'Dictating right in the keyboard needs the Cloud engine, Full Access and microphone permission; audio goes straight from the keyboard to your own service. Otherwise the Rein app does the recording: it opens, then you go back and keep talking.',
-        },
-        {
-          title: 'Pinyin and English, mixed freely',
-          body: 'One QWERTY layout, no language switching. Type mingtiandemeetinggaichengsidian in one go and the first candidate is <span lang="zh-Hans">明天的 meeting 改成四点</span> (“tomorrow’s meeting is moved to four”).',
-          note: 'The dictionary is on your phone. Typing works without Full Access and without a connection.',
-        },
-      ],
-      shots: [
-        { src: 'keyboard-voice', alt: 'Dictating with the Rein keyboard in Reminders: the keyboard shows the Chinese sentences just spoken, with “three” struck through and replaced by “four”, plus Undo and Insert buttons.' },
-        { src: 'keyboard-typing', alt: 'Typing with the Rein keyboard in Reminders: one run of letters mixing pinyin and the word “meeting” gives a single mixed Chinese–English first candidate.' },
-      ],
-      gestures: [
-        { src: 'kb-flick', title: 'Flick down for punctuation', body: 'Question mark, exclamation mark, @ and digits are printed on the letter keys. Flick down to type them, no page switch. Long-press for more.', alt: 'The Rein keyboard: flicking down on the b key shows a question mark in the bubble above it.' },
-        { src: 'kb-trackpad', title: 'Hold space to move the cursor', body: 'Hold the space bar and slide; the cursor follows. It works inside half-typed pinyin too, so you can go back and add a letter.', alt: 'The Rein keyboard: with the space bar held, the key labels disappear and the keyboard becomes a trackpad.' },
-        { src: 'kb-expanded', title: 'Scroll or expand candidates', body: 'Swipe along the candidate bar, or tap the arrow to open a full page of choices.', alt: 'The Rein keyboard: the candidate bar expanded into a full page with four columns of Chinese candidates.' },
-      ],
-      points: [
-        ['Forgives typos', 'A missing letter, a neighboring key or two letters swapped: type engkui and the first candidate is still <span lang="zh-Hans">崩溃</span> (bengkui).'],
-        ['Suggests the next word', 'After each Chinese word, the bar offers the next one. Ranking looks at the text before the cursor and at what you usually pick.'],
-        ['Right punctuation width', 'Full-width <span lang="zh-Hans">，～</span> in Chinese, half-width , ~ in English. Long-press for the other one.'],
-        ['Gestures on delete', 'Swipe left to delete a word at a time, or up to clear everything. Cleared by mistake? Tap Undo.'],
-        ['Haptics you can set', 'Off, light, medium or strong, in Rein’s settings. Needs Full Access.'],
-        ['Up to three spoken languages', 'Chinese, English, Japanese and more, told apart as you speak. Cloud listens for all three; on-device auto listens for the first two.'],
-      ],
-      whereTitle: 'What runs on your phone, and what uses your own service',
-      where: [
-        { name: 'Typing', tag: 'On your phone', body: 'Pinyin, typo correction and next-word suggestions use the keyboard’s built-in dictionary, offline.' },
-        { name: 'Dictation', tag: 'Depends on your engine', body: 'On-device engines recognize speech on your iPhone. Cloud sends audio straight to the service you entered.' },
-        { name: 'Whole-sentence guess', tag: 'With Cloud, uses your own service', body: 'The candidate marked ✦. On by default once you use the Cloud engine and agree: the letters you’re composing and the text near the cursor go to the service you entered to guess the whole sentence. You can turn it off in Settings.' },
-      ],
-    },
-    enginesTitle: 'Three engines. Switch any time.',
-    enginesLede: 'Pick one on first launch and change it whenever you like in Settings.',
-    engines: [
-      { name: 'On-device · Dictation', tag: 'No address or key', body: 'Uses iPhone’s built-in on-device speech recognition. Your voice is turned into text on the phone, not uploaded. Speech assets are downloaded and managed by iOS.' },
-      { name: 'On-device · Smart', tag: 'iPhones with 8 GB memory', body: 'Adds an open-source model that runs on your iPhone and understands edits like “make it four”. About 3 GB, downloaded only when you tap Download, and removable any time.' },
-      { name: 'Cloud · bring your own key', tag: 'Best results', body: 'Enter your own realtime model endpoint and key, and Rein connects to it straight from your phone, with no developer server in between. Optionally add a separate text model for polishing and rewriting.' },
+    pair: 'Say it the same way <span class="nw">on Mac and iPhone.</span>',
+    macTitle: 'Mac: right under the cursor',
+    macText: ['Put the cursor in a text field, in any app, and talk. Your words show up in a small strip under the cursor, then go into the field when you pause.', 'You can still edit them there. Say “change 3 pm to 4 pm” and only that number changes in the field. What you typed yourself is left alone.'],
+    keys: '<span lang="zh-Hans">按住说话</span> (hold to talk) and <span lang="zh-Hans">免按说话</span> (hands-free) are two keys. Set each to what suits you: a single modifier, fn, a function key or a combination. Both start as right ⌥, and either can be left unset.',
+    field: '各位好，',
+    macAlt: 'The strip under the cursor on a Mac, with a Chinese sentence: the weekly meeting moves to 4 pm on Thursday, still in the third-floor meeting room. Only the character for “four” is highlighted, with a line saying what changed and an Undo button.',
+    phoneTitle: 'iPhone: right on the keyboard',
+    phoneText: ['Switch to the Rein keyboard in Messages, Mail or Notes, tap the mic and talk. The words wait on the keyboard until they’re right; then tap <span class="nw" lang="zh-Hans">插入</span> (Insert).', 'Or just say “send”: the text goes into the field, and where the return key is Send, it’s sent too.', 'Recording right in the keyboard needs cloud dictation and Full Access. Otherwise the Rein app opens to record, and you come back and keep talking.'],
+    phoneAlt: 'The Rein keyboard on an iPhone, with a Chinese sentence about a meeting. “Three” has become “four” and is the only thing highlighted; below it, a line says what changed, with an Undo button.',
+    notes: 'Not sure who it’s for yet? <span class="nw">Say it as a note.</span>',
+    notesText: 'Open Rein and talk. The words appear as you speak and save themselves. There are notes on both Mac and iPhone.',
+    notesAlt: 'A Rein note on an iPhone: three finished paragraphs in Chinese about a meeting, and a gray line still being spoken.',
+    type: 'Can’t talk right now? <span class="nw">Type.</span>',
+    typeText: ['Type pinyin and English in one run, no switching. A missing letter or two swapped ones still get you the right word. The dictionary is on your device, so it works offline.', 'Add names and project names to your vocabulary. They come up as you type, and dictation is more likely to get them right.'],
+    mixedAlt: 'The Rein input method on a Mac: pinyin and the word “meeting” typed in one run give one mixed Chinese–English first candidate.',
+    typoAlt: 'The Rein input method on a Mac: with two letters swapped, jintain, the first candidate is still 今天 (today).',
+    kbAlt: 'The Rein keyboard on an iPhone: one run of letters, with the whole sentence as the first candidate.',
+    table: 'What each one does',
+    rows: (f) => [
+      ['Edit by talking', 'Even after the words are in the field', 'Until you insert them, not after'],
+      ['Dictation runs on', 'Your own model service', 'Your own model service, or the iPhone itself'],
+      ['Notes', 'Kept on this Mac', 'Kept on the phone and synced through your own iCloud, which you can turn off'],
+      ['Vocabulary', 'Kept on this Mac, no iCloud yet. Copy it to and from your iPhone as text', 'Synced to your iPhone and iPad through your own iCloud'],
+      ['Right now', `A preview, needs macOS ${f.macOS}. Its interface is in Chinese only, and some apps are still untested`, `A public beta, needs iOS ${f.iOS}. Setup is in English; most of the app is still in Chinese`],
     ],
-    privacyTitle: 'Your words stay yours',
-    privacyLede: 'Rein has no accounts, no analytics and no tracking.',
-    privacyPoints: [
-      ['No account', 'Nothing to sign up for. Open it and talk.'],
-      ['No analytics or tracking', 'No third-party analytics, ads or tracking tools.'],
-      ['No developer servers', 'The developer runs no server that your voice or text passes through.'],
-      ['On-device means on device', 'With an on-device engine, recognition and editing happen on your iPhone; audio and text go to no model service.'],
-      ['Cloud goes only where you say', 'Data goes straight from your phone to the service you chose; keys live in the Keychain.'],
-      ['Your notes are yours', 'Notes and history are kept on your iPhone. iCloud Sync, on by default, also keeps a copy in your own iCloud; you can turn it off. Nothing is uploaded to the developer.'],
+    service: [
+      ['Cloud dictation uses your own model service', 'Enter its address, your key and the name of a realtime model. Rein connects straight from your device, with no server of ours in between. Your provider bills you. Just typing? Nothing to set up.'],
+      ['On iPhone you can skip that', 'Choose on-device dictation and your voice never leaves the phone. To edit by talking on-device too, you need an iPhone with 8 GB of memory and a model download of about 3 GB.'],
     ],
-    privacyMore: 'Read the full privacy policy',
-    privacyPath: 'privacy/#en',
-    otherHomePath: '',
-    otherLabel: '中文',
-    otherLang: 'zh-Hans',
-    shotSuffix: 'en',
+    more: 'Also',
+    moreList: [
+      ['Tidies up when you stop', 'With a text model connected, misheard words are fixed when you pause. Changes are marked, and you can turn it off.'],
+      ['Up to three languages', 'Chinese, English, Japanese and more, told apart as you speak.'],
+      ['Guesses whole sentences', 'Through your own service, only after asking you, and you can turn it off.'],
+      ['Punctuation without paging', 'On the iPhone keyboard, flick a letter key down for punctuation and digits.'],
+      ['English where you code', 'On the Mac, command lines and code editors start in English. Press ⇧ to switch.'],
+      ['Off in password fields', 'On the Mac, Rein neither listens nor writes there.'],
+      ['No account, no analytics', 'Nothing to sign up for. No statistics, ads or tracking.'],
+    ],
+    end: 'Say something.',
+    footLabel: 'Footer', contact: (c) => `Questions or ideas? Tell us on ${c}.`, legal: ['Privacy Policy', 'Terms of Use'], dev: 'Developer: ',
   },
 };
 
-// Height of the cropped keyboard shots (kb-*.webp), which are 900 px wide.
-const KB_H = 836;
-
-const check = '<svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".14"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-// Every screenshot comes as <name>-light.webp and <name>-dark.webp and follows the device's appearance.
-function shot(root, src, alt, { width = 780, height = 1696, eager = false } = {}) {
-  return `<picture>
-              <source srcset="${root}assets/shots/${src}-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="${root}assets/shots/${src}-light.webp" width="${width}" height="${height}" alt="${esc(alt)}" decoding="async" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>
-            </picture>`;
+/** A screenshot that follows the light / dark setting. */
+function pic(root, name, alt, w, h, cls = '') {
+  return `<picture${cls ? ` class="${cls}"` : ''}><source srcset="${root}assets/home/${name}-dark.webp" media="(prefers-color-scheme: dark)"><img src="${root}assets/home/${name}-light.webp" width="${w}" height="${h}" alt="${esc(alt)}" decoding="async" loading="lazy"></picture>`;
 }
 
-function phone(root, sh, extra = '') {
-  return `<div class="phone${extra ? ` ${extra}` : ''}">
-            ${shot(root, sh.src, sh.alt)}
-          </div>`;
+/** The demo sentence. Twelve children in both languages: home.css times the words by position. */
+function sentence(s) {
+  const word = (w) => {
+    if (typeof w === 'string') return `<span class="w">${w}</span>`;
+    if (w.keep) return `<span class="w keep">${w.keep}<small class="tag"><b>${s.tags.kept}</b></small>${w.rest ?? ''}</span>`;
+    return `<span class="w hit"><span class="swap"><i class="old">${w.from}</i><i class="new">${w.to}</i></span>${w.rest}<small class="tag"><b class="t-new">${s.tags.changed}</b><b class="t-old">${s.tags.back}</b></small></span>`;
+  };
+  return s.line.map((part) => part.map(word).join('')).join('<br>');
 }
 
 export function home(cfg, lang) {
-  const s = S[lang];
-  const root = lang === 'zh' ? './' : '../';
-  const beta = cfg.testflightUrl
-    ? `<a class="btn btn-primary" href="${esc(cfg.testflightUrl)}">${s.ctaBeta}</a>`
-    : `<a class="btn btn-primary" href="#features">${s.ctaTour}</a>`;
+  const s = S[lang], root = s.root;
+  const f = { version: esc(cfg.mac.version), macOS: esc(cfg.mac.minimumMacOS), iOS: esc(cfg.minimumIOS) };
+  const macUrl = cfg.mac.downloadUrl.replaceAll('{version}', cfg.mac.version);
+  const mac = (c) => `<a class="btn ${c}" href="${esc(macUrl)}">${s.mac}</a>`;
+  const phone = (c) => `<a class="btn ${c}" href="${esc(cfg.testflightUrl)}">${s.phone}</a>`;
+  // Which download comes first is decided in CSS (no scripts here): a touch device or a narrow window gets TestFlight
+  // first, everything else the Mac download. The other variant is display: none, so out of the tab order too.
+  // Without a Mac download link there is no Mac button at all.
+  const get = macUrl
+    ? `<div class="on-mac">${mac('main')}${phone('side')}<p>${s.getMac(f)}</p></div><div class="on-phone">${phone('main')}${mac('side')}<p>${s.getPhone(f)}</p></div>`
+    : `<div>${phone('main')}<p>${s.getNoMac(f)}</p></div>`;
+  const key = (title, detail) => `<div><dt>${title}<small>${detail}</small></dt><dd><kbd>右 ⌥</kbd><svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></dd></div>`;
+  const privacy = `${root}privacy/${lang === 'en' ? '#en' : ''}`, terms = `${root}terms/${lang === 'en' ? '#en' : ''}`;
+  const otherHome = root + s.other.href;
 
-  const nav = `
-        <a class="nav-anchor" href="#features">${s.nav.features}</a>
-        <a class="nav-anchor" href="#keyboard">${s.nav.keyboard}</a>
-        <a class="nav-anchor" href="#engines">${s.nav.engines}</a>
-        <a href="${root}${s.privacyPath}">${s.nav.privacy}</a>
-        <a class="lang" href="${root}${s.otherHomePath}" hreflang="${s.otherLang}" lang="${s.otherLang}">${s.otherLabel}</a>`;
+  const body = `<body>
+<a class="skip" href="#main">${s.skip}</a>
+<header class="top wrap">
+  <a class="brand" href="${lang === 'zh' ? root : `${root}en/`}">${logo(30, '-h')}<span>${s.name}</span></a>
+  <nav aria-label="${s.navLabel}"><a class="opt" href="#devices">${s.nav[0]}</a><a class="opt" href="${privacy}">${s.nav[1]}</a><a href="${otherHome}" hreflang="${s.other.lang}" lang="${s.other.lang}">${s.other.label}</a><a class="go" href="#get">${s.nav[2]}</a></nav>
+</header>
+<main id="main">
+<section class="hero wrap">
+  <h1>${s.h1.map((l) => `<span>${l}</span>`).join(' ')}</h1>
+  <div class="intro">
+    <p>${s.intro}</p>
+    <div class="get">${get}</div>
+  </div>
+</section>
 
-  const features = s.features.map((f, i) => `
-      <article class="feature${i % 2 ? ' flip' : ''}" id="f-${f.id}">
-        <div class="feature-text">
-          <h3>${f.title}</h3>
-          <p>${f.body}</p>
-          ${f.note ? `<p class="note">${f.note}</p>` : ''}
-        </div>
-        <div class="feature-shots">
-          ${phone(root, f.shot)}
-        </div>
-      </article>`).join('\n');
+<section class="demo wrap" aria-label="${s.demoLabel}">
+  <p class="sr">${s.demoText}</p>
+  <input class="sr" type="checkbox" id="undo"><input class="sr" type="checkbox" id="again">
+  <p class="line" aria-hidden="true">${sentence(s)}</p>
+  <div class="heard">
+    <p class="you" aria-hidden="true"><span class="mic"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="says"><span class="s1">${s.said[0]}</span><span class="s2">${s.said[1]}</span></span></p>
+    <p class="note"><span aria-hidden="true"><span class="n-new">${s.note}</span><span class="n-old">${s.noteBack}</span></span><label for="undo"><span class="n-new">${s.undo}</span><span class="n-old">${s.redo}</span></label></p>
+    <label class="replay" for="again">${s.replay}</label>
+  </div>
+</section>
 
-  const cards = (list) => list.map((e) => `
-          <li class="card engine">
-            <h3>${e.name}</h3>
-            <p class="tag">${e.tag}</p>
-            <p>${e.body}</p>
-          </li>`).join('');
+<section class="why wrap">
+  <h2>${s.why}</h2>
+  <div>${s.whyText.map((p) => `<p class="lead">${p}</p>`).join('')}</div>
+  <dl class="orders">
+    ${s.orders.map(([q, a]) => `<div><dt>${q}</dt><dd>${a}</dd></div>`).join('\n    ')}
+  </dl>
+</section>
 
-  const k = s.keyboard;
-  const keyboard = `
-    <section class="section section-soft" id="keyboard" aria-labelledby="keyboard-title">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 id="keyboard-title">${k.title}</h2>
-          <p>${k.lede}</p>
-        </header>
-
-        <div class="kb-lead">${k.lead.map((b, i) => `
-          <div class="kb-block">
-            <h3>${b.title}</h3>
-            <p>${b.body}</p>
-            <p class="note">${b.note}</p>
-          </div>
-          ${phone(root, k.shots[i])}`).join('')}
-        </div>
-
-        <ul class="kb-gestures" role="list">${k.gestures.map((g) => `
-          <li>
-            ${shot(root, g.src, g.alt, { width: 900, height: KB_H })}
-            <h3>${g.title}</h3>
-            <p>${g.body}</p>
-          </li>`).join('')}
-        </ul>
-
-        <ul class="kb-points" role="list">${k.points.map(([t, d]) => `
-          <li><h3>${t}</h3><p>${d}</p></li>`).join('')}
-        </ul>
-
-        <h3 class="kb-where">${k.whereTitle}</h3>
-        <ul class="engine-grid" role="list">${cards(k.where)}
-        </ul>
+<section class="pair wrap">
+  <h2>${s.pair}</h2>
+  <div class="two">
+    <article class="dev dev-mac">
+      <div class="shot shot-mac"><div class="field"><p aria-hidden="true" lang="zh-Hans">${s.field}<br><span class="caret"></span></p>${pic(root, 'strip-changed', s.macAlt, 320, 82)}</div></div>
+      <h3>${s.macTitle}</h3>
+      ${s.macText.map((p) => `<p>${p}</p>`).join('\n      ')}
+      <div class="keys">
+        <p>${s.keys}</p>
+        <dl class="keyfig" lang="zh-Hans">${key('按住说话', '按着时听，松开就停')}${key('免按说话', '按一下开始，再按一下结束')}</dl>
       </div>
-    </section>`;
+    </article>
+    <article class="dev dev-phone">
+      <div class="shot shot-phone"><div class="phone cut">${pic(root, 'kb-changed', s.phoneAlt, 900, 912)}</div></div>
+      <h3>${s.phoneTitle}</h3>
+      ${s.phoneText.map((p) => `<p>${p}</p>`).join('\n      ')}
+    </article>
+  </div>
+</section>
 
-  const points = s.privacyPoints.map(([t, d]) => `
-          <li>${check}<div><h3>${t}</h3><p>${d}</p></div></li>`).join('');
+<section class="notes wrap">
+  <div><h2>${s.notes}</h2><p class="lead">${s.notesText}</p></div>
+  <div class="shot shot-phone"><div class="phone top-half">${pic(root, 'notes-live', s.notesAlt, 900, 1957)}</div></div>
+</section>
 
-  const main = `
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-text">
-          <p class="eyebrow">${s.eyebrow}</p>
-          <h1>${s.h1}</h1>
-          <p class="lede">${s.lede}</p>
-          <div class="cta">
-            ${beta}
-            <a class="btn btn-ghost" href="${root}${s.privacyPath}">${s.ctaPrivacy}</a>
-          </div>
-          <ul class="hero-meta">${s.meta(cfg.minimumIOS).map((m) => `<li>${m}</li>`).join('')}</ul>
-        </div>
-        <div class="hero-shot">
-          <div class="phone phone-hero">
-            ${shot(root, `welcome-${s.shotSuffix}`, s.heroAlt, { eager: true })}
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="type wrap">
+  <h2>${s.type}</h2>
+  <div class="cols">${s.typeText.map((p) => `<p class="lead">${p}</p>`).join('')}</div>
+  <div class="two">
+    <div class="shot shot-cand">${pic(root, 'cand-mixed', s.mixedAlt, 638, 166)}${pic(root, 'cand-typo', s.typoAlt, 548, 102)}</div>
+    <div class="shot shot-phone"><div class="phone cut">${pic(root, 'kb-typing', s.kbAlt, 900, 792)}</div></div>
+  </div>
+</section>
 
-    <section class="section" id="features" aria-labelledby="features-title">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 id="features-title">${s.featuresTitle}</h2>
-          <p>${s.featuresLede}</p>
-        </header>
-${features}
-      </div>
-    </section>
+<section class="devices wrap" id="devices">
+  <h2>${s.table}</h2>
+  <table role="table">
+    <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader" scope="col">Mac</th><th role="columnheader" scope="col">iPhone</th></tr></thead>
+    <tbody role="rowgroup">
+      ${s.rows(f).map(([a, m, p]) => `<tr role="row"><th role="rowheader" scope="row">${a}</th><td role="cell">${m}</td><td role="cell">${p}</td></tr>`).join('\n      ')}
+    </tbody>
+  </table>
+  <dl class="service">${s.service.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+</section>
 
-${keyboard}
+<section class="more wrap">
+  <h2>${s.more}</h2>
+  <ul>${s.moreList.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
+</section>
 
-    <section class="section" id="engines" aria-labelledby="engines-title">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 id="engines-title">${s.enginesTitle}</h2>
-          <p>${s.enginesLede}</p>
-        </header>
-        <ul class="engine-grid" role="list">${cards(s.engines)}
-        </ul>
-      </div>
-    </section>
-
-    <section class="section section-soft" id="privacy" aria-labelledby="privacy-title">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 id="privacy-title">${s.privacyTitle}</h2>
-          <p>${s.privacyLede}</p>
-        </header>
-        <ul class="privacy-grid" role="list">${points}
-        </ul>
-        <p class="more"><a class="arrow" href="${root}${s.privacyPath}">${s.privacyMore}</a></p>
-      </div>
-    </section>`;
-
-  const footerExtra = `
-        <a href="${root}${s.otherHomePath}" hreflang="${s.otherLang}" lang="${s.otherLang}">${s.otherLabel}</a>`;
+<section class="end wrap" id="get">
+  <h2>${s.end}</h2>
+  <div class="get">${get}</div>
+</section>
+</main>
+<footer class="foot wrap">
+  <p>${s.contact(contactLink(cfg, lang))}</p>
+  <nav aria-label="${s.footLabel}"><a href="${privacy}">${s.legal[0]}</a><a href="${terms}">${s.legal[1]}</a><a href="${otherHome}" hreflang="${s.other.lang}" lang="${s.other.lang}">${s.other.label}</a></nav>
+  <p class="own">${s.dev}${esc(cfg.developer[lang])} · © ${new Date().getUTCFullYear()} ${esc(cfg.developer[lang])}</p>
+</footer>
+</body>`
+    // a number stays with its unit
+    .replace(/(iOS) (?=\d)|(右|right) (?=⌥)|(\d) (?=(?:GB|pm)\b)/g, (m) => m.trimEnd() + '\u00a0');
 
   return page({
-    cfg, lang, root,
-    path: s.path,
-    title: s.title,
-    description: s.description,
-    nav,
-    main,
-    footerExtra,
-    bodyClass: 'home',
-    alternates: [
-      { hreflang: 'zh-Hans', path: '/' },
-      { hreflang: 'en', path: '/en/' },
-      { hreflang: 'x-default', path: '/' },
-    ],
+    cfg, lang, path: s.path, root, title: s.title, description: s.description, body,
+    css: 'home.css', ogImage: s.og, dark: '#0e0e11',
+    alternates: [{ hreflang: 'zh-Hans', path: '/' }, { hreflang: 'en', path: '/en/' }, { hreflang: 'x-default', path: '/' }],
   });
 }

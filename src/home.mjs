@@ -61,7 +61,7 @@ const S = {
       ['现在是', `预览版，需要 macOS ${f.macOS}。有些 App 还没试过`, `公测版，需要 iOS ${f.iOS}`],
     ],
     service: [
-      ['云端听写，要接你自己的模型服务', '填上服务地址、Key 和实时模型的名字，驭言从你的设备直接连过去，不经过我们的服务器。服务要支持 GPT-Live 协议，只做语音识别的接口接不上。费用由服务商收。只打字，什么都不用填。'],
+      ['云端听写，要接你自己的模型服务', '填上服务地址、Key 和实时模型的名字，驭言从你的设备直接连过去，不经过我们的服务器。服务要支持 GPT-Live 协议。费用由服务商收。只打字，什么都不用填。'],
       ['iPhone 也可以不接', '选本机听写，声音不离开手机。想在本机也能用说的改，需要 8 GB 内存的 iPhone，再下载约 3 GB 的模型。'],
     ],
     more: '还有这些',
@@ -129,7 +129,7 @@ const S = {
       ['Right now', `A preview, needs macOS ${f.macOS}. Its interface is in Chinese only, and some apps are still untested`, `A public beta, needs iOS ${f.iOS}. Setup is in English; most of the app is still in Chinese`],
     ],
     service: [
-      ['Cloud dictation uses your own model service', 'Enter its address, your key and the name of a realtime model. Rein connects straight from your device, with no server of ours in between. The service has to speak the GPT-Live protocol; speech-to-text services won’t work. Your provider bills you. Just typing? Nothing to set up.'],
+      ['Cloud dictation uses your own model service', 'Enter its address, your key and the name of a realtime model. Rein connects straight from your device, with no server of ours in between. The service has to speak the GPT-Live protocol. Your provider bills you. Just typing? Nothing to set up.'],
       ['On iPhone you can skip that', 'Choose on-device dictation and your voice never leaves the phone. To edit by talking on-device too, you need an iPhone with 8 GB of memory and a model download of about 3 GB.'],
     ],
     more: 'Also',

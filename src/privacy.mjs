@@ -60,7 +60,9 @@ function zh(cfg) {
             <li><strong>服务地址和 Key</strong>：存在 iPhone 的钥匙串里，不写进日志。打开「iCloud 同步」时放在 iCloud 钥匙串里，由 Apple 端到端加密，同步到你登录同一个 Apple 账户的其他设备；关闭后，这台设备上的只留在本机、不再同步（iCloud 钥匙串里原有的那份不会被删掉，见第 9 节）。</li>
             <li><strong>设置</strong>：听写方式、识别语言、各种开关等普通设置。打开「iCloud 同步」时，模型名、润色、纠错强度、提示音、键盘和打字推测的开关等普通设置经你自己的 iCloud 同步；听写方式、识别语言、云端同意等只和这台设备有关的设置不同步。</li>
             <li><strong>打字习惯</strong>：驭言键盘会记住你选过的候选和打过的新词（最多 3000 条，最久没用的先删），让候选更准。它存在手机上，不进 iCloud 备份，键盘不会把它发出去。打开「iCloud 同步」并给键盘完全访问时，驭言 App 会把它存进你自己的 iCloud、和你的其他设备同步；「清空打字记录」会清掉所有设备上在那以前记下的。</li>
+            <li><strong>按偏的键</strong>：为了纠正按偏的键，驭言键盘会在这台设备上记住两样：你按每个字母键平均偏多少，和你不要它纠正的那几串字母。都不上传、不同步，「清空打字记录」时一起删除。</li>
             <li><strong>词汇表</strong>：你加进去的词、读音和说明存在手机上，不进 iCloud 备份。打开「iCloud 同步」时，驭言 App 会把它存进你自己的 iCloud，和你的其他设备同步。「清空打字记录」不会清掉词汇表。</li>
+            <li><strong>接上的 AI 工具</strong>：接过哪些工具、最近使用的时间、每一批改了什么，存在手机上，用来给你看和撤销，不同步到 iCloud。打开「iCloud 同步」时，工具加的词和是哪个工具加的，会随词汇表存进你自己的 iCloud。接过的工具的凭证存在钥匙串里；删掉驭言后它可能还留在手机上，重装后第一次打开时清掉。</li>
             <li><strong>下载的模型和识别资源</strong>：见第 4 节。</li>
             <li><strong>诊断记录</strong>：驭言会在手机上保留最近的运行记录，用来排查问题。记录里可能有识别出来的文字、每句话的时长、音量和有音高的比例、剩余内存，以及连接情况，但不会有录音和 Key。只有你自己导出并发给别人时，这些记录才会离开手机。诊断记录不同步到 iCloud。</li>
             <li><strong>在 Mac 上</strong>：便签、词汇表、打字习惯和设置只存在这台 Mac 上，服务地址和 Key 存在这台 Mac 的钥匙串里，都不同步。写进别的 App 的字会在这台 Mac 上留 7 天，方便你找回来，可以在设置里清除。</li>
@@ -130,7 +132,7 @@ function zh(cfg) {
             <li><strong>Hugging Face</strong>：只在你下载本地·智能模型时，收到普通的下载请求。</li>
             <li><strong>Apple</strong>：iOS 负责下载语音识别资源，Apple 的设备端模型在手机上运行。如果你通过 TestFlight 安装并选择发送反馈或崩溃报告，Apple 会把它们转给开发者；如果你在 iOS 里选择与 App 开发者共享分析数据，Apple 可能向开发者提供汇总的使用和崩溃信息。这些由 Apple 的隐私政策约束。</li>
             <li><strong>Apple（iCloud）</strong>：打开「iCloud 同步」时，便签、设置、打字习惯和词汇表存进你自己 Apple 账户的 iCloud 私有数据库，服务地址和 Key 存进 iCloud 钥匙串，按 Apple 的隐私政策处理；开发者看不到。</li>
-            <li><strong>你在 Mac 上接上的 AI 工具</strong>：在 Mac 上打开「让其他 AI 工具整理词汇表」后（默认关），你接上的 AI 工具能读到词汇表里的词和读音，可能会发给它自己的模型。它读不到你写的说明，也读不到便签、听写、打字记录和 Key。</li>
+            <li><strong>你接上的 AI 工具</strong>：在 iPhone 或 Mac 上打开「让其他 AI 工具整理词汇表」后（默认关），你接上的 AI 工具能读到词汇表里的词和读音，可能会发给它自己的模型。它读不到你写的说明，也读不到便签、听写、打字记录和 Key。在 iPhone 上，每个工具第一次连接都要你同意，随时能断开；它从你的局域网直接连到驭言，连接加密，不经过开发者，只有驭言开在屏幕上时才连得上。打开时，同一个网络里的设备能看到有一台设备在提供名叫 Rein 的服务，看不到词汇表。</li>
           </ul>
           <p>如果将来驭言需要和第三方共享你的数据（例如开发者提供的托管服务），我们会先更新本政策，在 App 里说明并征得你的同意，并要求对方提供不低于本政策的保护。</p>
         </section>
@@ -139,7 +141,7 @@ function zh(cfg) {
           <h2>9. 保存期限和删除</h2>
           <ul>
             <li>开发者不保存你的任何数据，所以我们这边没有需要删除的数据。</li>
-            <li>便签会一直保留，直到你删除（在便签列表里左滑删除，或者清空历史）。下载的模型可以在 设置 › 已下载 里删除，识别资源可以交还系统。诊断记录只保留最近的一段，旧的会被新的挤掉。</li>
+            <li>便签会一直保留，直到你删除（在便签列表里左滑删除，或者打开便签点「删除便签」）。下载的模型可以在 设置 › 已下载 里删除，识别资源可以交还系统。诊断记录只保留最近的一段，旧的会被新的挤掉。</li>
             <li>删除驭言 App 时，iOS 会删除这台设备上的便签、设置、打字习惯、词汇表和下载的模型；iCloud 里的副本还在，可以在 iOS 设置 › [你的名字] › iCloud › 管理账户储存空间 › 驭言 里删除。</li>
             <li>在 Mac 上把驭言拖进废纸篓，不会删掉便签、词汇表、打字习惯和设置，它们还在你的「资源库」文件夹里；服务地址和 Key 还在钥匙串里。</li>
             <li>钥匙串里的服务地址和 Key 在删除 App 后可能仍被 iOS 保留；打开过 iCloud 同步时它们也在 iCloud 钥匙串里。想彻底删除，请在删除 App 之前，到驭言的设置里清空地址和 Key 并保存（开着 iCloud 同步时会一起从 iCloud 钥匙串删掉）。</li>
@@ -229,7 +231,9 @@ function en(cfg) {
             <li><strong>Service addresses and keys</strong>: stored in the iPhone Keychain and not written to logs. When iCloud Sync is on, they are kept in iCloud Keychain, end-to-end encrypted by Apple, and synced to your other devices signed in to the same Apple Account. When you turn it off, this device keeps them only on the device and stops syncing them (the copy already in iCloud Keychain is not deleted; see section 9).</li>
             <li><strong>Settings</strong>: engine choice, recognition languages, toggles and similar preferences. When iCloud Sync is on, ordinary settings such as model names, polishing, correction strength, sounds, and the keyboard and typing-guess toggles sync through your own iCloud. Settings that only concern this device, such as the engine choice, recognition languages and cloud consent, do not sync.</li>
             <li><strong>Typing habits</strong>: the Rein keyboard remembers candidates you picked and new words you typed (up to 3,000 entries; the least recently used go first) to rank suggestions better. It is kept on the phone, excluded from iCloud Backup, and the keyboard does not send it anywhere. When iCloud Sync is on and the keyboard has Full Access, the Rein app stores it in your own iCloud and syncs it with your other devices; <span lang="zh-Hans">清空打字记录</span> (Clear Typing History) clears what was recorded before then on all your devices.</li>
+            <li><strong>Off-center taps</strong>: to correct off-center taps, the Rein keyboard remembers two things on this device: how far off your taps land on each letter key on average, and the letter sequences you told it not to correct. Neither is uploaded or synced, and both are deleted when you clear your typing history.</li>
             <li><strong>Vocabulary</strong>: the words you add, with their readings and notes, are stored on your iPhone and left out of iCloud backups. When iCloud Sync is on, the Rein app keeps them in your own iCloud and syncs them with your other devices. <span lang="zh-Hans">清空打字记录</span> (Clear Typing History) does not remove them.</li>
+            <li><strong>Connected AI tools</strong>: which tools you connected, when each was last used, and what each batch changed are kept on your iPhone so that you can review and undo the changes. They do not sync to iCloud. When iCloud Sync is on, the words a tool adds, and which tool added them, are stored with your vocabulary in your own iCloud. The credentials of connected tools are kept in the keychain; they may stay on the phone after you delete Rein and are removed the first time you open it after reinstalling.</li>
             <li><strong>Downloaded model and speech assets</strong>: see section 4.</li>
             <li><strong>Diagnostics</strong>: Rein keeps a record of recent activity on the phone to help track down problems. It may contain recognized text, the length, loudness and share of pitched sound of each sentence, the memory left, and connection events, but not audio or keys. It leaves the phone only if you export it and send it to someone yourself. Diagnostics do not sync to iCloud.</li>
             <li><strong>On the Mac</strong>: notes, vocabulary, typing habits and settings are stored only on this Mac, and service addresses and keys in this Mac’s Keychain; none of them are synced. Text that Rein writes into other apps is kept on this Mac for 7 days so that you can find it again. You can clear it in Settings.</li>
@@ -299,7 +303,7 @@ function en(cfg) {
             <li><strong>Hugging Face</strong> receives an ordinary download request, only when you download the On-device · Smart model.</li>
             <li><strong>Apple</strong>: iOS downloads speech recognition assets, and Apple’s on-device models run on the phone. If you install through TestFlight and choose to send feedback or crash reports, Apple passes them to the developer. If you choose in iOS to share analytics with app developers, Apple may give the developer aggregated usage and crash information. Apple’s privacy policy governs these.</li>
             <li><strong>Apple (iCloud)</strong>: when iCloud Sync is on, notes, settings, typing habits and vocabulary are stored in the private iCloud database of your own Apple Account, and service addresses and keys in iCloud Keychain, handled under Apple’s privacy policy. The developer cannot see them.</li>
-            <li><strong>AI tools you connect on the Mac</strong>: on the Mac, if you turn on <span lang="zh-Hans">让其他 AI 工具整理词汇表</span> (Let Other AI Tools Tidy Your Vocabulary; off by default), the AI tools you connect can read the words and their readings, and may send them to their own models. They cannot read the notes you wrote for a word, or your sticky notes, dictation, typing history or key.</li>
+            <li><strong>AI tools you connect</strong>: on iPhone or Mac, if you turn on “Let other AI tools tidy your vocabulary” (off by default), the AI tools you connect can read the words and their readings, and may send them to their own models. They cannot read the notes you wrote for a word, or your sticky notes, dictation, typing history or key. On iPhone, each tool needs your approval the first time it connects, and you can disconnect it at any time. It connects to Rein directly over your local network. The connection is encrypted, does not pass through the developer, and works only while Rein is open on screen. While it is on, devices on the same network can see that a service named Rein is available, but not your vocabulary.</li>
           </ul>
           <p>If Rein ever needs to share your data with a third party (for example, a hosted service run by the developer), we will update this policy first, explain it in the app and ask for your consent, and require that party to protect your data at least as well as this policy does.</p>
         </section>
@@ -308,7 +312,7 @@ function en(cfg) {
           <h2>9. Retention and deletion</h2>
           <ul>
             <li>The developer stores none of your data, so there is nothing on our side to delete.</li>
-            <li>Notes are kept until you delete them (swipe left in the notes list, or clear the history). The downloaded model can be deleted under Settings › <span lang="zh-Hans">已下载</span> (Downloaded), and speech assets can be handed back to the system. Diagnostics keep only the most recent activity; older entries are overwritten.</li>
+            <li>Notes are kept until you delete them (swipe left in the notes list, or open a note and choose <span lang="zh-Hans">删除便签</span>, Delete Note). The downloaded model can be deleted under Settings › <span lang="zh-Hans">已下载</span> (Downloaded), and speech assets can be handed back to the system. Diagnostics keep only the most recent activity; older entries are overwritten.</li>
             <li>When you delete the Rein app, iOS deletes the notes, settings, typing habits, vocabulary and downloaded model on this device. The copies in iCloud remain; you can delete them in iOS Settings › [your name] › iCloud › Manage Account Storage › <span lang="zh-Hans">驭言</span> (Rein).</li>
             <li>Moving Rein to the Trash on a Mac does not delete your notes, vocabulary, typing habits or settings; they stay in your Library folder. Service addresses and keys stay in the Keychain.</li>
             <li>iOS may keep Keychain items, such as your service addresses and keys, after the app is deleted; if iCloud Sync has been on, they are also in iCloud Keychain. To remove them, clear the address and key in Rein’s Settings and save before deleting the app (with iCloud Sync on, this also removes them from iCloud Keychain).</li>

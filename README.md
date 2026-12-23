@@ -86,8 +86,13 @@ Where individual facts come from in the app’s code:
   cursor), `WriteRouting.swift` (`skipSecure`: password fields).
 - **Section 9, moving the Mac app to the Trash**: data is in `~/Library` (`NoteDesk.swift`, `WrittenHistory.swift`, the typing and
   vocabulary group folders); macOS leaves it and the Keychain items in place.
-- **Section 8, AI tools you connect on the Mac**: `AgentTools.swift` (words and readings only), `AgentToolsView.swift` (off by
-  default).
+- **Section 8, AI tools you connect**: `AgentTools.swift` (words and readings only); on the Mac `AgentToolsView.swift` (off by
+  default); on the iPhone `AgentToolsService.swift` (off by default, listens only while the app is in front), `AgentGate`
+  (each tool is approved once), `AgentListener.swift` (TLS, no cellular), `AgentName.swift` (the service is named Rein).
+- **Section 3, connected AI tools**: `AgentKeychain.swift` (this device only), `AgentToolsService.swift`
+  (`forgetPreviousInstall`).
+- **Section 3, off-center taps**: `TouchMemory.swift` (averages per key and refused letters; cleared with 清空打字记录).
+- **Section 9, deleting notes**: `NoteHome.swift` (swipe), `NotePage.swift` (删除便签).
 
 ## Where the examples on the homepage come from
 

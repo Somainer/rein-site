@@ -71,3 +71,10 @@ Where individual facts come from in the app’s code:
 - **Section 5, whole-sentence guessing is on by default**: `TypingGuessSettings.enabledDefault`; needs Full Access and
   cloud consent (`TypingGuessSetup.choose`, `CloudConsent.allowsKeyboardLive`). The switch is 设置 › 键盘打字 › 模型推测整句
   (`SettingsView.swift`); these labels are in Chinese in the English interface too.
+- **Sections 3 and 5, vocabulary**: `VocabularyHints.Amount` (40 by default, 120 or none), chosen under 设置 › 词汇表
+  (`VocabularyView.swift`); `VocabularyHints` carries terms only.
+- **Section 5, guessing sentences online on the Mac**: `Guess.swift` (`beforeChars` = 300), `DeskGuesser.swift` (`hold` =
+  300 s), `OnlineGuess.swift` (asked for separately; which fields are left out).
+- **Section 5, connecting ahead of dictation on the Mac**: `DialAhead.swift`, `WarmTransport.swift` (`maxIdle` = 120 s).
+- **Section 8, AI tools you connect on the Mac**: `AgentTools.swift` (words and readings only), `AgentToolsView.swift` (off by
+  default).

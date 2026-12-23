@@ -60,6 +60,7 @@ function zh(cfg) {
             <li><strong>服务地址和 Key</strong>：存在 iPhone 的钥匙串里，不写进日志。打开「iCloud 同步」时放在 iCloud 钥匙串里，由 Apple 端到端加密，同步到你登录同一个 Apple 账户的其他设备；关闭后，这台设备上的只留在本机、不再同步（iCloud 钥匙串里原有的那份不会被删掉，见第 9 节）。</li>
             <li><strong>设置</strong>：听写方式、识别语言、各种开关等普通设置。打开「iCloud 同步」时，模型名、润色、纠错强度、提示音、键盘和打字推测的开关等普通设置经你自己的 iCloud 同步；听写方式、识别语言、云端同意等只和这台设备有关的设置不同步。</li>
             <li><strong>打字习惯</strong>：驭言键盘会记住你选过的候选和打过的新词（最多 3000 条，最久没用的先删），让候选更准。它存在手机上，不进 iCloud 备份，键盘不会把它发出去。打开「iCloud 同步」并给键盘完全访问时，驭言 App 会把它存进你自己的 iCloud、和你的其他设备同步；「清空打字记录」会清掉所有设备上在那以前记下的。</li>
+            <li><strong>词汇表</strong>：你加进去的词、读音和说明存在手机上，不进 iCloud 备份。打开「iCloud 同步」时，驭言 App 会把它存进你自己的 iCloud，和你的其他设备同步。「清空打字记录」不会清掉词汇表。</li>
             <li><strong>下载的模型和识别资源</strong>：见第 4 节。</li>
             <li><strong>诊断记录</strong>：驭言会在手机上保留最近的运行记录，用来排查问题。记录里可能有识别出来的文字、每句话的时长、音量和有音高的比例、剩余内存，以及连接情况，但不会有录音和 Key。只有你自己导出并发给别人时，这些记录才会离开手机。诊断记录不同步到 iCloud。</li>
           </ul>
@@ -84,10 +85,13 @@ function zh(cfg) {
                 <li>麦克风的声音（24 kHz 单声道），从你开始听写到停止、暂停或进入待命为止；</li>
                 <li>你正在编辑的文字（当前段落，以及最近写好、还能修改的段落）和你说的修改指令；</li>
                 <li>在驭言键盘里听写时，还有输入框回车键的类型（例如「发送」），以及输入框里光标前最多 60 个字符，帮助模型理解上下文。驭言不会发送你正在用的是哪个 App。</li>
+                <li>词汇表里的一部分词，用来把人名、术语写对。默认最多 40 个，可以在 设置 › 词汇表 里改成最多 120 个，或者不发。键盘用云端推测整句时，也会发和你正在拼的字母对得上的词。只发词，不发读音和说明。</li>
               </ul>
             </li>
             <li><strong>文本模型（可选）</strong>：如果你另外配置了一个文本模型来润色和改写，要处理的文字和你的指令会发到你为它填写的地址。点「测试连接」时，驭言会向这个地址请求模型列表，并发送一次很短的测试请求。</li>
             <li><strong>键盘里的云端功能</strong>：用云端方式、并且你同意过发送时，驭言键盘的「模型推测整句」默认开着，可以在设置里关掉。开着时，你正在拼写的字母和光标附近的一段文字会发到你设置的服务。</li>
+            <li><strong>Mac 上打字时联网猜整句</strong>：在 Mac 上用驭言打字时，「联网猜整句」会先单独问你，同意后才开始用，随时能关。开着时，打字停一下，驭言会把正在拼的字母和光标前最多 300 个字符发到你填写的服务。密码框、终端、代码编辑器里不发，认不出输入框是什么时也不发。为它开的连接在你停下 5 分钟后断开。</li>
+            <li><strong>Mac 上听写的提前连接</strong>：在 Mac 上，驭言会在你听写结束后，或回到最近听写过的 App 的输入框时，提前连上你填写的服务，最多保持两分钟；这时只发送连接所需的地址、模型名和 Key，不发送声音或文字。</li>
             <li><strong>由你选择的服务</strong>：这些服务按它们自己的条款和隐私政策处理数据，包括保存多久。开发者访问不到这些数据，也无法控制它们。使用前请先读一读该服务的隐私政策。</li>
             <li><strong>加密</strong>：请尽量使用 wss:// 或 https:// 开头的加密地址。驭言也接受 ws:// 或 http:// 地址（例如局域网里的服务），这类连接不加密。连接局域网里的地址时，iOS 可能会请求「本地网络」权限。</li>
           </ul>
@@ -124,6 +128,7 @@ function zh(cfg) {
             <li><strong>Hugging Face</strong>：只在你下载本地·智能模型时，收到普通的下载请求。</li>
             <li><strong>Apple</strong>：iOS 负责下载语音识别资源，Apple 的设备端模型在手机上运行。如果你通过 TestFlight 安装并选择发送反馈或崩溃报告，Apple 会把它们转给开发者；如果你在 iOS 里选择与 App 开发者共享分析数据，Apple 可能向开发者提供汇总的使用和崩溃信息。这些由 Apple 的隐私政策约束。</li>
             <li><strong>Apple（iCloud）</strong>：打开「iCloud 同步」时，便签、设置和打字习惯存进你自己 Apple 账户的 iCloud 私有数据库，服务地址和 Key 存进 iCloud 钥匙串，按 Apple 的隐私政策处理；开发者看不到。</li>
+            <li><strong>你在 Mac 上接上的 AI 工具</strong>：在 Mac 上打开「让其他 AI 工具整理词汇表」后（默认关），你接上的 AI 工具能读到词汇表里的词和读音，可能会发给它自己的模型。它读不到你写的说明，也读不到便签、听写、打字记录和 Key。</li>
           </ul>
           <p>如果将来驭言需要和第三方共享你的数据（例如开发者提供的托管服务），我们会先更新本政策，在 App 里说明并征得你的同意，并要求对方提供不低于本政策的保护。</p>
         </section>
@@ -221,6 +226,7 @@ function en(cfg) {
             <li><strong>Service addresses and keys</strong>: stored in the iPhone Keychain and not written to logs. When iCloud Sync is on, they are kept in iCloud Keychain, end-to-end encrypted by Apple, and synced to your other devices signed in to the same Apple Account. When you turn it off, this device keeps them only on the device and stops syncing them (the copy already in iCloud Keychain is not deleted; see section 9).</li>
             <li><strong>Settings</strong>: engine choice, recognition languages, toggles and similar preferences. When iCloud Sync is on, ordinary settings such as model names, polishing, correction strength, sounds, and the keyboard and typing-guess toggles sync through your own iCloud. Settings that only concern this device, such as the engine choice, recognition languages and cloud consent, do not sync.</li>
             <li><strong>Typing habits</strong>: the Rein keyboard remembers candidates you picked and new words you typed (up to 3,000 entries; the least recently used go first) to rank suggestions better. It is kept on the phone, excluded from iCloud Backup, and the keyboard does not send it anywhere. When iCloud Sync is on and the keyboard has Full Access, the Rein app stores it in your own iCloud and syncs it with your other devices; <span lang="zh-Hans">清空打字记录</span> (Clear Typing History) clears what was recorded before then on all your devices.</li>
+            <li><strong>Vocabulary</strong>: the words you add, with their readings and notes, are stored on your iPhone and left out of iCloud backups. When iCloud Sync is on, the Rein app keeps them in your own iCloud and syncs them with your other devices. <span lang="zh-Hans">清空打字记录</span> (Clear Typing History) does not remove them.</li>
             <li><strong>Downloaded model and speech assets</strong>: see section 4.</li>
             <li><strong>Diagnostics</strong>: Rein keeps a record of recent activity on the phone to help track down problems. It may contain recognized text, the length, loudness and share of pitched sound of each sentence, the memory left, and connection events, but not audio or keys. It leaves the phone only if you export it and send it to someone yourself. Diagnostics do not sync to iCloud.</li>
           </ul>
@@ -245,10 +251,13 @@ function en(cfg) {
                 <li>microphone audio (24 kHz mono), from when you start dictating until you stop, pause, or standby begins;</li>
                 <li>the text you are editing (the current paragraph and recently written paragraphs that can still be changed) and your spoken edit instructions;</li>
                 <li>when dictating with the Rein keyboard, also the type of the text field’s return key (for example “Send”) and up to 60 characters before the cursor in that field, to give the model context. Rein does not send which app you are typing in.</li>
+                <li>some of the words in your vocabulary, so that names and terms are written correctly: up to 40 by default. In Settings › <span lang="zh-Hans">词汇表</span> (Vocabulary) you can raise this to 120 or turn it off. When the keyboard asks your cloud service to predict a sentence, it also sends the words that match the letters you are typing. Only the words are sent, never their readings or notes.</li>
               </ul>
             </li>
             <li><strong>Text model (optional)</strong>: if you also set up a text model for polishing and rewriting, the text to be processed and your instruction are sent to the address you entered for it. When you tap <span lang="zh-Hans">测试连接</span> (Test Connection), Rein asks that address for its model list and sends one very short test request.</li>
             <li><strong>Cloud features in the keyboard</strong>: when you use the cloud option and have agreed to sending, whole-sentence guessing in the Rein keyboard is on by default, and you can turn it off in Settings. While it is on, the letters you are composing and a piece of the text around the cursor are sent to the service you set up.</li>
+            <li><strong>Guessing sentences online on the Mac</strong>: when you type with Rein on the Mac, <span lang="zh-Hans">联网猜整句</span> (Guess Sentences Online) asks you separately before it is used, and you can turn it off at any time. While it is on, each time you pause, Rein sends the letters you are composing and up to 300 characters before the cursor to the service you set up. Nothing is sent from password fields, terminals or code editors, or when Rein cannot tell what kind of field it is. The connection it uses closes five minutes after you stop typing.</li>
+            <li><strong>Connecting ahead of dictation on the Mac</strong>: on the Mac, Rein may connect to the service you set up ahead of time, after you finish dictating or when you return to a text field in an app you recently dictated into, and keeps that connection for up to two minutes; it sends only the address, model name and key needed to connect, never audio or text.</li>
             <li><strong>Services you choose</strong>: these services handle data under their own terms and privacy policies, including how long they keep it. The developer has no access to that data and no control over it. Please read the service’s privacy policy before you use it.</li>
             <li><strong>Encryption</strong>: use encrypted addresses starting with wss:// or https:// where you can. Rein also accepts ws:// or http:// addresses (for example a server on your local network); those connections are not encrypted. iOS may ask for Local Network permission when you connect to an address on your local network.</li>
           </ul>
@@ -285,6 +294,7 @@ function en(cfg) {
             <li><strong>Hugging Face</strong> receives an ordinary download request, only when you download the On-device · Smart model.</li>
             <li><strong>Apple</strong>: iOS downloads speech recognition assets, and Apple’s on-device models run on the phone. If you install through TestFlight and choose to send feedback or crash reports, Apple passes them to the developer. If you choose in iOS to share analytics with app developers, Apple may give the developer aggregated usage and crash information. Apple’s privacy policy governs these.</li>
             <li><strong>Apple (iCloud)</strong>: when iCloud Sync is on, notes, settings and typing habits are stored in the private iCloud database of your own Apple Account, and service addresses and keys in iCloud Keychain, handled under Apple’s privacy policy. The developer cannot see them.</li>
+            <li><strong>AI tools you connect on the Mac</strong>: on the Mac, if you turn on <span lang="zh-Hans">让其他 AI 工具整理词汇表</span> (Let Other AI Tools Tidy Your Vocabulary; off by default), the AI tools you connect can read the words and their readings, and may send them to their own models. They cannot read the notes you wrote for a word, or your sticky notes, dictation, typing history or key.</li>
           </ul>
           <p>If Rein ever needs to share your data with a third party (for example, a hosted service run by the developer), we will update this policy first, explain it in the app and ask for your consent, and require that party to protect your data at least as well as this policy does.</p>
         </section>

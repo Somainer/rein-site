@@ -147,7 +147,7 @@ const S = {
       { keys: 'hulishuokeyi', now: '胡莉', post: '说可以', when: 'Next time, “Hu Li says yes” comes first.' },
     ],
     learnTitle: 'Fix a word once and it sticks',
-    learnText: ['A word you put right after it was written is remembered at once. One you only picked from the list is remembered the second time. From then on it comes up near the top.', 'Learning happens on your device, with no model and no network. Delete what it got wrong, or turn it off.'],
+    learnText: ['Fix a word after it’s been written and Rein remembers it at once. Pick it from the list instead, and Rein remembers it the second time. After that it comes up near the top.', 'Learning happens on your device, with no model and no network. Delete what it got wrong, or turn it off.'],
     toolsLabel: ['You type', 'Before', 'After'],
     tools: [
       ['shenyanqiu', '神眼球', '沈砚秋', 'divine eyeball', 'a colleague'],

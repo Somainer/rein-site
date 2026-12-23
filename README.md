@@ -88,3 +88,15 @@ Where individual facts come from in the app’s code:
   vocabulary group folders); macOS leaves it and the Keychain items in place.
 - **Section 8, AI tools you connect on the Mac**: `AgentTools.swift` (words and readings only), `AgentToolsView.swift` (off by
   default).
+
+## Where the examples on the homepage come from
+
+The people, the project and the words under “词库不在大，在新 / Your dictionary keeps up with you” are made up. What the
+page says the keyboard puts first is what it really puts first:
+
+- **Left, a word fixed once**: `mingtianwenhuli` gives 明天问护理 on a fresh keyboard. After it was written, deleted and
+  written again as 胡莉, `hulishuokeyi` gives 胡莉说可以 first; before, 护理说可以. Checked with the engine of Mac 0.3.3 and
+  iPhone build 27 (`WordLearning.swift`).
+- **Right, words added by an AI tool**: first candidate for the same letters without and with the words, same engine
+  (`VocabularyIndex.swift`). 2 → 35 of 38 is a run of Claude Code on the test project in the app’s repository.
+- **AI tools are Mac only for now**: when the iPhone version ships, change the heading, the table row and this line.

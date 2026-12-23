@@ -5,7 +5,8 @@ import { page } from './layout.mjs';
 // the same thing then happens on the Mac and on the iPhone. Every claim matches the apps' behaviour.
 //
 // The English page differs where the apps do: the Mac app has no English interface, and swapping two sentences by
-// voice is recognised in Chinese only.
+// voice is recognised in Chinese only. The candidates under “grow” are what the released typing engine really puts first;
+// the people and the project are made up. README.md says where they come from.
 
 
 const S = {
@@ -52,12 +53,31 @@ const S = {
     mixedAlt: 'Mac 上的驭言输入法：拼音和 meeting 连着打，第一个候选是「我们明天的 meeting 改成四点」。',
     typoAlt: 'Mac 上的驭言输入法：把 jintian 打成 jintain，第一个候选还是「今天」。',
     kbAlt: 'iPhone 上的驭言键盘：连着打一整串字母，第一个候选就是整句。',
+    grow: '<span class="nw">词库不在大，</span><span class="nw">在新。</span>',
+    growText: '再厚的词典，也没有你同事的名字和你们项目的叫法。驭言的词库跟着你长。',
+    learn: [
+      { keys: 'mingtianwenhuli', pre: '明天问', was: '护理', now: '胡莉', when: '第一次，你改过来' },
+      { keys: 'hulishuokeyi', now: '胡莉', post: '说可以', when: '下一次，第一个就是' },
+    ],
+    learnTitle: '改过一次，就记住',
+    learnText: ['写进去又改对的词，马上记住；没写进去、另选出来的，再选一次也记住。下次打到它，排在前面。', '学这一步在设备上完成，不用模型，不联网。学错了可以删，不想要可以整个关掉。'],
+    toolsLabel: ['你打的', '加词前', '加词后'],
+    tools: [
+      ['shenyanqiu', '神眼球', '沈砚秋'],
+      ['yinghuozhangben', '英国账本', '萤火账本'],
+      ['yanhuiwangguan', '宴会网管', '雁回网关'],
+      ['shuangxiepiaoyi', '双鞋飘逸', '双写漂移'],
+    ],
+    toolsTitle: 'Mac：没打过的，让 AI 工具先加好',
+    toolsText: ['Claude Code、Codex 这类工具读得到你的项目。用 MCP 接到驭言，它把人名、项目名、术语先加进词汇表，第一次打就出得来。', '它看得到词和读音，看不到便签、听写和打字记录，也改不了你自己加的词。加错了，一批一起撤销。', '默认关着。在 设置 › 词汇表 里打开，复制一行命令，到终端里运行一次就接上了。'],
+    toolsNote: '我们编了一个项目来试，38 个名字和术语：加词前 2 个排在第一，Claude Code 加完，35 个排在第一。',
     table: '两台设备，<span class="nw">各能做什么</span>',
     rows: (f) => [
       ['用说的改', '写进输入框以后也能改', '插入之前能改，插入以后改不了'],
       ['听写用什么', '你自己的模型服务', '你自己的模型服务，或者 iPhone 本机'],
       ['便签', '存在这台 Mac 上', '存在手机上，经你自己的 iCloud 同步，可以关'],
       ['词汇表', '存在这台 Mac 上，还没接 iCloud。和 iPhone 之间靠「复制全部」「粘贴导入」', '经你自己的 iCloud，同步到你的 iPhone 和 iPad'],
+      ['让 AI 工具加词', '用 MCP 接 Claude Code、Codex 这类工具', '还不行'],
       ['现在是', `预览版，需要 macOS ${f.macOS}。有些 App 还没试过`, `公测版，需要 iOS ${f.iOS}`],
     ],
     service: [
@@ -120,12 +140,31 @@ const S = {
     mixedAlt: 'The Rein input method on a Mac: pinyin and the word “meeting” typed in one run give one mixed Chinese–English first candidate.',
     typoAlt: 'The Rein input method on a Mac: with two letters swapped, jintain, the first candidate is still 今天 (today).',
     kbAlt: 'The Rein keyboard on an iPhone: one run of letters, with the whole sentence as the first candidate.',
+    grow: 'Your dictionary <span class="nw">keeps up with you.</span>',
+    growText: 'No dictionary, however big, has your colleagues’ names or what your team calls things. Rein’s grows with you.',
+    learn: [
+      { keys: 'mingtianwenhuli', pre: '明天问', was: '护理', now: '胡莉', when: 'Rein wrote “ask nursing tomorrow”. You meant Hu Li, so you fixed it.' },
+      { keys: 'hulishuokeyi', now: '胡莉', post: '说可以', when: 'Next time, “Hu Li says yes” comes first.' },
+    ],
+    learnTitle: 'Fix a word once and it sticks',
+    learnText: ['A word you put right after it was written is remembered at once. One you only picked from the list is remembered the second time. From then on it comes up near the top.', 'Learning happens on your device, with no model and no network. Delete what it got wrong, or turn it off.'],
+    toolsLabel: ['You type', 'Before', 'After'],
+    tools: [
+      ['shenyanqiu', '神眼球', '沈砚秋', 'divine eyeball', 'a colleague'],
+      ['yinghuozhangben', '英国账本', '萤火账本', 'British ledger', 'Firefly ledger'],
+      ['yanhuiwangguan', '宴会网管', '雁回网关', 'banquet IT guy', 'Yanhui gateway'],
+      ['shuangxiepiaoyi', '双鞋飘逸', '双写漂移', 'two breezy shoes', 'dual-write drift'],
+    ],
+    toolsTitle: 'Mac: AI tools add the words you haven’t typed yet',
+    toolsText: ['Claude Code, Codex and similar tools can read your project. Connect one to Rein over MCP, and it adds names, project names and terms to your vocabulary, so they come up the first time you type them.', 'It sees the words and their readings. It can’t see your notes, dictation or typing history, and it can’t change words you added yourself. If a batch is wrong, undo the whole batch.', 'It’s off until you turn it on in <span lang="zh-Hans">设置 › 词汇表</span> (Settings › Vocabulary). Copy one command, run it once in Terminal, and you’re connected.'],
+    toolsNote: 'We tried it on a made-up project with 38 names and terms. Before, 2 of them came up first. After Claude Code added its words, 35 did.',
     table: 'What each one does',
     rows: (f) => [
       ['Edit by talking', 'Even after the words are in the field', 'Until you insert them, not after'],
       ['Dictation runs on', 'Your own model service', 'Your own model service, or the iPhone itself'],
       ['Notes', 'Kept on this Mac', 'Kept on the phone and synced through your own iCloud, which you can turn off'],
       ['Vocabulary', 'Kept on this Mac, no iCloud yet. Copy it to and from your iPhone as text', 'Synced to your iPhone and iPad through your own iCloud'],
+      ['Words from AI tools', 'Over MCP, from Claude Code, Codex and similar tools', 'Not yet'],
       ['Right now', `A preview, needs macOS ${f.macOS}. Its interface is in Chinese only, and some apps are still untested`, `A public beta, needs iOS ${f.iOS}. Setup is in English; most of the app is still in Chinese`],
     ],
     service: [
@@ -243,6 +282,33 @@ export function home(cfg, lang) {
   <div class="two">
     <div class="shot shot-cand">${pic(root, 'cand-mixed', s.mixedAlt, 638, 166)}${pic(root, 'cand-typo', s.typoAlt, 548, 102)}</div>
     <div class="shot shot-phone"><div class="phone cut">${pic(root, 'kb-typing', s.kbAlt, 900, 792)}</div></div>
+  </div>
+</section>
+
+<section class="grow wrap">
+  <h2>${s.grow}</h2>
+  <p class="lead">${s.growText}</p>
+  <div class="two">
+    <article class="dev">
+      <div class="shot fig-learn">
+        ${s.learn.map((l) => `<div><p class="typed" translate="no">${l.keys}</p><p class="wrote" lang="zh-Hans">${l.pre ?? ''}${l.was ? `<s>${l.was}</s>` : ''}<mark>${l.now}</mark>${l.post ?? ''}</p><p class="when">${l.when}</p></div>`).join('\n        ')}
+      </div>
+      <h3>${s.learnTitle}</h3>
+      ${s.learnText.map((p) => `<p>${p}</p>`).join('\n      ')}
+    </article>
+    <article class="dev">
+      <div class="shot fig-tools">
+        <table role="table">
+          <thead role="rowgroup"><tr role="row">${s.toolsLabel.map((t) => `<th role="columnheader" scope="col">${t}</th>`).join('')}</tr></thead>
+          <tbody role="rowgroup">
+            ${s.tools.map(([k, was, now, g1, g2]) => `<tr role="row"><td role="cell" class="typed" translate="no">${k}</td><td role="cell"><span lang="zh-Hans">${was}</span>${g1 ? `<small>${g1}</small>` : ''}</td><td role="cell"><mark lang="zh-Hans">${now}</mark>${g2 ? `<small>${g2}</small>` : ''}</td></tr>`).join('\n            ')}
+          </tbody>
+        </table>
+        <p class="when">${s.toolsNote}</p>
+      </div>
+      <h3>${s.toolsTitle}</h3>
+      ${s.toolsText.map((p) => `<p>${p}</p>`).join('\n      ')}
+    </article>
   </div>
 </section>
 

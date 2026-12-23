@@ -68,8 +68,8 @@ const S = {
       ['yanhuiwangguan', '宴会网管', '雁回网关'],
       ['shuangxiepiaoyi', '双鞋飘逸', '双写漂移'],
     ],
-    toolsTitle: 'Mac：没打过的，让 AI 工具先加好',
-    toolsText: ['Claude Code、Codex 这类工具读得到你的项目。用 MCP 接到驭言，它把人名、项目名、术语先加进词汇表，第一次打就出得来。', '它看得到词和读音，看不到便签、听写和打字记录，也改不了你自己加的词。加错了，一批一起撤销。', '默认关着。在 设置 › 词汇表 里打开，复制一行命令，到终端里运行一次就接上了。'],
+    toolsTitle: '没打过的，让 AI 工具先加好',
+    toolsText: ['Claude Code、Codex 这类工具读得到你的项目。用 MCP 接到驭言，它把人名、项目名、术语先加进词汇表，第一次打就出得来。', '它看得到词和读音，看不到便签、听写和打字记录，也改不了你自己加的词。加错了，一批一起撤销。', '默认关着。在 设置 › 词汇表 里打开，复制一段命令，到电脑的终端里运行一次就接上了。iPhone 要和电脑在同一个 Wi-Fi，驭言开在屏幕上，第一次在手机上点「同意」。'],
     toolsNote: '我们编了一个项目来试，38 个名字和术语：加词前 2 个排在第一，Claude Code 加完，35 个排在第一。',
     table: '两台设备，<span class="nw">各能做什么</span>',
     rows: (f) => [
@@ -77,7 +77,7 @@ const S = {
       ['听写用什么', '你自己的模型服务', '你自己的模型服务，或者 iPhone 本机'],
       ['便签', '存在这台 Mac 上', '存在手机上，经你自己的 iCloud 同步，可以关'],
       ['词汇表', '存在这台 Mac 上，还没接 iCloud。和 iPhone 之间靠「复制全部」「粘贴导入」', '经你自己的 iCloud，同步到你的 iPhone 和 iPad'],
-      ['让 AI 工具加词', '用 MCP 接 Claude Code、Codex 这类工具', '还不行'],
+      ['让 AI 工具加词', '用 MCP 接 Claude Code、Codex 这类工具', '一样，要和电脑在同一个 Wi-Fi'],
       ['现在是', `预览版，需要 macOS ${f.macOS}。有些 App 还没试过`, `公测版，需要 iOS ${f.iOS}`],
     ],
     service: [
@@ -155,8 +155,8 @@ const S = {
       ['yanhuiwangguan', '宴会网管', '雁回网关', 'banquet IT guy', 'Yanhui gateway'],
       ['shuangxiepiaoyi', '双鞋飘逸', '双写漂移', 'two breezy shoes', 'dual-write drift'],
     ],
-    toolsTitle: 'Mac: AI tools add the words you haven’t typed yet',
-    toolsText: ['Claude Code, Codex and similar tools can read your project. Connect one to Rein over MCP, and it adds names, project names and terms to your vocabulary, so they come up the first time you type them.', 'It sees the words and their readings. It can’t see your notes, dictation or typing history, and it can’t change words you added yourself. If a batch is wrong, undo the whole batch.', 'It’s off until you turn it on in <span lang="zh-Hans">设置 › 词汇表</span> (Settings › Vocabulary). Copy one command, run it once in Terminal, and you’re connected.'],
+    toolsTitle: 'AI tools add the words you haven’t typed yet',
+    toolsText: ['Claude Code, Codex and similar tools can read your project. Connect one to Rein over MCP, and it adds names, project names and terms to your vocabulary, so they come up the first time you type them.', 'It sees the words and their readings. It can’t see your notes, dictation or typing history, and it can’t change words you added yourself. If a batch is wrong, undo the whole batch.', 'It’s off until you turn it on in <span lang="zh-Hans">设置 › 词汇表</span> (Settings › Vocabulary). Copy the command, run it once in your computer’s terminal, and you’re connected. For the iPhone, both need to be on the same Wi-Fi with Rein open on the phone, and you approve each tool there the first time.'],
     toolsNote: 'We tried it on a made-up project with 38 names and terms. Before, 2 of them came up first. After Claude Code added its words, 35 did.',
     table: 'What each one does',
     rows: (f) => [
@@ -164,7 +164,7 @@ const S = {
       ['Dictation runs on', 'Your own model service', 'Your own model service, or the iPhone itself'],
       ['Notes', 'Kept on this Mac', 'Kept on the phone and synced through your own iCloud, which you can turn off'],
       ['Vocabulary', 'Kept on this Mac, no iCloud yet. Copy it to and from your iPhone as text', 'Synced to your iPhone and iPad through your own iCloud'],
-      ['Words from AI tools', 'Over MCP, from Claude Code, Codex and similar tools', 'Not yet'],
+      ['Words from AI tools', 'Over MCP, from Claude Code, Codex and similar tools', 'The same, on the same Wi-Fi as your computer'],
       ['Right now', `A preview, needs macOS ${f.macOS}. Its interface is in Chinese only, and some apps are still untested`, `A public beta, needs iOS ${f.iOS}. Setup is in English; most of the app is still in Chinese`],
     ],
     service: [

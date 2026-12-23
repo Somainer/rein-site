@@ -104,4 +104,5 @@ page says the keyboard puts first is what it really puts first:
   iPhone build 27 (`WordLearning.swift`).
 - **Right, words added by an AI tool**: first candidate for the same letters without and with the words, same engine
   (`VocabularyIndex.swift`). 2 → 35 of 38 is a run of Claude Code on the test project in the app’s repository.
-- **AI tools are Mac only for now**: when the iPhone version ships, change the heading, the table row and this line.
+- **Connecting AI tools on the iPhone**: iPhone build 29 or later (`AgentToolsPage.swift`: same Wi-Fi, Rein open;
+  `AgentConsent.swift`: approved on the phone).

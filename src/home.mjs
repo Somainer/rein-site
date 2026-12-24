@@ -40,6 +40,7 @@ const S = {
     macTitle: 'Mac：在光标下面说',
     macText: ['光标在哪个 App 的输入框里，就在哪里说。字先出现在光标下的小条里，停一下，才写进输入框。', '写进去以后还能改。接着说「把三点改成四点」，输入框里换掉的也只有那个字，你自己打的不碰。'],
     keys: '「按住说话」和「免按说话」是两个键，都能换成自己顺手的：单个修饰键、fn、功能键或组合键。默认是右 ⌥，也可以不设。',
+    key: '右 ⌥', keyRows: [['按住说话', '按着时听，松开就停'], ['免按说话', '按一下开始，再按一下结束']],
     field: '各位好，',
     macAlt: 'Mac 上光标下面的小条：「周会改到周四下午四点，地点还是三楼会议室。」，「四」标着浅蓝底色，下面写着把「三点」改成「四点」，旁边是撤销。',
     phoneTitle: 'iPhone：在键盘上说',
@@ -127,6 +128,7 @@ const S = {
     macTitle: 'Mac: right under the cursor',
     macText: ['Put the cursor in a text field, in any app, and talk. Your words show up in a small strip under the cursor, then go into the field when you pause.', 'You can still edit them there. Say “change 3 pm to 4 pm” and only that number changes in the field. What you typed yourself is left alone.'],
     keys: '“Hold to talk” and “Hands-free” are two keys. Set each to what suits you: a single modifier, fn, a function key or a combination. Both start as right ⌥, and either can be left unset.',
+    key: 'Right ⌥', keyRows: [['Hold to talk', 'Listens while you hold it'], ['Hands-free', 'Press to start, press again to stop']],
     field: '各位好，',
     macAlt: 'The strip under the cursor on a Mac, with a Chinese sentence: the weekly meeting moves to 4 pm on Thursday, still in the third-floor meeting room. Only the character for “four” is highlighted, with a line saying what changed and an Undo button.',
     phoneTitle: 'iPhone: right on the keyboard',
@@ -213,7 +215,7 @@ export function home(cfg, lang) {
   const get = macUrl
     ? `<div class="on-mac">${mac('main')}${phone('side')}<p>${s.getMac(f)}</p></div><div class="on-phone">${phone('main')}${mac('side')}<p>${s.getPhone(f)}</p></div>`
     : `<div>${phone('main')}<p>${s.getNoMac(f)}</p></div>`;
-  const key = (title, detail) => `<div><dt>${title}<small>${detail}</small></dt><dd><kbd>右 ⌥</kbd><svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></dd></div>`;
+  const key = (title, detail) => `<div><dt>${title}<small>${detail}</small></dt><dd><kbd>${s.key}</kbd><svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></dd></div>`;
   const privacy = `${root}privacy/${lang === 'en' ? '#en' : ''}`, terms = `${root}terms/${lang === 'en' ? '#en' : ''}`;
   const otherHome = root + s.other.href;
 
@@ -260,7 +262,7 @@ export function home(cfg, lang) {
       ${s.macText.map((p) => `<p>${p}</p>`).join('\n      ')}
       <div class="keys">
         <p>${s.keys}</p>
-        <dl class="keyfig" lang="zh-Hans">${key('按住说话', '按着时听，松开就停')}${key('免按说话', '按一下开始，再按一下结束')}</dl>
+        <dl class="keyfig">${s.keyRows.map(([n, d]) => key(n, d)).join('')}</dl>
       </div>
     </article>
     <article class="dev dev-phone">

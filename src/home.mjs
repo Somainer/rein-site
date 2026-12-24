@@ -50,7 +50,7 @@ const S = {
     notesAlt: 'iPhone 上的驭言便签：三段已经写好的会议安排，最后一行灰字「下周一之前把报价发给采购」正在写。',
     type: '<span class="nw">不方便出声，</span><span class="nw">就打字。</span>',
     typeText: ['中文英文连着打，不用切换。漏了字母、前后打反了，也能猜回来。词库在本机，断网照样打。', '人名和项目名加进词汇表，打字能直接打出来，听写也更容易写对。'],
-    mixedAlt: 'Mac 上的驭言输入法：拼音和 meeting 连着打，第一个候选是「我们明天的 meeting 改成四点」。',
+    mixedAlt: 'Mac 上的驭言输入法：拼音和 meeting 连着打，第一个候选是「我们明天的 meeting 时间」。',
     typoAlt: 'Mac 上的驭言输入法：把 jintian 打成 jintain，第一个候选还是「今天」。',
     kbAlt: 'iPhone 上的驭言键盘：连着打一整串字母，第一个候选就是整句。',
     grow: '<span class="nw">词库不在大，</span><span class="nw">在新。</span>',

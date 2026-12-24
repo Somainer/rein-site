@@ -78,7 +78,8 @@ Where individual facts come from in the app’s code:
   (`VocabularyView.swift`); `VocabularyHints` carries terms only.
 - **Section 5, guessing sentences online on the Mac**: `Guess.swift` (`beforeChars` = 300), `DeskGuesser.swift` (`hold` =
   300 s), `OnlineGuess.swift` (asked for separately; which fields are left out).
-- **Section 5, connecting ahead of dictation on the Mac**: `DialAhead.swift`, `WarmTransport.swift` (`maxIdle` = 120 s).
+- **Section 5, connecting ahead of dictation on the Mac**: `DialAhead.swift` (three days; `hold` = 120 s, `typingHold` =
+  300 s, starts again while you type), `DialWatcher.swift` (never in a password field).
 - **Section 3, what stays on the Mac**: `MacSettings.swift` (`MacKeychain`: items are not synchronizable), `NoteDesk.swift` (notes in
   the app’s own folder); the Mac app has no iCloud entitlement and does not link the sync code. Text written into other apps:
   `WrittenHistory.swift` (`retention` = 7 days), cleared with 清除记录 under 设置 › 隐私和记录 (`SettingsView.swift`).

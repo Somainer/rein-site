@@ -4,7 +4,7 @@ import { page } from './layout.mjs';
 // Homepage copy, Chinese and English. The page follows one sentence: it is said, one character of it is changed, and
 // the same thing then happens on the Mac and on the iPhone. Every claim matches the apps' behaviour.
 //
-// The English page differs where the apps do: the Mac app has no English interface, and swapping two sentences by
+// The English page differs where the apps do: most of the iPhone app is still in Chinese, and swapping two sentences by
 // voice is recognised in Chinese only. The candidates under “grow” are what the released typing engine really puts first;
 // the people and the project are made up. README.md says where they come from.
 
@@ -40,6 +40,7 @@ const S = {
     macTitle: 'Mac：在光标下面说',
     macText: ['光标在哪个 App 的输入框里，就在哪里说。字先出现在光标下的小条里，停一下，才写进输入框。', '写进去以后还能改。接着说「把三点改成四点」，输入框里换掉的也只有那个字，你自己打的不碰。'],
     keys: '「按住说话」和「免按说话」是两个键，都能换成自己顺手的：单个修饰键、fn、功能键或组合键。默认是右 ⌥，也可以不设。',
+    key: '右 ⌥', keyRows: [['按住说话', '按着时听，松开就停'], ['免按说话', '按一下开始，再按一下结束']],
     field: '各位好，',
     macAlt: 'Mac 上光标下面的小条：「周会改到周四下午四点，地点还是三楼会议室。」，「四」标着浅蓝底色，下面写着把「三点」改成「四点」，旁边是撤销。',
     phoneTitle: 'iPhone：在键盘上说',
@@ -69,7 +70,7 @@ const S = {
       ['shuangxiepiaoyi', '双鞋飘逸', '双写漂移'],
     ],
     toolsTitle: '没打过的，让 AI 工具先加好',
-    toolsText: ['Claude Code、Codex 这类工具读得到你的项目。用 MCP 接到驭言，它把人名、项目名、术语先加进词汇表，第一次打就出得来。', '它看得到词和读音，看不到便签、听写和打字记录，也改不了你自己加的词。加错了，一批一起撤销。', '默认关着。在 设置 › 词汇表 里打开，复制一段命令，到电脑的终端里运行一次就接上了。iPhone 要和电脑在同一个 Wi-Fi，驭言开在屏幕上，第一次在手机上点「同意」。'],
+    toolsText: ['Claude Code、Codex 这类工具读得到你的项目。用 MCP 接到驭言，它把人名、项目名、术语先加进词汇表，第一次打就出得来；Mac 上听写也会用到。', '它看得到词和读音，看不到便签、听写和打字记录，也改不了你自己加的词。加错了，一批一起撤销。', '默认关着。在 设置 › 词汇表 里打开，复制一段命令，到电脑的终端里运行一次就接上了。iPhone 要和电脑在同一个 Wi-Fi，驭言开在屏幕上，第一次在手机上点「同意」。'],
     toolsNote: '我们编了一个项目来试，38 个名字和术语：加词前 2 个排在第一，Claude Code 加完，35 个排在第一。',
     table: '两台设备，<span class="nw">各能做什么</span>',
     rows: (f) => [
@@ -126,7 +127,8 @@ const S = {
     pair: 'Say it the same way <span class="nw">on Mac and iPhone.</span>',
     macTitle: 'Mac: right under the cursor',
     macText: ['Put the cursor in a text field, in any app, and talk. Your words show up in a small strip under the cursor, then go into the field when you pause.', 'You can still edit them there. Say “change 3 pm to 4 pm” and only that number changes in the field. What you typed yourself is left alone.'],
-    keys: '<span lang="zh-Hans">按住说话</span> (hold to talk) and <span lang="zh-Hans">免按说话</span> (hands-free) are two keys. Set each to what suits you: a single modifier, fn, a function key or a combination. Both start as right ⌥, and either can be left unset.',
+    keys: '“Hold to talk” and “Hands-free” are two keys. Set each to what suits you: a single modifier, fn, a function key or a combination. Both start as right ⌥, and either can be left unset.',
+    key: 'Right ⌥', keyRows: [['Hold to talk', 'Listens while you hold it'], ['Hands-free', 'Press to start, press again to stop']],
     field: '各位好，',
     macAlt: 'The strip under the cursor on a Mac, with a Chinese sentence: the weekly meeting moves to 4 pm on Thursday, still in the third-floor meeting room. Only the character for “four” is highlighted, with a line saying what changed and an Undo button.',
     phoneTitle: 'iPhone: right on the keyboard',
@@ -156,7 +158,7 @@ const S = {
       ['shuangxiepiaoyi', '双鞋飘逸', '双写漂移', 'two breezy shoes', 'dual-write drift'],
     ],
     toolsTitle: 'AI tools add the words you haven’t typed yet',
-    toolsText: ['Claude Code, Codex and similar tools can read your project. Connect one to Rein over MCP, and it adds names, project names and terms to your vocabulary, so they come up the first time you type them.', 'It sees the words and their readings. It can’t see your notes, dictation or typing history, and it can’t change words you added yourself. If a batch is wrong, undo the whole batch.', 'It’s off until you turn it on in <span lang="zh-Hans">设置 › 词汇表</span> (Settings › Vocabulary). Copy the command, run it once in your computer’s terminal, and you’re connected. For the iPhone, both need to be on the same Wi-Fi with Rein open on the phone, and you approve each tool there the first time.'],
+    toolsText: ['Claude Code, Codex and similar tools can read your project. Connect one to Rein over MCP, and it adds names, project names and terms to your vocabulary, so they come up the first time you type them. On the Mac, dictation uses them too.', 'It sees the words and their readings. It can’t see your notes, dictation or typing history, and it can’t change words you added yourself. If a batch is wrong, undo the whole batch.', 'It’s off until you turn it on in <span lang="zh-Hans">设置 › 词汇表</span> (Settings › Vocabulary). Copy the command, run it once in your computer’s terminal, and you’re connected. For the iPhone, both need to be on the same Wi-Fi with Rein open on the phone, and you approve each tool there the first time.'],
     toolsNote: 'We tried it on a made-up project with 38 names and terms. Before, 2 of them came up first. After Claude Code added its words, 35 did.',
     table: 'What each one does',
     rows: (f) => [
@@ -165,7 +167,7 @@ const S = {
       ['Notes', 'Kept on this Mac', 'Kept on the phone and synced through your own iCloud, which you can turn off'],
       ['Vocabulary', 'Kept on this Mac, no iCloud yet. Copy it to and from your iPhone as text', 'Synced to your iPhone and iPad through your own iCloud'],
       ['Words from AI tools', 'Over MCP, from Claude Code, Codex and similar tools', 'The same, on the same Wi-Fi as your computer'],
-      ['Right now', `A preview, needs macOS ${f.macOS}. Its interface is in Chinese only, and some apps are still untested`, `A public beta, needs iOS ${f.iOS}. Setup is in English; most of the app is still in Chinese`],
+      ['Right now', `A preview, needs macOS ${f.macOS}. Some apps are still untested`, `A public beta, needs iOS ${f.iOS}. Setup is in English; most of the app is still in Chinese`],
     ],
     service: [
       ['Cloud dictation uses your own model service', 'Enter its address, your key and the name of a realtime model. Rein connects straight from your device, with no server of ours in between. The service has to speak the GPT-Live protocol. Your provider bills you. Just typing? Nothing to set up.'],
@@ -213,7 +215,7 @@ export function home(cfg, lang) {
   const get = macUrl
     ? `<div class="on-mac">${mac('main')}${phone('side')}<p>${s.getMac(f)}</p></div><div class="on-phone">${phone('main')}${mac('side')}<p>${s.getPhone(f)}</p></div>`
     : `<div>${phone('main')}<p>${s.getNoMac(f)}</p></div>`;
-  const key = (title, detail) => `<div><dt>${title}<small>${detail}</small></dt><dd><kbd>右 ⌥</kbd><svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></dd></div>`;
+  const key = (title, detail) => `<div><dt>${title}<small>${detail}</small></dt><dd><kbd>${s.key}</kbd><svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></dd></div>`;
   const privacy = `${root}privacy/${lang === 'en' ? '#en' : ''}`, terms = `${root}terms/${lang === 'en' ? '#en' : ''}`;
   const otherHome = root + s.other.href;
 
@@ -260,7 +262,7 @@ export function home(cfg, lang) {
       ${s.macText.map((p) => `<p>${p}</p>`).join('\n      ')}
       <div class="keys">
         <p>${s.keys}</p>
-        <dl class="keyfig" lang="zh-Hans">${key('按住说话', '按着时听，松开就停')}${key('免按说话', '按一下开始，再按一下结束')}</dl>
+        <dl class="keyfig">${s.keyRows.map(([n, d]) => key(n, d)).join('')}</dl>
       </div>
     </article>
     <article class="dev dev-phone">

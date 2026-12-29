@@ -4,8 +4,7 @@ import { page } from './layout.mjs';
 // Homepage copy, Chinese and English. The page follows one sentence: it is said, one character of it is changed, and
 // the same thing then happens on the Mac and on the iPhone. Every claim matches the apps' behaviour.
 //
-// The English page differs where the apps do: most of the iPhone app is still in Chinese, and swapping two sentences by
-// voice is recognised in Chinese only. The candidates under “grow” are what the released typing engine really puts first;
+// The English page differs where the apps do: swapping two sentences by voice is recognised in Chinese only. The candidates under “grow” are what the released typing engine really puts first;
 // the people and the project are made up. README.md says where they come from.
 
 
@@ -44,13 +43,13 @@ const S = {
     field: '各位好，',
     macAlt: 'Mac 上光标下面的小条：「周会改到周四下午四点，地点还是三楼会议室。」，「四」标着浅蓝底色，下面写着把「三点」改成「四点」，旁边是撤销。',
     phoneTitle: 'iPhone：在键盘上说',
-    phoneText: ['在信息、邮件、备忘录里切到驭言键盘，点一下麦克风就说。字先留在键盘上，改好了，点「插入」。', '也可以直接说「发送」：字写进输入框；回车键是「发送」的地方，会一起发出去。', '在键盘上直接收音，要用云端听写，并打开「完全访问」。别的情况会先跳到驭言 App 收音，再回来接着说。'],
+    phoneText: ['在信息、邮件、备忘录里切到驭言键盘，点一下麦克风就说。未落定的半句先以灰字显在键盘顶栏，说完直接进输入框，润色和语音改字都就地完成。', '也可以直接说「发送」：字写进输入框；回车键是「发送」的地方，会一起发出去。', '在键盘上直接收音，要用云端听写，并打开「完全访问」。别的情况会先跳到驭言 App 收音，再回来接着说。'],
     phoneAlt: 'iPhone 上的驭言键盘：「明天下午四点在三楼会议室开周会，记得带上第四季度的预算表和客户名单。」，「四」标着浅蓝底色，下面写着把「三点」改成「四点」，右边是撤销。',
     notes: '<span class="nw">还没想好发给谁，</span><span class="nw">先说成便签。</span>',
     notesText: '打开驭言就能说，字边说边出来，自动存下。Mac 和 iPhone 上都有便签。',
     notesAlt: 'iPhone 上的驭言便签：三段已经写好的会议安排，最后一行灰字「下周一之前把报价发给采购」正在写。',
     type: '<span class="nw">不方便出声，</span><span class="nw">就打字。</span>',
-    typeText: ['中文英文连着打，不用切换。漏了字母、前后打反了，也能猜回来。词库在本机，断网照样打。', '人名和项目名加进词汇表，打字能直接打出来，听写也更容易写对。'],
+    typeText: ['中文英文连着打，不用切换；iPhone 和 iPad 上打开日语键盘，日语罗马音也能一起连着打。漏了字母、前后打反了，也能猜回来。词库在本机，断网照样打。', '人名和项目名加进词汇表，打字能直接打出来，听写也更容易写对。'],
     mixedAlt: 'Mac 上的驭言输入法：拼音和 meeting 连着打，第一个候选是「我们明天的 meeting 时间」。',
     typoAlt: 'Mac 上的驭言输入法：把 jintian 打成 jintain，第一个候选还是「今天」。',
     kbAlt: 'iPhone 上的驭言键盘：连着打一整串字母，第一个候选就是整句。',
@@ -70,20 +69,21 @@ const S = {
       ['shuangxiepiaoyi', '双鞋飘逸', '双写漂移'],
     ],
     toolsTitle: '没打过的，让 AI 工具先加好',
-    toolsText: ['Claude Code、Codex 这类工具读得到你的项目。用 MCP 接到驭言，它把人名、项目名、术语先加进词汇表，第一次打就出得来；Mac 上听写也会用到。', '它看得到词和读音，看不到便签、听写和打字记录，也改不了你自己加的词。加错了，一批一起撤销。', '默认关着。在 设置 › 词汇表 里打开，复制一段命令，到电脑的终端里运行一次就接上了。iPhone 要和电脑在同一个 Wi-Fi，驭言开在屏幕上，第一次在手机上点「同意」。'],
+    toolsText: ['Claude Code、Codex 这类工具读得到你的项目。用 MCP 接到驭言，它把人名、项目名、术语先加进词汇表，第一次打就出得来；iPhone、iPad 和 Mac 上听写也会用到。', '它看得到词和读音，看不到便签、听写和打字记录，也改不了你自己加的词。加错了，一批一起撤销。', '默认关着。在 设置 › 词汇表 里打开，复制一段命令，到电脑的终端里运行一次就接上了。iPhone 要和电脑在同一个 Wi-Fi，驭言开在屏幕上，第一次在手机上点「同意」。'],
     toolsNote: '我们编了一个项目来试，38 个名字和术语：加词前 2 个排在第一，Claude Code 加完，35 个排在第一。',
+    phoneColumn: 'iPhone 和 iPad',
     table: '两台设备，<span class="nw">各能做什么</span>',
     rows: (f) => [
-      ['用说的改', '写进输入框以后也能改', '插入之前能改，插入以后改不了'],
-      ['听写用什么', '你自己的模型服务', '你自己的模型服务，或者 iPhone 本机'],
-      ['便签', '存在这台 Mac 上', '存在手机上，经你自己的 iCloud 同步，可以关'],
+      ['用说的改', '写进输入框以后也能改', '写进输入框以后也能就地改'],
+      ['听写用什么', '你自己的模型服务', '你自己的模型服务，或者设备本机'],
+      ['便签', '存在这台 Mac 上', '存在设备上，经你自己的 iCloud 同步，可以关'],
       ['词汇表', '存在这台 Mac 上，还没接 iCloud。和 iPhone 之间靠「复制全部」「粘贴导入」', '经你自己的 iCloud，同步到你的 iPhone 和 iPad'],
       ['让 AI 工具加词', '用 MCP 接 Claude Code、Codex 这类工具', '一样，要和电脑在同一个 Wi-Fi'],
-      ['现在是', `预览版，需要 macOS ${f.macOS}。有些 App 还没试过`, `公测版，需要 iOS ${f.iOS}`],
+      ['现在是', `预览版，需要 macOS ${f.macOS}。有些 App 还没试过`, `iPhone 和 iPad 公测版，需要 iOS ${f.iOS}`],
     ],
     service: [
       ['云端听写，要接你自己的模型服务', '填上服务地址、Key 和实时模型的名字，驭言从你的设备直接连过去，不经过我们的服务器。服务要支持 GPT-Live 协议。费用由服务商收。只打字，什么都不用填。'],
-      ['iPhone 也可以不接', '选本机听写，声音不离开手机。想在本机也能用说的改，需要 8 GB 内存的 iPhone，再下载约 3 GB 的模型。'],
+      ['iPhone 也可以不接', '选本机听写，声音不离开手机。想在本机也能用说的改，需要 8 GB 内存的 iPhone，再下载约 1.6 GB 的模型。'],
     ],
     more: '还有这些',
     moreList: [
@@ -132,13 +132,13 @@ const S = {
     field: '各位好，',
     macAlt: 'The strip under the cursor on a Mac, with a Chinese sentence: the weekly meeting moves to 4 pm on Thursday, still in the third-floor meeting room. Only the character for “four” is highlighted, with a line saying what changed and an Undo button.',
     phoneTitle: 'iPhone: right on the keyboard',
-    phoneText: ['Switch to the Rein keyboard in Messages, Mail or Notes, tap the mic and talk. The words wait on the keyboard until they’re right; then tap <span class="nw" lang="zh-Hans">插入</span> (Insert).', 'Or just say “send”: the text goes into the field, and where the return key is Send, it’s sent too.', 'Recording right in the keyboard needs cloud dictation and Full Access. Otherwise the Rein app opens to record, and you come back and keep talking.'],
+    phoneText: ['Switch to the Rein keyboard in Messages, Mail or Notes, tap the mic and talk. Unfinished words show in gray on the top bar; finished sentences go straight into the field and edit in place.', 'Or just say “send”: the text goes into the field, and where the return key is Send, it’s sent too.', 'Recording right in the keyboard needs cloud dictation and Full Access. Otherwise the Rein app opens to record, and you come back and keep talking.'],
     phoneAlt: 'The Rein keyboard on an iPhone, with a Chinese sentence about a meeting. “Three” has become “four” and is the only thing highlighted; below it, a line says what changed, with an Undo button.',
     notes: 'Not sure who it’s for yet? <span class="nw">Say it as a note.</span>',
     notesText: 'Open Rein and talk. The words appear as you speak and save themselves. There are notes on both Mac and iPhone.',
     notesAlt: 'A Rein note on an iPhone: three finished paragraphs in Chinese about a meeting, and a gray line still being spoken.',
     type: 'Can’t talk right now? <span class="nw">Type.</span>',
-    typeText: ['Type pinyin and English in one run, no switching. A missing letter or two swapped ones still get you the right word. The dictionary is on your device, so it works offline.', 'Add names and project names to your vocabulary. They come up as you type, and dictation is more likely to get them right.'],
+    typeText: ['Type pinyin and English in one run, no switching. On iPhone and iPad, turn on the Japanese keyboard and romaji joins the same run. A missing letter or two swapped ones still get you the right word. The dictionary is on your device, so it works offline.', 'Add names and project names to your vocabulary. They come up as you type, and dictation is more likely to get them right.'],
     mixedAlt: 'The Rein input method on a Mac: pinyin and the word “meeting” typed in one run give one mixed Chinese–English first candidate.',
     typoAlt: 'The Rein input method on a Mac: with two letters swapped, jintain, the first candidate is still 今天 (today).',
     kbAlt: 'The Rein keyboard on an iPhone: one run of letters, with the whole sentence as the first candidate.',
@@ -158,20 +158,21 @@ const S = {
       ['shuangxiepiaoyi', '双鞋飘逸', '双写漂移', 'two breezy shoes', 'dual-write drift'],
     ],
     toolsTitle: 'AI tools add the words you haven’t typed yet',
-    toolsText: ['Claude Code, Codex and similar tools can read your project. Connect one to Rein over MCP, and it adds names, project names and terms to your vocabulary, so they come up the first time you type them. On the Mac, dictation uses them too.', 'It sees the words and their readings. It can’t see your notes, dictation or typing history, and it can’t change words you added yourself. If a batch is wrong, undo the whole batch.', 'It’s off until you turn it on in <span lang="zh-Hans">设置 › 词汇表</span> (Settings › Vocabulary). Copy the command, run it once in your computer’s terminal, and you’re connected. For the iPhone, both need to be on the same Wi-Fi with Rein open on the phone, and you approve each tool there the first time.'],
+    toolsText: ['Claude Code, Codex and similar tools can read your project. Connect one to Rein over MCP, and it adds names, project names and terms to your vocabulary, so they come up the first time you type them. Dictation on iPhone, iPad and Mac uses them too.', 'It sees the words and their readings. It can’t see your notes, dictation or typing history, and it can’t change words you added yourself. If a batch is wrong, undo the whole batch.', 'It’s off until you turn it on in <span lang="zh-Hans">设置 › 词汇表</span> (Settings › Vocabulary). Copy the command, run it once in your computer’s terminal, and you’re connected. For the iPhone, both need to be on the same Wi-Fi with Rein open on the phone, and you approve each tool there the first time.'],
     toolsNote: 'We tried it on a made-up project with 38 names and terms. Before, 2 of them came up first. After Claude Code added its words, 35 did.',
+    phoneColumn: 'iPhone and iPad',
     table: 'What each one does',
     rows: (f) => [
-      ['Edit by talking', 'Even after the words are in the field', 'Until you insert them, not after'],
-      ['Dictation runs on', 'Your own model service', 'Your own model service, or the iPhone itself'],
-      ['Notes', 'Kept on this Mac', 'Kept on the phone and synced through your own iCloud, which you can turn off'],
+      ['Edit by talking', 'Even after the words are in the field', 'Also after the text is in the field'],
+      ['Dictation runs on', 'Your own model service', 'Your own model service, or the device itself'],
+      ['Notes', 'Kept on this Mac', 'Kept on the device and synced through your own iCloud, which you can turn off'],
       ['Vocabulary', 'Kept on this Mac, no iCloud yet. Copy it to and from your iPhone as text', 'Synced to your iPhone and iPad through your own iCloud'],
       ['Words from AI tools', 'Over MCP, from Claude Code, Codex and similar tools', 'The same, on the same Wi-Fi as your computer'],
-      ['Right now', `A preview, needs macOS ${f.macOS}. Some apps are still untested`, `A public beta, needs iOS ${f.iOS}. Setup is in English; most of the app is still in Chinese`],
+      ['Right now', `A preview, needs macOS ${f.macOS}. Some apps are still untested`, `A public beta for iPhone and iPad, needs iOS ${f.iOS}`],
     ],
     service: [
       ['Cloud dictation uses your own model service', 'Enter its address, your key and the name of a realtime model. Rein connects straight from your device, with no server of ours in between. The service has to speak the GPT-Live protocol. Your provider bills you. Just typing? Nothing to set up.'],
-      ['On iPhone you can skip that', 'Choose on-device dictation and your voice never leaves the phone. To edit by talking on-device too, you need an iPhone with 8 GB of memory and a model download of about 3 GB.'],
+      ['On iPhone you can skip that', 'Choose on-device dictation and your voice never leaves the phone. To edit by talking on-device too, you need an iPhone with 8 GB of memory and a model download of about 1.6 GB.'],
     ],
     more: 'Also',
     moreList: [
@@ -317,7 +318,7 @@ export function home(cfg, lang) {
 <section class="devices wrap" id="devices">
   <h2>${s.table}</h2>
   <table role="table">
-    <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader" scope="col">Mac</th><th role="columnheader" scope="col">iPhone</th></tr></thead>
+    <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader" scope="col">Mac</th><th role="columnheader" scope="col">${s.phoneColumn}</th></tr></thead>
     <tbody role="rowgroup">
       ${s.rows(f).map(([a, m, p]) => `<tr role="row"><th role="rowheader" scope="row">${a}</th><td role="cell">${m}</td><td role="cell">${p}</td></tr>`).join('\n      ')}
     </tbody>

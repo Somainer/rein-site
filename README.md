@@ -73,7 +73,15 @@ Where individual facts come from in the app’s code:
     `startClock`), `KeyboardViewController.swift` (`setUpGuessing`, `viewWillDisappear`).
 - **Section 5, whole-sentence guessing is on by default**: `TypingGuessSettings.enabledDefault`; needs Full Access and
   cloud consent (`TypingGuessSetup.choose`, `CloudConsent.allowsKeyboardLive`). The switch is 设置 › 键盘打字 › 模型推测整句
-  (`SettingsView.swift`); these labels are in Chinese in the English interface too.
+  (`SettingsView.swift`).
+- **Section 3, settings that sync**: `SettingsDomain.swift` (`iPhoneItems`), `SyncedLanguages.swift` (which languages are on for
+  voice and the keyboard, and their order; a locked dictation language is kept from the device’s own settings).
+- **Section 4, On-device · Smart**: `ModelManifest.swift` (source, size and checksum of each file), `VoiceEngine.swift` (one
+  model for dictation, edit instructions and polishing).
+- **Section 4, ignoring bystanders**: `SpeakerModel.swift` (the model ships in the app), `BystanderFilter.swift` (audio and
+  voiceprints in memory only, cleared when dictation ends), `BystanderSetting.swift` (on by default, this device only).
+- **Section 5, selected text**: `HostPick.swift` (`maxUTF16` = 200; password, one-time code and card fields are not read).
+- **Section 6, built-in dictionaries**: `KeyboardLexicon.swift` (the Japanese dictionary ships in the app; no download).
 - **Sections 3 and 5, vocabulary**: `VocabularyHints.Amount` (40 by default, 120 or none), chosen under 设置 › 词汇表
   (`VocabularyView.swift`); `VocabularyHints` carries terms only.
 - **Section 5, guessing sentences online on the Mac**: `Guess.swift` (`beforeChars` = 300), `DeskGuesser.swift` (`hold` =

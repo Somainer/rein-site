@@ -58,7 +58,7 @@ function zh(cfg) {
             <li><strong>录音</strong>：麦克风的声音只在听写时实时处理，驭言不会把录音存成文件。</li>
             <li><strong>便签和历史（包括历史版本）</strong>：存在这台 iPhone 上驭言自己的存储区（App 和键盘共用的 App Group）里，标记为不进 iCloud 备份。打开「iCloud 同步」（默认打开，可在 设置 › iCloud 同步 里关闭）时，还会存进你自己 Apple 账户的 iCloud 私有数据库（CloudKit），只用来和登录同一个 Apple 账户的其他设备同步；这份数据由 Apple 保管并加密，开发者无法读取，也不会上传给开发者。</li>
             <li><strong>服务地址和 Key</strong>：存在 iPhone 的钥匙串里，不写进日志。打开「iCloud 同步」时放在 iCloud 钥匙串里，由 Apple 端到端加密，同步到你登录同一个 Apple 账户的其他设备；关闭后，这台设备上的只留在本机、不再同步（iCloud 钥匙串里原有的那份不会被删掉，见第 9 节）。</li>
-            <li><strong>设置</strong>：听写方式、识别语言、各种开关等普通设置。打开「iCloud 同步」时，模型名、润色、纠错强度、提示音、键盘和打字推测的开关等普通设置经你自己的 iCloud 同步；听写方式、识别语言、云端同意等只和这台设备有关的设置不同步。</li>
+            <li><strong>设置</strong>：听写方式、语音和键盘用哪些语言、各种开关等普通设置。打开「iCloud 同步」时，模型名、润色、纠错强度、提示音、键盘和打字推测的开关，以及语音和键盘的语言开关与顺序等普通设置经你自己的 iCloud 同步；听写方式、在这台设备上固定的听写语言、云端同意等只和这台设备有关的设置不同步。下载的本地模型、识别资源和键盘词典文件也只留在这台设备上。</li>
             <li><strong>打字习惯</strong>：驭言键盘会记住你选过的候选和打过的新词（最多 3000 条，最久没用的先删），让候选更准。它存在手机上，不进 iCloud 备份，键盘不会把它发出去。打开「iCloud 同步」并给键盘完全访问时，驭言 App 会把它存进你自己的 iCloud、和你的其他设备同步；「清空打字记录」会清掉所有设备上在那以前记下的。</li>
             <li><strong>按偏的键</strong>：为了纠正按偏的键，驭言键盘会在这台设备上记住两样：你按每个字母键平均偏多少，和你不要它纠正的那几串字母。都不上传、不同步，「清空打字记录」时一起删除。</li>
             <li><strong>词汇表</strong>：你加进去的词、读音和说明存在手机上，不进 iCloud 备份。打开「iCloud 同步」时，驭言 App 会把它存进你自己的 iCloud，和你的其他设备同步。「清空打字记录」不会清掉词汇表。</li>
@@ -73,7 +73,8 @@ function zh(cfg) {
           <h2>4. 本地方式</h2>
           <ul>
             <li><strong>本地·听写</strong>：用 Apple 在 iPhone 上运行的语音识别，声音在手机上转成文字，不上传。各语言的识别资源由 iOS 下载和管理，多个 App 共用；你可以在设置里把它交还给系统。</li>
-            <li><strong>本地·智能</strong>：在本地听写之外，再用一个在 iPhone 上运行的开源语言模型（Qwen3.5-4B，MLX 格式）理解修改指令、润色文字，你的文字不离开手机。模型约 3 GB，只有你点了「下载」，才会从 Hugging Face 的公开仓库（huggingface.co）下载，下载后逐个文件校验。下载时 Hugging Face 会像任何网站一样看到你的 IP 地址等请求信息；驭言不会向它发送你的任何内容。模型放在驭言自己的目录里，不进 iCloud 备份，可以在 设置 › 已下载 里随时删除。</li>
+            <li><strong>本地·智能</strong>：在本地用一体化开源音文模型（约 1.6 GB，MLX 格式）直接在设备上完成听写、理解修改指令和润色文字，声音和文字都不离开设备。只有你点了「下载」，才会从 Hugging Face 的公开仓库（huggingface.co）下载，下载后逐个文件校验。下载时 Hugging Face 会像任何网站一样看到你的 IP 地址等请求信息；驭言不会向它发送你的任何内容。模型放在驭言自己的目录里，不进 iCloud 备份，可以在 设置 › 已下载 里随时删除。</li>
+            <li><strong>忽略旁人说话</strong>：应用随包内置轻量化本机声纹模型，在听写期间仅于内存中实时比对说话人声音，用来挡掉旁人插话；声纹特征不存盘、不上传、不同步到 iCloud。可在 设置 › 听写 里关闭。</li>
             <li>在驭言键盘里，Apple 智能可用时，驭言可能用 Apple 的设备端模型执行你说的修改指令、帮键盘挑选候选词，同样在 iPhone 上处理。</li>
           </ul>
         </section>
@@ -87,7 +88,7 @@ function zh(cfg) {
               <ul>
                 <li>麦克风的声音（24 kHz 单声道），从你开始听写到停止、暂停或进入待命为止；</li>
                 <li>你正在编辑的文字（当前段落，以及最近写好、还能修改的段落）和你说的修改指令；</li>
-                <li>在驭言键盘里听写时，还有输入框回车键的类型（例如「发送」），以及输入框里光标前最多 60 个字符，帮助模型理解上下文。在 iPhone 上，驭言不会发送你正在用的是哪个 App。</li>
+                <li>在驭言键盘里听写时，还有输入框回车键的类型（例如「发送」）、输入框里光标前最多 60 个字符，以及你当前在输入框里选中的文字（最多 200 个字符），帮助模型理解上下文并按指令替换。在 iPhone 和 iPad 上，驭言不会发送你正在用的是哪个 App。</li>
                 <li>词汇表里的一部分词，用来把人名、术语写对。默认最多 40 个，可以在 设置 › 词汇表 里改成最多 120 个，或者不发。键盘用云端推测整句时，也会发和你正在拼的字母对得上的词。只发词，不发读音和说明。</li>
               </ul>
             </li>
@@ -104,8 +105,8 @@ function zh(cfg) {
         <section id="zh-6">
           <h2>6. 驭言键盘</h2>
           <ul>
-            <li>打字在 iPhone 上完成：拼音和英文的转换用键盘自带的词库，不开「完全访问」也能用。不开「完全访问」时，iOS 不允许键盘联网。</li>
-            <li>「完全访问」让键盘和驭言 App 共用一小块存储，用来显示你说的话、把字插进输入框，也让键盘能联网，并在需要时打开驭言 App。</li>
+            <li>打字在设备上完成：拼音、日语罗马音和英文的转换用键盘自带的词库，不开「完全访问」也能用。不开「完全访问」时，iOS 不允许键盘联网。</li>
+            <li>「完全访问」让键盘和驭言 App 共用一小块存储，用来把你说的话写进输入框并就地修改，也让键盘能联网，并在需要时打开驭言 App。</li>
             <li>用云端方式、并且你同意过发送时，在键盘上听写默认由键盘自己收音，直接连到你填写的服务，不经过驭言 App，也不经过开发者；可以在 设置 › 键盘 里关掉「免跳转听写」。用本地方式、还没同意云端、没允许麦克风，或者键盘收不到声音时，由驭言 App 收音。</li>
             <li>用云端方式、并且你同意过发送时，键盘出现后会先为听写连上你填写的服务，这样点麦克风就能马上开始。这条连接会用到你的 Key，不发送声音和文字；2 分钟没用到，或者收起键盘，就会断开。开着「模型推测整句」时，键盘还会为打字另开一条连接，先发一条固定的测试内容和一小段静音来准备，里面没有你的声音和文字；收起键盘时断开。</li>
             <li>在密码等安全输入框里，iOS 会自动换回系统键盘，驭言键盘读不到这些内容。</li>
@@ -229,7 +230,7 @@ function en(cfg) {
             <li><strong>Audio</strong>: microphone audio is processed live while you dictate. Rein does not save recordings to files.</li>
             <li><strong>Notes and history (including earlier versions)</strong>: stored on this iPhone in Rein’s own storage (an App Group shared by the app and the keyboard) and excluded from iCloud Backup. When <span lang="zh-Hans">iCloud 同步</span> (iCloud Sync) is on (it is on by default and can be turned off under Settings › <span lang="zh-Hans">iCloud 同步</span>), they are also stored in the private iCloud database (CloudKit) of your own Apple Account, used only to sync with your other devices signed in to the same Apple Account. Apple keeps this data encrypted; the developer cannot read it, and it is not uploaded to the developer.</li>
             <li><strong>Service addresses and keys</strong>: stored in the iPhone Keychain and not written to logs. When iCloud Sync is on, they are kept in iCloud Keychain, end-to-end encrypted by Apple, and synced to your other devices signed in to the same Apple Account. When you turn it off, this device keeps them only on the device and stops syncing them (the copy already in iCloud Keychain is not deleted; see section 9).</li>
-            <li><strong>Settings</strong>: engine choice, recognition languages, toggles and similar preferences. When iCloud Sync is on, ordinary settings such as model names, polishing, correction strength, sounds, and the keyboard and typing-guess toggles sync through your own iCloud. Settings that only concern this device, such as the engine choice, recognition languages and cloud consent, do not sync.</li>
+            <li><strong>Settings</strong>: engine choice, the languages you use for voice and the keyboard, toggles and similar preferences. When iCloud Sync is on, ordinary settings such as model names, polishing, correction strength, sounds, the keyboard and typing-guess toggles, and which languages are on for voice and the keyboard and their order sync through your own iCloud. Settings that only concern this device, such as the engine choice, a dictation language you lock on this device, and cloud consent, do not sync. Downloaded on-device models, speech assets and keyboard dictionary files also stay on this device.</li>
             <li><strong>Typing habits</strong>: the Rein keyboard remembers candidates you picked and new words you typed (up to 3,000 entries; the least recently used go first) to rank suggestions better. It is kept on the phone, excluded from iCloud Backup, and the keyboard does not send it anywhere. When iCloud Sync is on and the keyboard has Full Access, the Rein app stores it in your own iCloud and syncs it with your other devices; <span lang="zh-Hans">清空打字记录</span> (Clear Typing History) clears what was recorded before then on all your devices.</li>
             <li><strong>Off-center taps</strong>: to correct off-center taps, the Rein keyboard remembers two things on this device: how far off your taps land on each letter key on average, and the letter sequences you told it not to correct. Neither is uploaded or synced, and both are deleted when you clear your typing history.</li>
             <li><strong>Vocabulary</strong>: the words you add, with their readings and notes, are stored on your iPhone and left out of iCloud backups. When iCloud Sync is on, the Rein app keeps them in your own iCloud and syncs them with your other devices. <span lang="zh-Hans">清空打字记录</span> (Clear Typing History) does not remove them.</li>
@@ -244,7 +245,8 @@ function en(cfg) {
           <h2>4. On-device engines</h2>
           <ul>
             <li><strong>On-device · Dictation</strong> uses Apple’s speech recognition running on your iPhone. Your voice is turned into text on the phone and is not uploaded. Speech assets for each language are downloaded and managed by iOS and shared between apps; you can hand them back to the system in Settings.</li>
-            <li><strong>On-device · Smart</strong> adds an open-source language model (Qwen3.5-4B, MLX format) that runs on your iPhone to understand edit instructions and polish text. Your text does not leave the phone. The model is about 3 GB and is downloaded only after you tap <span lang="zh-Hans">下载</span> (Download), from a public repository on Hugging Face (huggingface.co), with every file checked after download. Like any website, Hugging Face sees request information such as your IP address; Rein sends it none of your content. The model is kept in Rein’s own folder, excluded from iCloud Backup, and can be deleted at any time under Settings › <span lang="zh-Hans">已下载</span> (Downloaded).</li>
+            <li><strong>On-device · Smart</strong> uses an open-source unified audio-text model (about 1.6 GB, MLX format) running on your device for dictation, spoken edit instructions and polishing. Neither your audio nor your text leaves the device. The model is downloaded only after you tap <span lang="zh-Hans">下载</span> (Download), from a public repository on Hugging Face (huggingface.co), with every file checked after download. Like any website, Hugging Face sees request information such as your IP address; Rein sends it none of your content. The model is kept in Rein’s own folder, excluded from iCloud Backup, and can be deleted at any time under Settings › <span lang="zh-Hans">已下载</span> (Downloaded).</li>
+            <li><strong>Ignore bystanders</strong>: Rein bundles a lightweight on-device voiceprint model that compares speakers in memory only while you dictate, to keep nearby voices out of your text. Voiceprints are never written to disk, uploaded, or synced to iCloud. You can turn this off in Settings › <span lang="zh-Hans">听写</span> (Dictation).</li>
             <li>In the Rein keyboard, when Apple Intelligence is available, Rein may use Apple’s on-device model to carry out spoken edit instructions and to help rank typing candidates. This also runs on the iPhone.</li>
           </ul>
         </section>
@@ -258,7 +260,7 @@ function en(cfg) {
               <ul>
                 <li>microphone audio (24 kHz mono), from when you start dictating until you stop, pause, or standby begins;</li>
                 <li>the text you are editing (the current paragraph and recently written paragraphs that can still be changed) and your spoken edit instructions;</li>
-                <li>when dictating with the Rein keyboard, also the type of the text field’s return key (for example “Send”) and up to 60 characters before the cursor in that field, to give the model context. On the iPhone, Rein does not send which app you are typing in.</li>
+                <li>when dictating with the Rein keyboard, also the type of the text field’s return key (for example “Send”), up to 60 characters before the cursor in that field, and the text you currently have selected in the field (up to 200 characters), to give the model context and carry out edits on the selection. On iPhone and iPad, Rein does not send which app you are typing in.</li>
                 <li>some of the words in your vocabulary, so that names and terms are written correctly: up to 40 by default. In Settings › <span lang="zh-Hans">词汇表</span> (Vocabulary) you can raise this to 120 or turn it off. When the keyboard asks your cloud service to predict a sentence, it also sends the words that match the letters you are typing. Only the words are sent, never their readings or notes.</li>
               </ul>
             </li>
@@ -275,8 +277,8 @@ function en(cfg) {
         <section id="en-6">
           <h2>6. The Rein keyboard</h2>
           <ul>
-            <li>Typing happens on the iPhone: pinyin and English are converted with the keyboard’s built-in dictionary, and it works without Full Access. Without Full Access, iOS does not let the keyboard use the network.</li>
-            <li>Full Access lets the keyboard share a small storage area with the Rein app, so it can show what you said and insert text into the field. It also lets the keyboard use the network and open the Rein app when needed.</li>
+            <li>Typing happens on the device: pinyin, Japanese romaji and English are converted with the keyboard’s built-in dictionaries, and it works without Full Access. Without Full Access, iOS does not let the keyboard use the network.</li>
+            <li>Full Access lets the keyboard share a small storage area with the Rein app, so it can write what you say into the text field and edit it in place. It also lets the keyboard use the network and open the Rein app when needed.</li>
             <li>When you use the cloud option and have agreed to sending, dictation on the keyboard is by default recorded by the keyboard itself, which connects directly to the service you entered, without going through the Rein app or the developer. You can turn this off under Settings › <span lang="zh-Hans">键盘</span> (Keyboard) › <span lang="zh-Hans">免跳转听写</span> (Dictate Without Switching Apps). The Rein app records instead when you use an on-device option, have not agreed to the cloud option, have not allowed the microphone, or the keyboard receives no sound.</li>
             <li>When you use the cloud option and have agreed to sending, the keyboard connects to the service you entered as soon as it appears, so dictation can start right after you tap the microphone. This connection uses your key and sends no audio or text. It closes when you dismiss the keyboard, or after 2 minutes without use. If whole-sentence guessing is on, the keyboard also opens a second connection for typing. To get ready, it sends a fixed test message and a moment of silence, with none of your audio or text. It closes when you dismiss the keyboard.</li>
             <li>In password and other secure fields, iOS switches back to the system keyboard, so the Rein keyboard cannot read them.</li>
